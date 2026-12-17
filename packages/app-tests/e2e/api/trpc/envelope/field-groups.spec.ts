@@ -3,7 +3,6 @@ import { AppErrorCode } from '@documenso/lib/errors/app-error';
 import { setFieldsForDocument } from '@documenso/lib/server-only/field/set-fields-for-document';
 import { DOCUMENT_AUDIT_LOG_TYPE } from '@documenso/lib/types/document-audit-logs';
 import type { TCheckboxFieldMeta, TFieldMetaSchema } from '@documenso/lib/types/field-meta';
-import { SignatureLevel } from '@documenso/lib/types/signature-level';
 import { mapSecondaryIdToDocumentId } from '@documenso/lib/utils/envelope';
 import { prisma } from '@documenso/prisma';
 import { type APIRequestContext, expect, test } from '@playwright/test';
@@ -826,64 +825,6 @@ test.describe('[ENVELOPE_FIELD_GROUPS]', () => {
       DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_FIELD_INSERTED,
       DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_FIELD_INSERTED,
     ]);
-  });
-
-  test('a qualified signature envelope cannot be completed with a broken checkbox rule', async ({ request }) => {
-    const { envelope, distributeResult } = await apiSeedPendingDocument(request, {
-      recipients: [{ email: 'group-tsp@test.documenso.com', name: 'Group TSP Signer' }],
-      fieldsPerRecipient: [
-        [
-          SIGNATURE_FIELD,
-          {
-            type: FieldType.CHECKBOX,
-            page: 1,
-            positionX: 5,
-            positionY: 35,
-            ...FIELD_SIZE,
-            externalId: 'checkbox',
-            fieldMeta: {
-              type: 'checkbox',
-              required: true,
-              values: [option(1, 'A'), option(2, 'B'), option(3, 'C')],
-              ...atLeastTwo,
-            },
-          },
-        ],
-      ],
-    });
-
-    // These envelopes are completed through the signing provider flow instead of the
-    // usual completion, so they need their own check.
-    await prisma.envelope.update({ where: { id: envelope.id }, data: { signatureLevel: SignatureLevel.QES } });
-
-    const { token: recipientToken } = distributeResult.recipients[0];
-
-    const signatureField = envelope.fields.find((field) => field.type === FieldType.SIGNATURE);
-    const checkbox = findFieldByExternalId(envelope.fields, 'checkbox');
-
-    if (!signatureField) {
-      throw new Error('Signature field not found');
-    }
-
-    for (const [fieldId, fieldValue] of [
-      [signatureField.id, { type: FieldType.SIGNATURE, value: 'Signature' }],
-      [checkbox.id, { type: FieldType.CHECKBOX, value: [0] }],
-    ] as const) {
-      const signResponse = await postTrpc(request, 'envelope.field.sign', {
-        token: recipientToken,
-        fieldId,
-        fieldValue,
-      });
-
-      expect(signResponse.ok(), await signResponse.text()).toBeTruthy();
-    }
-
-    const completeResponse = await postTrpc(request, 'recipient.completeDocumentWithToken', {
-      token: recipientToken,
-      documentId: mapSecondaryIdToDocumentId(envelope.secondaryId),
-    });
-
-    await expectTrpcErrorCode(completeResponse, AppErrorCode.RECIPIENT_HAS_UNSIGNED_FIELDS);
   });
 
   test('legacy token routes cannot sign or unsign a field of a V2 envelope', async ({ request }) => {

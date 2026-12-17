@@ -880,7 +880,7 @@ test('[DIRECT_TEMPLATES]: V1 advanced field values sent by the signing page are 
   await expect(page.getByRole('heading', { name: 'General' })).toBeVisible();
 
   await page.waitForTimeout(100);
-  await page.getByPlaceholder('recipient@documenso.com').fill(directRecipientEmail);
+  await page.getByPlaceholder('recipient@example.com').fill(directRecipientEmail);
 
   await page.getByRole('button', { name: 'Continue' }).click();
 
