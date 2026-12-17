@@ -605,7 +605,14 @@ export const recipientRouter = router({
             ...unsafeBuildEnvelopeIdQuery({ type: 'documentId', id: documentId }, EnvelopeType.DOCUMENT),
             recipients: { some: { token } },
           },
-          select: { signatureLevel: true, internalVersion: true, userId: true },
+          select: {
+            id: true,
+            authOptions: true,
+            signatureLevel: true,
+            internalVersion: true,
+            userId: true,
+            recipients: { where: { token } },
+          },
         });
 
         // The most common cause is a stale signing page: the document was

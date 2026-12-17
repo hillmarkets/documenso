@@ -187,6 +187,11 @@ msgstr "{0, plural, one {# item verwijderd.} other {# items verwijderd.}} {1, pl
 msgid "{0, plural, one {# item has been deleted.} other {# items have been deleted.}}"
 msgstr "{0, plural, one {# item is verwijderd.} other {# items zijn verwijderd.}}"
 
+#. placeholder {0}: option.itemCount
+#: packages/ui/components/field/field-group-autocomplete-input.tsx
+msgid "{0, plural, one {# item} other {# items}}"
+msgstr ""
+
 #. placeholder {0}: step.members.length
 #: apps/remix/app/components/general/envelope-editor/recipient-step-card.tsx
 msgid "{0, plural, one {# recipient · any order} other {# recipients · any order}}"
@@ -241,8 +246,6 @@ msgid "{0, plural, one {1 field will be deleted because the new PDF has fewer pa
 msgstr "{0, plural, one {1 veld wordt verwijderd omdat de nieuwe pdf minder pagina&#39;s heeft dan de huidige.} other {# velden worden verwijderd omdat de nieuwe pdf minder pagina&#39;s heeft dan de huidige.}}"
 
 #. placeholder {0}: fields.filter((field) => field.envelopeItemId === doc.id).length
-#. placeholder {0}: remainingFields.filter((field) => field.envelopeItemId === doc.id).length
-#: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-file-selector.tsx
 msgid "{0, plural, one {1 Field} other {# Fields}}"
 msgstr "{0, plural, one {1 veld} other {# velden}}"
@@ -299,6 +302,21 @@ msgstr "{0, plural, one {Selecteer een map om het geselecteerde document naar te
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "{0, plural, one {Select a folder to move the selected template to.} other {Select a folder to move the # selected templates to.}}"
 msgstr "{0, plural, one {Selecteer een map om de geselecteerde sjabloon naar te verplaatsen.} other {Selecteer een map om de # geselecteerde sjablonen naar te verplaatsen.}}"
+
+#. placeholder {0}: validationError.validationLength
+#: apps/remix/app/components/general/envelope-signing/envelope-signer-page-renderer.tsx
+msgid "{0, plural, one {Select at least # option} other {Select at least # options}}"
+msgstr ""
+
+#. placeholder {0}: validationError.validationLength
+#: apps/remix/app/components/general/envelope-signing/envelope-signer-page-renderer.tsx
+msgid "{0, plural, one {Select at most # option} other {Select at most # options}}"
+msgstr ""
+
+#. placeholder {0}: validationError.validationLength
+#: apps/remix/app/components/general/envelope-signing/envelope-signer-page-renderer.tsx
+msgid "{0, plural, one {Select exactly # option} other {Select exactly # options}}"
+msgstr ""
 
 #. placeholder {0}: envelopes.length
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
@@ -369,6 +387,16 @@ msgstr "{0} directe ondertekeningssjablonen"
 #: packages/ui/components/document/envelope-recipient-field-tooltip.tsx
 msgid "{0} field"
 msgstr "{0}-veld"
+
+#. placeholder {0}: leavingFields.length
+#: packages/lib/client-only/hooks/use-editor-fields.ts
+msgid "{0} fields left their groups and cannot satisfy the validation rules on their own, so the rules have been removed from those fields."
+msgstr ""
+
+#. placeholder {0}: groupIds.length
+#: packages/lib/client-only/hooks/use-editor-fields.ts
+msgid "{0} groups no longer satisfy their validation rules, so the rules have been removed from their fields."
+msgstr ""
 
 #. placeholder {0}: envelope.team.name
 #. placeholder {0}: team.name
@@ -540,6 +568,10 @@ msgstr "{maximumEnvelopeItemCount, plural, one {Je kunt niet meer dan # item per
 msgid "{organisationClaimCount, plural, one {# Organisation claim} other {# Organisation claims}}"
 msgstr "{organisationClaimCount, plural, one {# organisatieclaim} other {# organisatieclaims}}"
 
+#: packages/ui/components/field/envelope-field-group-bar.tsx
+msgid "{position} of {count}"
+msgstr ""
+
 #: apps/remix/app/components/general/direct-template/direct-template-page.tsx
 msgid "{recipientActionVerb} document"
 msgstr "{recipientActionVerb} document"
@@ -687,6 +719,10 @@ msgid "{user} failed to validate a 2FA token for the document"
 msgstr "{user} kon een 2FA-token voor het document niet valideren"
 
 #: packages/lib/utils/document-audit-logs.ts
+msgid "{user} failed to validate an external 2FA token for the document"
+msgstr ""
+
+#: packages/lib/utils/document-audit-logs.ts
 msgid "{user} moved the document to team"
 msgstr "{user} heeft het document naar het team verplaatst"
 
@@ -730,6 +766,10 @@ msgstr "{user} heeft een 2FA-token voor het document aangevraagd"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} requested a remote signature"
 msgstr "{user} heeft een externe handtekening aangevraagd"
+
+#: packages/lib/utils/document-audit-logs.ts
+msgid "{user} requested an external 2FA token for the document"
+msgstr ""
 
 #. placeholder {0}: data.recipientEmail
 #: packages/lib/utils/document-audit-logs.ts
@@ -802,6 +842,10 @@ msgid "{user} validated a 2FA token for the document"
 msgstr "{user} heeft een 2FA-token voor het document gevalideerd"
 
 #: packages/lib/utils/document-audit-logs.ts
+msgid "{user} validated an external 2FA token for the document"
+msgstr ""
+
+#: packages/lib/utils/document-audit-logs.ts
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} viewed the document"
 msgstr "{user} heeft het document bekeken"
@@ -818,18 +862,6 @@ msgstr "Authenticatie van de ondertekenprovider voor {user} is mislukte"
 #: packages/lib/server-only/pdf/render-audit-logs.ts
 msgid "{userAgent}"
 msgstr "{userAgent}"
-
-#: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
-msgid "{validationLength, plural, one {Select at least # option} other {Select at least # options}}"
-msgstr "{validationLength, plural, one {Selecteer minimaal # optie} other {Selecteer minimaal # opties}}"
-
-#: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
-msgid "{validationLength, plural, one {Select at most # option} other {Select at most # options}}"
-msgstr "{validationLength, plural, one {Selecteer maximaal # optie} other {Selecteer maximaal # opties}}"
-
-#: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
-msgid "{validationLength, plural, one {Select exactly # option} other {Select exactly # options}}"
-msgstr "{validationLength, plural, one {Selecteer precies # optie} other {Selecteer precies # opties}}"
 
 #: packages/ui/primitives/data-table-pagination.tsx
 msgid "{visibleRows, plural, one {Showing # result.} other {Showing # results.}}"
@@ -923,7 +955,15 @@ msgstr "<0>Getekend</0> - Een handtekening die is getekend met een muis of stylu
 msgid "<0>Email</0> - The recipient will be emailed the document to sign, approve, etc."
 msgstr "<0>E-mail</0> - De ontvanger krijgt het document per e-mail om te ondertekenen, goed te keuren, enz."
 
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "<0>EmbedUpdateDocumentV1</0> and <1>EmbedUpdateTemplateV1</1> take a numeric ID."
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "<0>EmbedUpdateEnvelope</0> takes an envelope ID, such as envelope_abc123."
+msgstr ""
+
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 msgid "<0>Events:</0> All"
 msgstr "<0>Gebeurtenissen:</0> Alle"
 
@@ -1210,6 +1250,10 @@ msgstr ""
 msgid "A request to use your email has been initiated by {0} on Hill Sign"
 msgstr ""
 
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "A rule"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "A secret that will be sent to your URL so you can verify that the request has been sent by Hill Sign."
@@ -1324,6 +1368,10 @@ msgstr ""
 msgid "Account unlinked"
 msgstr "Account ontkoppeld"
 
+#: packages/lib/utils/settings-nav.ts
+msgid "Accounts"
+msgstr ""
+
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "Acknowledgment"
 msgstr "Kennisgeving"
@@ -1340,12 +1388,17 @@ msgstr "Kennisgeving"
 msgid "Action"
 msgstr "Actie"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Action is not available for this trigger"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 #: apps/remix/app/components/tables/admin-claims-table.tsx
 #: apps/remix/app/components/tables/admin-email-transports-table.tsx
 #: apps/remix/app/components/tables/admin-organisations-table.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/documents-table.tsx
 #: apps/remix/app/components/tables/inbox-table.tsx
 #: apps/remix/app/components/tables/organisation-groups-table.tsx
@@ -1368,6 +1421,7 @@ msgstr "Actie"
 msgid "Actions"
 msgstr "Acties"
 
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.members.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 msgid "Active"
@@ -1404,6 +1458,14 @@ msgstr "Voeg 2 of meer ondertekenaars toe om ondertekeningsvolgorde in te schake
 #: packages/ui/primitives/document-dropzone.tsx
 msgid "Add a document"
 msgstr "Een document toevoegen"
+
+#: apps/remix/app/components/dialogs/admin-tag-create-dialog.tsx
+msgid "Add a tag to this organisation."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/admin-tag-create-dialog.tsx
+msgid "Add a tag to this user."
+msgstr ""
 
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
@@ -1575,6 +1637,12 @@ msgstr "Ondertekenaars toevoegen"
 msgid "Add signers and configure signing preferences"
 msgstr "Voeg ondertekenaars toe en configureer ondertekeningsvoorkeuren"
 
+#: apps/remix/app/components/dialogs/admin-tag-create-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-create-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-create-dialog.tsx
+msgid "Add tag"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/team-email-add-dialog.tsx
 msgid "Add team email"
 msgstr "Team‑e‑mail toevoegen"
@@ -1609,12 +1677,31 @@ msgstr "Voeg deze DNS-records toe om je domeineigendom te verifiëren"
 msgid "Add transport"
 msgstr "Transport toevoegen"
 
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "Added by"
+msgstr ""
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "Added by {creatorEmail}"
+msgstr ""
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "Added by a deleted user or rule"
+msgstr ""
+
+#. placeholder {0}: tag.adminRule.name
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "Added by rule <0>{0}</0>"
+msgstr ""
+
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Additional brand information to display at the bottom of emails"
 msgstr "Aanvullende merkinformatie om onderaan e‑mails weer te geven"
 
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
+#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: packages/lib/constants/organisations-translations.ts
@@ -1630,14 +1717,28 @@ msgstr "Beheerdersacties"
 msgid "Admin panel"
 msgstr "Beheerpaneel"
 
+#: apps/remix/app/components/general/settings-scope-breadcrumb.tsx
+#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 msgid "Admin Panel"
 msgstr "Beheerderspaneel"
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "Admin tags"
+msgstr ""
+
+#: apps/remix/app/components/tables/admin-dashboard-users-table.tsx
+msgid "Admins"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/folder-update-dialog.tsx
 #: packages/lib/constants/document-visibility.ts
 msgid "Admins only"
 msgstr "Alleen beheerders"
+
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
+msgid "Advanced"
+msgstr ""
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Advanced — Custom CSS"
@@ -1682,9 +1783,13 @@ msgstr "AI-functies zijn uitgeschakeld voor je team. Vraag de eigenaar van je te
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/document/document-status.tsx
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 msgid "All"
 msgstr "Alle"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "all are in list"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
@@ -1745,6 +1850,10 @@ msgstr "Alle sjablonen"
 msgid "All Time"
 msgstr "Alle tijd"
 
+#: apps/remix/app/components/tables/admin-dashboard-users-table.tsx
+msgid "All users"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 msgid "Allow all organisation members to access this team"
 msgstr "Alle organisatieleden toestaan toegang te hebben tot dit team"
@@ -1792,6 +1901,10 @@ msgstr "Heb je al een account? <0>Log dan in</0>"
 msgid "An account was automatically disabled"
 msgstr ""
 
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "An admin"
+msgstr ""
+
 #: packages/email/templates/document-super-delete.tsx
 msgid "An admin has deleted your document \"{documentName}\"."
 msgstr "Een beheerder heeft je document \"{documentName}\" verwijderd."
@@ -1816,6 +1929,9 @@ msgstr "Naar elk lid wordt een e‑mail met een uitnodiging gestuurd."
 #: apps/remix/app/components/dialogs/admin-organisation-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-create-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 #: apps/remix/app/components/forms/avatar-image.tsx
 #: apps/remix/app/components/forms/password-setup-request-button.tsx
@@ -2010,6 +2126,14 @@ msgstr "Er is een fout opgetreden bij het uploaden van je document."
 msgid "An error occurred. Please try again later."
 msgstr "Er is een fout opgetreden. Probeer het later opnieuw."
 
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
+msgid "An identifier for your own systems."
+msgstr ""
+
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
+msgid "An identifier for your own systems. Not used by Documenso."
+msgstr ""
+
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
 msgid "An organisation has exceeded their fair use limits"
 msgstr "Een organisatie heeft haar fair-use limieten overschreden"
@@ -2098,9 +2222,21 @@ msgstr "Paginalay-out analyseren"
 msgid "Analyzing pages"
 msgstr "Pagina's analyseren"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "and"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/inbox.tsx
 msgid "Any documents that you have been invited to will appear here"
 msgstr "Documenten waarvoor je aandacht nodig is, verschijnen hier"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "any is in list"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "any matches regex"
+msgstr ""
 
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 msgid "Any Source"
@@ -2128,11 +2264,11 @@ msgstr "API-verzoeken"
 msgid "API requests have been temporarily paused"
 msgstr "API-verzoeken zijn tijdelijk gepauzeerd."
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.tokens.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.tokens.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
+#: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 msgid "API Tokens"
@@ -2145,6 +2281,11 @@ msgstr "API-gebruik nadert de fair-use limieten"
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "App Version"
 msgstr "App‑versie"
+
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "Applies to"
+msgstr ""
 
 #: apps/remix/app/components/general/analytics/analytics-range-picker.tsx
 msgid "Apply"
@@ -2241,6 +2382,7 @@ msgstr "Weet je zeker dat je deze organisatie wilt verwijderen?"
 msgid "Are you sure you wish to delete this team?"
 msgstr "Weet je zeker dat je dit team wilt verwijderen?"
 
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-cancel-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-item-delete-dialog.tsx
@@ -2464,6 +2606,10 @@ msgstr "Zwart"
 msgid "Block signups from additional email domains on top of the bundled disposable email list. Subdomains are matched automatically (e.g. blocking \"bad.com\" also blocks \"foo.bad.com\")."
 msgstr "Blokkeer registraties van extra e‑maildomeinen boven op de meegeleverde lijst met tijdelijke e‑mailadressen. Subdomeinen worden automatisch herkend (bijv. het blokkeren van \"bad.com\" blokkeert ook \"foo.bad.com\")."
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Block the event"
+msgstr ""
+
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Blocked"
 msgstr "Geblokkeerd"
@@ -2651,6 +2797,9 @@ msgstr "Kunt u niemand vinden?"
 #: apps/remix/app/components/dialogs/admin-organisation-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-create-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-update-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-create-dialog.tsx
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
@@ -2678,6 +2827,9 @@ msgstr "Kunt u niemand vinden?"
 #: apps/remix/app/components/dialogs/envelopes-bulk-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
 #: apps/remix/app/components/dialogs/folder-create-dialog.tsx
 #: apps/remix/app/components/dialogs/folder-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/folder-move-dialog.tsx
@@ -2694,7 +2846,6 @@ msgstr "Kunt u niemand vinden?"
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/dialogs/session-logout-all-dialog.tsx
-#: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-name-dialog.tsx
@@ -2750,7 +2901,6 @@ msgstr "Kunt u niemand vinden?"
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 #: packages/ui/primitives/document-flow/field-item-advanced-settings.tsx
-#: packages/ui/primitives/document-flow/send-document-action-dialog.tsx
 #: packages/ui/primitives/signature-pad/signature-pad-dialog.tsx
 msgid "Cancel"
 msgstr "Annuleren"
@@ -2867,6 +3017,10 @@ msgstr "Tekenlimiet"
 msgid "Charts"
 msgstr "Grafieken"
 
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Check that the ID is correct and has not been deleted."
+msgstr ""
+
 #: apps/remix/app/components/forms/password-setup-request-button.tsx
 #: apps/remix/app/components/forms/password-setup-request.tsx
 msgid "Check your email"
@@ -2938,7 +3092,7 @@ msgstr "Claim"
 msgid "Claim account"
 msgstr "Account claimen"
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
+#: packages/lib/utils/settings-nav.ts
 msgid "Claims"
 msgstr "Claims"
 
@@ -3021,6 +3175,10 @@ msgstr ""
 msgid "Close"
 msgstr "Sluiten"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Code from the sender"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 msgid "Collapse sidebar"
 msgstr "Zijbalk samenvouwen"
@@ -3043,6 +3201,10 @@ msgstr ""
 
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Company details and website in email footers"
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/admin+/organisation-insights._index.tsx
+msgid "Compare signing activity across organisations"
 msgstr ""
 
 #: apps/remix/app/components/embed/embed-direct-template-client-page.tsx
@@ -3110,6 +3272,18 @@ msgstr "Voltooid op {formattedDate}"
 #: apps/remix/app/components/general/analytics/analytics-activity-table-card.tsx
 #: apps/remix/app/components/general/analytics/analytics-overview-cards.tsx
 msgid "Completion rate"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Condition groups are nested too deeply"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Conditions are evaluated and actions run."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Conditions are evaluated and logged but no actions run. Useful for tuning a rule."
 msgstr ""
 
 #: packages/lib/constants/pdf-viewer-i18n.ts
@@ -3199,7 +3373,6 @@ msgid "Configure when and how often reminder emails are sent to recipients who h
 msgstr "Configureer wanneer en hoe vaak herinneringsmails worden verzonden naar ontvangers die het ondertekenen nog niet hebben voltooid. De standaardinstelling van het team wordt gebruikt wanneer \"overerven\" is geselecteerd."
 
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
-#: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Confirm"
 msgstr "Bevestigen"
@@ -3249,6 +3422,10 @@ msgstr "Neem contact met ons op"
 msgid "Contact your organisation owner to upgrade plans."
 msgstr ""
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "contains"
+msgstr ""
+
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "Content"
 msgstr "Inhoud"
@@ -3267,6 +3444,7 @@ msgid "Context"
 msgstr "Context"
 
 #: apps/remix/app/components/dialogs/assistant-confirmation-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-view.tsx
@@ -3409,6 +3587,10 @@ msgstr "Gekopieerd naar klembord"
 msgid "Copy"
 msgstr "Kopiëren"
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+msgid "Copy it now to verify requests. You won't be able to see it again."
+msgstr ""
+
 #: packages/ui/components/document/document-share-button.tsx
 msgid "Copy Link"
 msgstr "Link kopiëren"
@@ -3446,6 +3628,10 @@ msgstr ""
 msgid "Could not connect to the Hill Sign embed. Close this window and try again."
 msgstr ""
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "count is greater than"
+msgstr ""
+
 #: apps/remix/app/components/general/organisation-usage-reset-button.tsx
 msgid "Counter reset."
 msgstr "Teller opnieuw ingesteld."
@@ -3468,6 +3654,10 @@ msgstr "Maak een <0>gratis account</0> aan om op elk moment toegang te hebben to
 #: apps/remix/app/components/forms/signup.tsx
 msgid "Create a new account"
 msgstr "Een nieuw account aanmaken"
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Create a new token if this one has expired. They last 1 hour by default."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/admin-user-create-dialog.tsx
 msgid "Create a new user. A welcome email will be sent with a link to set their password."
@@ -3564,6 +3754,10 @@ msgstr "Map maken"
 msgid "Create group"
 msgstr "Groep aanmaken"
 
+#: packages/ui/components/field/field-group-autocomplete-input.tsx
+msgid "Create Group"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/team-group-create-dialog.tsx
 msgid "Create Groups"
 msgstr "Groepen aanmaken"
@@ -3622,6 +3816,10 @@ msgstr "Sjabloon maken"
 msgid "Create the document as pending and ready to sign."
 msgstr "Maak het document aan als in behandeling en klaar om te ondertekenen."
 
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Create the presign token with an API token from the team that owns it."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 msgid "Create token"
@@ -3654,6 +3852,7 @@ msgstr "Maak je account aan en begin met het gebruik van moderne documentenonder
 #: apps/remix/app/components/general/template/template-page-view-information.tsx
 #: apps/remix/app/components/tables/admin-email-transports-table.tsx
 #: apps/remix/app/components/tables/admin-organisation-overview-table.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/documents-table.tsx
 #: apps/remix/app/components/tables/inbox-table.tsx
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
@@ -3973,6 +4172,7 @@ msgstr "verwijderen"
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-item-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelopes-bulk-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/folder-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
@@ -3987,6 +4187,7 @@ msgstr "verwijderen"
 #: apps/remix/app/components/dialogs/webhook-delete-dialog.tsx
 #: apps/remix/app/components/general/document/document-page-view-dropdown.tsx
 #: apps/remix/app/components/general/folder/folder-card.tsx
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
 #: apps/remix/app/components/tables/admin-claims-table.tsx
 #: apps/remix/app/components/tables/admin-email-transports-table.tsx
 #: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
@@ -4058,6 +4259,10 @@ msgstr "E-mailtransport verwijderen"
 msgid "Delete Envelope"
 msgstr "Envelope verwijderen"
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
+msgid "Delete external 2FA endpoint"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/folder-delete-dialog.tsx
 msgid "Delete Folder"
 msgstr "Map verwijderen"
@@ -4126,6 +4331,10 @@ msgstr "Verwijder je account en alle inhoud, inclusief voltooide documenten. Dez
 msgid "Deleted"
 msgstr "Verwijderd"
 
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "Deleted user or rule"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/account-delete-dialog.tsx
 msgid "Deleting account..."
 msgstr "Account wordt verwijderd..."
@@ -4133,6 +4342,10 @@ msgstr "Account wordt verwijderd..."
 #: apps/remix/app/components/dialogs/admin-organisation-delete-dialog.tsx
 msgid "Deletion scheduled"
 msgstr "Verwijdering gepland"
+
+#: apps/remix/app/components/forms/admin-tag-form.tsx
+msgid "Description"
+msgstr ""
 
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
 msgid "Destination"
@@ -4294,17 +4507,30 @@ msgstr "Account uitschakelen"
 msgid "Disable Account"
 msgstr "Account uitschakelen"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Disable organisation emails"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/account-delete-dialog.tsx
 msgid "Disable Two Factor Authentication before deleting your account."
 msgstr "Schakel twee‑factor‑authenticatie uit voordat je je account verwijdert."
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Disable user"
+msgstr ""
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 #: apps/remix/app/components/tables/scoped-webhooks-table.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+#: packages/lib/constants/admin-rules-translations.ts
 msgid "Disabled"
 msgstr "Uitgeschakeld"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Disables the user's account, so they can't sign in until an administrator re-enables them."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Disabling direct link signing will prevent anyone from accessing the link."
@@ -4547,6 +4773,10 @@ msgstr "Documentinbox"
 msgid "Document is already uploaded"
 msgstr "Document is al geüpload"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Document is sent"
+msgstr ""
+
 #: apps/remix/app/components/general/legacy-field-warning-popover.tsx
 msgid "Document is using legacy field insertion"
 msgstr "Document gebruikt verouderde veldinvoeging"
@@ -4763,19 +4993,24 @@ msgstr "Document wordt permanent verwijderd"
 #: apps/remix/app/components/tables/admin-organisation-stats-table.tsx
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.legacy_editor.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.folders._index.tsx
 #: apps/remix/app/routes/_profile+/p.$url.tsx
+#: packages/lib/utils/settings-nav.ts
+#: packages/lib/utils/settings-nav.ts
 msgid "Documents"
 msgstr "Documenten"
 
 #: apps/remix/app/components/general/document-signing/document-signing-attachments-popover.tsx
 msgid "Documents and resources related to this envelope."
 msgstr "Documenten en bronnen die bij deze envelop horen."
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Documents and templates from the V1 editor open in <0>EmbedUpdateDocumentV1</0> or <1>EmbedUpdateTemplateV1</1>."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "Documents cancelled"
@@ -4880,10 +5115,10 @@ msgid "Don't repeat"
 msgstr "Niet herhalen"
 
 #: apps/remix/app/components/dialogs/team-delete-dialog.tsx
-#: apps/remix/app/components/dialogs/team-delete-dialog.tsx
 msgid "Don't transfer (Delete all documents)"
 msgstr "Niet overdragen (alle documenten verwijderen)"
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 msgid "Done"
 msgstr ""
@@ -5063,6 +5298,10 @@ msgstr "Bijv. 0"
 msgid "E.g. 100"
 msgstr "Bijv. 100"
 
+#: apps/remix/app/components/forms/admin-tag-form.tsx
+msgid "e.g. Changed X setting because of Y"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 msgid "e.g. Removed at the sender's request"
 msgstr ""
@@ -5071,10 +5310,13 @@ msgstr ""
 msgid "e.g. Resend (free plans)"
 msgstr "bijv. Resend (gratis abonnementen)"
 
+#: apps/remix/app/components/general/admin-tags-section.tsx
 #: apps/remix/app/components/general/document/document-page-view-button.tsx
 #: apps/remix/app/components/general/document/document-page-view-dropdown.tsx
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
 #: apps/remix/app/components/tables/admin-dashboard-users-table.tsx
 #: apps/remix/app/components/tables/admin-email-transports-table.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/documents-table-action-button.tsx
 #: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
 #: apps/remix/app/components/tables/scoped-webhooks-table.tsx
@@ -5090,9 +5332,17 @@ msgstr "Bewerken"
 msgid "Edit Email Transport"
 msgstr "E-mailtransport bewerken"
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
+msgid "Edit endpoint"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/envelope-item-edit-dialog.tsx
 msgid "Edit Item"
 msgstr "Item bewerken"
+
+#: apps/remix/app/components/dialogs/admin-tag-update-dialog.tsx
+msgid "Edit tag"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id._index.tsx
 msgid "Edit Template"
@@ -5101,6 +5351,14 @@ msgstr "Sjabloon bewerken"
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "Edit webhook"
 msgstr "Webhook bewerken"
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "Edited {editedAt}"
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Editor version mismatch"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/team-email-add-dialog.tsx
 #: apps/remix/app/components/dialogs/team-email-update-dialog.tsx
@@ -5207,13 +5465,13 @@ msgstr "E-maildistributie moet zijn ingeschakeld op het tabblad Algemene instell
 msgid "Email document settings"
 msgstr "Instellingen voor document-e-mail"
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
-msgid "Email Domains"
-msgstr "E-maildomeinen"
-
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
 msgid "Email is required"
 msgstr "E-mailadres is verplicht"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Email is sent"
+msgstr ""
 
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Email Options"
@@ -5297,8 +5555,8 @@ msgstr "E-mail de ondertekenaar als het document nog in behandeling is"
 msgid "Email transport"
 msgstr "E-mailtransport"
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-transports._index.tsx
+#: packages/lib/utils/settings-nav.ts
 msgid "Email Transports"
 msgstr "E-mailtransports"
 
@@ -5330,6 +5588,14 @@ msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 msgid "Embed sessions"
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Embedded editor"
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Embedding docs"
 msgstr ""
 
 #: packages/ui/primitives/document-flow/add-fields.tsx
@@ -5440,13 +5706,30 @@ msgstr "Bijgevoegde documenten"
 msgid "Endpoint (optional)"
 msgstr "Endpoint (optioneel)"
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
+msgid "Endpoint deleted"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
+msgid "Endpoint updated"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
+msgid "Endpoint URL"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "ends with"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Enforce"
+msgstr ""
+
 #: packages/lib/constants/i18n.ts
 msgid "English"
 msgstr "Engels"
-
-#: apps/remix/app/routes/embed+/v2+/authoring+/_layout.tsx
-msgid "Ensure that you are using the embedding token, not the API token"
-msgstr "Zorg ervoor dat je het embedding-token gebruikt en niet het API-token"
 
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx
@@ -5471,6 +5754,10 @@ msgstr "Voer een naam in voor je nieuwe map. Mappen helpen je je items te organi
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
 msgid "Enter a new title"
 msgstr "Voer een nieuwe titel in"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Enter a number"
+msgstr ""
 
 #: apps/remix/app/components/general/rate-limit-array-input.tsx
 msgid "Enter a window, e.g. 5m"
@@ -5521,6 +5808,10 @@ msgstr "Voer het e-mailadres van de volgende ondertekenaar in"
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Enter the next signer's name"
 msgstr "Voer de naam van de volgende ondertekenaar in"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Enter two numbers, smallest first"
+msgstr ""
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Enter verification code"
@@ -5630,6 +5921,18 @@ msgstr "Enveloptitel"
 msgid "Envelope updated"
 msgstr "Envelope bijgewerkt"
 
+#: apps/remix/app/routes/embed+/v1+/multisign+/_index.tsx
+msgid "Envelopes are not supported in this embed."
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Envelopes from the V2 editor open in <0>EmbedUpdateEnvelope</0>."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "equals"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-enable-dialog.tsx
@@ -5722,13 +6025,17 @@ msgid "esc"
 msgstr ""
 
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 msgid "Event"
 msgstr "Gebeurtenis"
 
 #: apps/remix/app/components/dialogs/webhook-test-dialog.tsx
 msgid "Event Type"
 msgstr "Gebeurtenistype"
+
+#: apps/remix/app/routes/_authenticated+/admin+/tags._index.tsx
+msgid "Every tag on a user or organisation, added by an admin or a rule."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/folder-update-dialog.tsx
 #: packages/lib/constants/document-visibility.ts
@@ -5791,18 +6098,34 @@ msgstr ""
 msgid "Expires in {0}"
 msgstr "Verloopt over {0}"
 
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+msgid "External 2FA codes"
+msgstr ""
+
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: packages/ui/primitives/document-flow/add-settings.tsx
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "External ID"
 msgstr "Externe ID"
 
+#: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
+#: packages/lib/server-only/pdf/generate-certificate-pdf.ts
+msgid "External Two-Factor Authentication"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Extracting contact details"
 msgstr "Contactgegevens extraheren"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "failed"
+msgstr ""
+
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 msgid "Failed"
 msgstr "Mislukt"
 
@@ -5989,6 +6312,10 @@ msgctxt "Audit log format"
 msgid "Field unsigned"
 msgstr "Veld niet ondertekend"
 
+#: packages/lib/client-only/hooks/use-editor-fields.ts
+msgid "Field validation removed"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
@@ -5998,6 +6325,10 @@ msgstr "Velden"
 #: apps/remix/app/components/general/legacy-field-warning-popover.tsx
 msgid "Fields updated"
 msgstr "Velden bijgewerkt"
+
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
+msgid "Fields with the same group ID act as one field. They are inserted together and share validation rules."
+msgstr ""
 
 #: packages/ui/lib/handle-dropzone-rejection.tsx
 msgid "File is larger than {APP_DOCUMENT_UPLOAD_SIZE_LIMIT}MB"
@@ -6037,6 +6368,30 @@ msgstr "Vul de gegevens in om een nieuwe abonnementsclaim aan te maken."
 
 #: apps/remix/app/components/forms/editor/editor-content-shape-form.tsx
 msgid "Fill Opacity"
+msgstr ""
+
+#: apps/remix/app/components/tables/admin-dashboard-users-table.tsx
+msgid "Filter by role"
+msgstr ""
+
+#: packages/lib/utils/settings-nav.test.ts
+msgid "First"
+msgstr ""
+
+#: packages/lib/utils/settings-nav.test.ts
+msgid "First child"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Flag account for review"
+msgstr ""
+
+#: packages/lib/constants/admin-tags-translations.ts
+msgid "Flagged for review"
+msgstr ""
+
+#: packages/lib/utils/settings-nav.test.ts
+msgid "Flat"
 msgstr ""
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
@@ -6302,6 +6657,11 @@ msgstr "Groen"
 msgid "Group"
 msgstr "Groep"
 
+#. placeholder {0}: groupIds[0]
+#: packages/lib/client-only/hooks/use-editor-fields.ts
+msgid "Group \"{0}\" no longer satisfies its validation rule, so the rule has been removed from its fields."
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/recipient-step-card.tsx
 msgid "Group {stepLabel}"
 msgstr ""
@@ -6314,10 +6674,22 @@ msgstr "Groep is aangemaakt."
 msgid "Group has been updated successfully"
 msgstr "Groep is succesvol bijgewerkt"
 
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
+msgid "Group ID"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/organisation-group-create-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
 msgid "Group Name"
 msgstr "Groepsnaam"
+
+#: packages/lib/client-only/hooks/use-editor-fields.ts
+msgid "Group validation removed"
+msgstr ""
+
+#: packages/ui/components/field/envelope-field-group-bar.tsx
+msgid "Grouped field"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/team-group-create-dialog.tsx
 #: apps/remix/app/components/tables/organisation-members-table.tsx
@@ -6448,6 +6820,10 @@ msgstr ""
 msgid "Hide fields"
 msgstr ""
 
+#: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
+msgid "Hide Option Labels"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-content-drag-drop.tsx
 #: packages/lib/utils/envelope-content-translations.ts
 msgid "Highlight"
@@ -6546,6 +6922,10 @@ msgstr "Ontvangers identificeren"
 
 #: apps/remix/app/components/forms/email-preferences-form.tsx
 msgid "If a custom message has been provided while configuring the document, it replaces the default body text, but the heading still follows this setting."
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "If the token has a scope, it must match the ID you are editing."
 msgstr ""
 
 #: packages/email/templates/reset-password.tsx
@@ -6727,6 +7107,10 @@ msgstr "Initialen-instellingen"
 msgid "Inserted"
 msgstr "Ingevoegd"
 
+#: packages/lib/utils/settings-nav.ts
+msgid "Insights"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/admin+/tokens.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/tokens.tsx
 msgid "Instance API Tokens"
@@ -6768,13 +7152,25 @@ msgstr "Ongeldig e-mailadres"
 msgid "Invalid Embedding Parameters"
 msgstr "Ongeldige embedding-parameters"
 
-#: apps/remix/app/routes/embed+/v1+/authoring+/_layout.tsx
-msgid "Invalid embedding presign token provided"
-msgstr "Ongeldige embedding-presign-token opgegeven"
+#: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
+msgid "Invalid field group"
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Invalid ID"
+msgstr ""
 
 #: apps/remix/app/routes/_unauthenticated+/team.verify.email.$token.tsx
 msgid "Invalid link"
 msgstr "Ongeldige link"
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Invalid presign token"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Invalid regex"
+msgstr ""
 
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "Invalid token"
@@ -6858,6 +7254,46 @@ msgstr "IP‑adres"
 msgid "Irreversible actions for this organisation"
 msgstr "Onomkeerbare acties voor deze organisatie"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is between"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is empty"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is false"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is greater than"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is greater than or equal to"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is in list"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is less than"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is less than or equal to"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "is true"
+msgstr ""
+
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "It is crucial to keep your contact information, especially your email address, up to date with us. Please notify us immediately of any changes to ensure that you continue to receive all necessary communications."
 msgstr "Het is essentieel dat je je contactgegevens, met name je e‑mailadres, up‑to‑date houdt. Stel ons onmiddellijk op de hoogte van wijzigingen om ervoor te zorgen dat je alle noodzakelijke communicatie blijft ontvangen."
@@ -6914,7 +7350,7 @@ msgstr "Lid geworden"
 msgid "Joined {0}"
 msgstr "Toegetreden {0}"
 
-#: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
+#: apps/remix/app/components/general/settings-sidebar-mobile.tsx
 msgid "Jump to"
 msgstr ""
 
@@ -7124,6 +7560,10 @@ msgctxt "Action button to link template to public profile"
 msgid "Link template"
 msgstr "Sjabloon koppelen"
 
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Link unavailable"
+msgstr ""
+
 #: packages/email/templates/organisation-account-link-confirmation.tsx
 msgid "Link your Hill Sign account"
 msgstr ""
@@ -7181,12 +7621,17 @@ msgstr "Laden..."
 msgid "Local timezone"
 msgstr "Lokale tijdzone"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Log only"
+msgstr ""
+
 #: apps/remix/app/components/general/direct-template/direct-template-signing-auth-page.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-account.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-page.tsx
 msgid "Login"
 msgstr "Inloggen"
 
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 msgid "Logs"
 msgstr "Logboeken"
@@ -7354,6 +7799,14 @@ msgstr "Markeren als bekeken"
 msgid "Mark as Viewed"
 msgstr "Markeren als bekeken"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Marks the user's account for manual review by an administrator."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "matches regex"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "MAU (created document)"
 msgstr "MAU (document aangemaakt)"
@@ -7504,6 +7957,10 @@ msgstr "Wijzig de details van het e-mailtransport."
 msgid "Modify the details of the subscription claim."
 msgstr "Wijzig de details van de abonnementsclaim."
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Monitor"
+msgstr ""
+
 #: apps/remix/app/components/general/analytics/analytics-documents-over-time-card.tsx
 msgid "Monthly"
 msgstr "Maandelijks"
@@ -7522,6 +7979,10 @@ msgstr ""
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Monthly usage"
+msgstr ""
+
+#: packages/ui/primitives/split-button.tsx
+msgid "More options"
 msgstr ""
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
@@ -7551,6 +8012,11 @@ msgstr "Naar map verplaatsen"
 #: packages/ui/components/document/document-global-auth-access-select.tsx
 msgid "Multiple access methods can be selected."
 msgstr "Er kunnen meerdere toegangs­methoden worden geselecteerd."
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
+msgid "Must use HTTPS and respond within 5 seconds."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/folder-create-dialog.tsx
 msgid "My Folder"
@@ -7695,6 +8161,10 @@ msgstr "Volgende"
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Next Field"
 msgstr "Volgend veld"
+
+#: packages/ui/components/field/envelope-field-group-bar.tsx
+msgid "Next field in group"
+msgstr ""
 
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Next Recipient Email"
@@ -7891,6 +8361,10 @@ msgstr ""
 msgid "No reminders"
 msgstr "Geen herinneringen"
 
+#: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
+msgid "No response within 5 seconds, or the connection failed."
+msgstr ""
+
 #: packages/ui/components/document/document-global-auth-access-select.tsx
 #: packages/ui/components/document/document-global-auth-action-select.tsx
 msgid "No restrictions"
@@ -7975,6 +8449,7 @@ msgstr "Geen (Overschrijft globale instellingen)"
 msgid "Not available"
 msgstr ""
 
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.edit.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id._index.tsx
@@ -7989,9 +8464,18 @@ msgstr "Niet gevonden"
 msgid "Not set"
 msgstr "Niet ingesteld"
 
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
+msgid "Not set up"
+msgstr ""
+
 #: apps/remix/app/components/forms/signin.tsx
 msgid "Not supported"
 msgstr "Niet ondersteund"
+
+#: packages/lib/constants/admin-rules-translations.ts
+#: packages/lib/constants/admin-tags-translations.ts
+msgid "Note"
+msgstr ""
 
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 msgid "Nothing cancelled"
@@ -8059,6 +8543,10 @@ msgstr ""
 msgid "On"
 msgstr "Aan"
 
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "On staging, set the <0>host</0> prop to https://stg-app.documenso.com."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 msgid "On this page, you can create a new webhook."
 msgstr "Op deze pagina kun je een nieuwe webhook aanmaken."
@@ -8119,6 +8607,10 @@ msgstr ""
 msgid "Only admins can access and view the document"
 msgstr "Alleen beheerders kunnen toegang krijgen tot en het document bekijken"
 
+#: apps/remix/app/components/forms/admin-tag-form.tsx
+msgid "Only admins can see this."
+msgstr ""
+
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Only managers and above can access and view the document"
 msgstr "Alleen managers en hoger kunnen toegang krijgen tot en het document bekijken"
@@ -8167,6 +8659,10 @@ msgstr "Menu openen"
 msgid "Opened"
 msgstr "Geopend"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Operator is not valid for this field"
+msgstr ""
+
 #: apps/remix/app/components/forms/editor/editor-field-dropdown-form.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
@@ -8179,6 +8675,14 @@ msgstr "Optie 1"
 msgid "Option value cannot be empty"
 msgstr "Optiewaarde mag niet leeg zijn"
 
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
+msgid "Optional external ID"
+msgstr ""
+
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
+msgid "Optional group ID"
+msgstr ""
+
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Optional. Shown instead of the logo when the viewer's theme is dark. Leave empty to reuse the logo."
 msgstr ""
@@ -8186,6 +8690,10 @@ msgstr ""
 #: apps/remix/app/components/dialogs/sign-field-dropdown-dialog.tsx
 msgid "Options"
 msgstr "Opties"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "or"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 #: apps/remix/app/components/forms/signup.tsx
@@ -8201,6 +8709,7 @@ msgstr "Of ga verder met"
 #: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
 #: apps/remix/app/components/tables/admin-organisation-stats-table.tsx
 #: apps/remix/app/components/tables/admin-organisations-table.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/admin-user-teams-table.tsx
 #: apps/remix/app/components/tables/templates-table-view-filter.tsx
 #: apps/remix/app/components/tables/templates-table.tsx
@@ -8220,6 +8729,10 @@ msgstr "Organisatiebeheerder"
 #: apps/remix/app/components/dialogs/admin-organisation-create-dialog.tsx
 msgid "Organisation created"
 msgstr "Organisatie aangemaakt"
+
+#: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
+msgid "Organisation creation blocked"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
 msgid "Organisation group not found"
@@ -8246,8 +8759,8 @@ msgstr ""
 msgid "Organisation ID"
 msgstr "Organisatie-ID"
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-insights._index.tsx
+#: packages/lib/utils/settings-nav.ts
 msgid "Organisation Insights"
 msgstr "Organisatie-inzichten"
 
@@ -8259,6 +8772,10 @@ msgstr "Organisatie-uitnodiging"
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 msgid "Organisation invitations have been sent."
 msgstr "Organisatie-uitnodigingen zijn verzonden."
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Organisation is created or renamed"
+msgstr ""
 
 #: packages/lib/constants/organisations-translations.ts
 msgid "Organisation Manager"
@@ -8309,8 +8826,8 @@ msgstr "Organisatierol"
 msgid "Organisation Settings"
 msgstr "Organisatie-instellingen"
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
+#: packages/lib/utils/settings-nav.ts
 msgid "Organisation Stats"
 msgstr "Organisatiestatistieken"
 
@@ -8325,6 +8842,10 @@ msgstr "Organisatiesjabloon"
 #: apps/remix/app/components/tables/templates-table.tsx
 msgid "Organisation templates are shared across all teams within the same organisation. Only the owning team can edit them."
 msgstr "Organisatiesjablonen worden gedeeld tussen alle teams binnen dezelfde organisatie. Alleen het eigenaarsteam kan ze bewerken."
+
+#: apps/remix/app/components/forms/organisation-update-form.tsx
+msgid "Organisation update blocked"
+msgstr ""
 
 #: apps/remix/app/components/forms/organisation-update-form.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
@@ -8345,9 +8866,10 @@ msgstr "Openstaande uitnodigingen op organisatieniveau voor de moederorganisatie
 
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/components/general/use-admin-search-categories.ts
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/organisations.tsx
+#: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 msgid "Organisations"
 msgstr "Organisaties"
@@ -8450,6 +8972,10 @@ msgstr "Pagina {pageNumber} van {numPages}"
 msgctxt "Partially signed document (adjective)"
 msgid "Partial"
 msgstr "Gedeeltelijk"
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Pass a presign token, not an API token."
+msgstr ""
 
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-dialog.tsx
@@ -8660,6 +9186,10 @@ msgstr "Placeholder"
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
 msgid "Plans without a transport use the system default mailer."
 msgstr "Abonnementen zonder transport gebruiken de standaard systeemmailer."
+
+#: packages/lib/utils/settings-nav.ts
+msgid "Platform"
+msgstr ""
 
 #. placeholder {0}: _(actionVerb).toLowerCase()
 #: packages/email/template-components/template-document-invite.tsx
@@ -8911,7 +9441,6 @@ msgstr "Pos Y:"
 msgid "Pre-formatted CSV template with example data."
 msgstr "Vooraf opgemaakte CSV-sjabloon met voorbeeldgegevens."
 
-#: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 msgid "Preferences"
@@ -8939,6 +9468,10 @@ msgstr "Bekijk een voorbeeld van het document voordat u het verstuurt"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-preview-page.tsx
 msgid "Preview what the signed document will look like with placeholder data"
 msgstr "Bekijk een voorbeeld van hoe het ondertekende document eruitziet met placeholdergegevens"
+
+#: packages/ui/components/field/envelope-field-group-bar.tsx
+msgid "Previous field in group"
+msgstr ""
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Primary"
@@ -8993,6 +9526,10 @@ msgstr "Profiel is momenteel <0>verborgen</0>."
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 msgid "Profile is currently <0>visible</0>."
 msgstr "Profiel is momenteel <0>zichtbaar</0>."
+
+#: apps/remix/app/components/forms/profile.tsx
+msgid "Profile update blocked"
+msgstr ""
 
 #: apps/remix/app/components/forms/profile.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
@@ -9063,6 +9600,10 @@ msgstr "Radio-instellingen"
 msgid "Radio values"
 msgstr "Radiowaarden"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "ran"
+msgstr ""
+
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
@@ -9095,6 +9636,7 @@ msgstr "Klaar"
 
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
+#: packages/lib/constants/admin-rules-translations.ts
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Reason"
 msgstr "Reden"
@@ -9199,6 +9741,10 @@ msgstr "E-mail over verlopen ondertekenaar"
 msgid "Recipient failed to validate a 2FA token for the document"
 msgstr "Ontvanger kon een 2FA-token voor het document niet valideren"
 
+#: packages/lib/utils/document-audit-logs.ts
+msgid "Recipient failed to validate an external 2FA token for the document"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 #: packages/ui/primitives/document-flow/field-item.tsx
 msgid "Recipient ID:"
@@ -9228,6 +9774,10 @@ msgstr "Ontvanger heeft een 2FA-token voor het document aangevraagd"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "Recipient requested a remote signature"
 msgstr "Ontvanger heeft een externe handtekening aangevraagd"
+
+#: packages/lib/utils/document-audit-logs.ts
+msgid "Recipient requested an external 2FA token for the document"
+msgstr ""
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Recipient signed"
@@ -9261,6 +9811,10 @@ msgstr "Ontvanger bijgewerkt"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "Recipient validated a 2FA token for the document"
 msgstr "Ontvanger heeft een 2FA-token voor het document gevalideerd"
+
+#: packages/lib/utils/document-audit-logs.ts
+msgid "Recipient validated an external 2FA token for the document"
+msgstr ""
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "Recipient viewed the document"
@@ -9302,6 +9856,10 @@ msgstr "Ontvangerstatistieken"
 msgid "Recipients that will be automatically added to new documents."
 msgstr "Ontvangers die automatisch aan nieuwe documenten worden toegevoegd."
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
+msgid "Recipients who need an external 2FA code won't be able to sign, and you won't be able to send documents that require one. A new endpoint gets a new signing secret."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 msgid "Recipients will be able to sign the document once sent"
 msgstr "Ontvangers kunnen het document ondertekenen zodra het is verzonden"
@@ -9326,6 +9884,10 @@ msgstr "Recordtype"
 #: apps/remix/app/components/dialogs/organisation-email-domain-records-dialog.tsx
 msgid "Record Value"
 msgstr "Recordwaarde"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Records the match without taking any other action."
+msgstr ""
 
 #: apps/remix/app/components/forms/2fa/recovery-code-list.tsx
 msgid "Recovery code copied"
@@ -9473,9 +10035,11 @@ msgstr "Herinneringen"
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: apps/remix/app/components/forms/avatar-image.tsx
 #: apps/remix/app/components/forms/branding-logo-field.tsx
+#: apps/remix/app/components/general/admin-tags-section.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-field-container.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page-renderer.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/organisation-member-invites-table.tsx
 #: apps/remix/app/components/tables/organisation-members-table.tsx
 #: apps/remix/app/components/tables/settings-public-profile-templates-table.tsx
@@ -9521,6 +10085,10 @@ msgstr "Ontvanger verwijderen"
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 msgid "Remove Recipient"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
+msgid "Remove tag"
 msgstr ""
 
 #: apps/remix/app/components/dialogs/team-email-delete-dialog.tsx
@@ -9604,6 +10172,10 @@ msgstr "2FA vereisen"
 #: packages/lib/constants/document-auth.ts
 msgid "Require account"
 msgstr "Account vereisen"
+
+#: packages/lib/constants/document-auth.ts
+msgid "Require external 2FA"
+msgstr ""
 
 #: packages/lib/constants/document-auth.ts
 msgid "Require passkey"
@@ -9842,6 +10414,34 @@ msgstr ""
 msgid "Rows per page"
 msgstr "Rijen per pagina"
 
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "Rule: {ruleName}"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Runs after a new account is created through email, OAuth or SSO sign-up."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Runs before a document is distributed to its recipients."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Runs before a signing request, reminder, completion or rejection email is sent."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Runs before a team is created or its name is changed."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Runs before an organisation is created or its name is changed."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Runs when any user updates their profile name."
+msgstr ""
+
 #: apps/remix/app/components/forms/editor/editor-field-initials-form.tsx
 msgid "Sans-Serif"
 msgstr ""
@@ -9865,6 +10465,7 @@ msgstr "Opslaan"
 msgid "Save as Template"
 msgstr "Opslaan als sjabloon"
 
+#: apps/remix/app/components/dialogs/admin-tag-update-dialog.tsx
 #: apps/remix/app/components/dialogs/email-transport-update-dialog.tsx
 #: apps/remix/app/components/forms/form-sticky-save-bar.tsx
 msgid "Save changes"
@@ -9890,27 +10491,39 @@ msgid "Sealing job started"
 msgstr "Verzegelingstaak gestart"
 
 #: apps/remix/app/components/general/app-nav-desktop.tsx
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.members.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.teams.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.groups.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.members.tsx
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
 msgid "Search"
 msgstr "Zoeken"
+
+#: apps/remix/app/routes/_authenticated+/admin+/documents._index.tsx
+msgid "Search and manage all documents"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations._index.tsx
 msgid "Search and manage all organisations"
 msgstr "Zoek en beheer alle organisaties"
 
+#: apps/remix/app/routes/_authenticated+/admin+/users._index.tsx
+msgid "Search and manage all users"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Search by claim ID or name"
 msgstr "Zoeken op claim-ID of naam"
+
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "Search by description, user or organisation"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents._index.tsx
 msgid "Search by document title, recipient:123, team:123 or user:123"
 msgstr ""
 
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 msgid "Search by ID"
 msgstr "Zoek op ID"
 
@@ -9994,9 +10607,21 @@ msgstr ""
 msgid "Search themes…"
 msgstr ""
 
+#: packages/lib/utils/settings-nav.test.ts
+msgid "Second"
+msgstr ""
+
+#: packages/lib/utils/settings-nav.test.ts
+msgid "Second child"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 msgid "Secret"
 msgstr "Geheim"
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+msgid "Secret copied to clipboard"
+msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
@@ -10025,6 +10650,10 @@ msgstr "Selecteren"
 msgid "Select a destination for this folder."
 msgstr "Selecteer een bestemming voor deze map."
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Select a field"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
 msgid "Select a field type"
 msgstr "Selecteer een veldtype"
@@ -10033,7 +10662,7 @@ msgstr "Selecteer een veldtype"
 msgid "Select a recipient"
 msgstr "Selecteer een ontvanger"
 
-#: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
+#: apps/remix/app/components/general/settings-sidebar-mobile.tsx
 msgid "Select a section"
 msgstr ""
 
@@ -10130,10 +10759,6 @@ msgstr "Selecteer leden om aan dit team toe te voegen"
 msgid "Select Option"
 msgstr "Selecteer optie"
 
-#: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
-msgid "Select Options"
-msgstr "Selecteer opties"
-
 #: apps/remix/app/components/general/default-recipients-multiselect-combobox.tsx
 msgid "Select or add recipients"
 msgstr "Selecteer of voeg ontvangers toe"
@@ -10227,10 +10852,12 @@ msgstr "Geselecteerde templates worden permanent verwijderd"
 #: apps/remix/app/components/dialogs/webhook-test-dialog.tsx
 #: packages/ui/primitives/document-flow/add-subject.tsx
 #: packages/ui/primitives/document-flow/add-subject.tsx
-#: packages/ui/primitives/document-flow/send-document-action-dialog.tsx
-#: packages/ui/primitives/document-flow/send-document-action-dialog.tsx
 msgid "Send"
 msgstr "Verzenden"
+
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
+msgid "Send 2FA codes to your recipients through your own channel, such as SMS."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/email-transport-send-test-dialog.tsx
 msgid "Send a test email using this transport to verify the configuration."
@@ -10259,7 +10886,6 @@ msgstr "Document verzenden"
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
-#: packages/ui/primitives/document-flow/send-document-action-dialog.tsx
 msgid "Send Document"
 msgstr "Document verzenden"
 
@@ -10300,6 +10926,8 @@ msgstr ""
 msgid "Send Status"
 msgstr "Verzendstatus"
 
+#: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
 #: apps/remix/app/components/tables/admin-email-transports-table.tsx
 msgid "Send test"
 msgstr "Test verzenden"
@@ -10323,6 +10951,10 @@ msgstr ""
 msgid "Sender reported"
 msgstr "Afzender gerapporteerd"
 
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Sending blocked"
+msgstr ""
+
 #: apps/remix/app/components/forms/forgot-password.tsx
 msgid "Sending Reset Email..."
 msgstr "Resetmail wordt verzonden..."
@@ -10334,7 +10966,7 @@ msgstr "Verzenden..."
 #: apps/remix/app/components/general/analytics/analytics-activity-table-card.tsx
 #: apps/remix/app/components/general/document/document-page-view-recipients.tsx
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Sent"
@@ -10368,6 +11000,14 @@ msgstr "Stel een wachtwoord in"
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "Set Password"
 msgstr "Stel wachtwoord in"
+
+#: apps/remix/app/components/general/webhook-external-2fa-card.tsx
+msgid "Set up"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+msgid "Set up external 2FA codes"
+msgstr ""
 
 #: apps/remix/app/components/embed/authoring/configure-document-view.tsx
 msgid "Set up your document properties and recipient information"
@@ -10712,6 +11352,10 @@ msgctxt "Recipient role progressive verb"
 msgid "Signing"
 msgstr "Ondertekenen"
 
+#: apps/remix/app/routes/_authenticated+/admin+/organisation-insights.$id.tsx
+msgid "Signing activity for this organisation's teams, users and documents"
+msgstr ""
+
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Signing Certificate"
@@ -10767,6 +11411,11 @@ msgstr "Ondertekeningsvolgorde is ingeschakeld."
 msgid "Signing Reminders"
 msgstr "Herinneringen voor ondertekening"
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+msgid "Signing secret"
+msgstr ""
+
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "Signing Status"
 msgstr "Ondertekeningsstatus"
@@ -10812,8 +11461,8 @@ msgstr "Sinds {0}"
 msgid "Site Banner"
 msgstr "Sitebanner"
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/site-settings.tsx
+#: packages/lib/utils/settings-nav.ts
 msgid "Site Settings"
 msgstr "Site‑instellingen"
 
@@ -10821,6 +11470,10 @@ msgstr "Site‑instellingen"
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Skip"
 msgstr "Overslaan"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "skipped"
+msgstr ""
 
 #: apps/remix/app/components/forms/editor/editor-content-generic-field-forms.tsx
 msgid "Solid"
@@ -10843,6 +11496,9 @@ msgstr ""
 msgid "Some signers have not been assigned a signature field. Please assign at least 1 signature field to each signer before proceeding."
 msgstr "Sommige ondertekenaars hebben geen handtekeningveld toegewezen gekregen. Wijs ten minste 1 handtekeningveld toe aan elke ondertekenaar voordat je doorgaat."
 
+#: apps/remix/app/components/dialogs/admin-tag-create-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-update-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-cancel-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-download-dialog.tsx
@@ -10856,6 +11512,7 @@ msgstr "Sommige ondertekenaars hebben geen handtekeningveld toegewezen gekregen.
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/direct-template/direct-template-signing-auth-page.tsx
@@ -11010,7 +11667,11 @@ msgstr "Spaans"
 msgid "Starting sign in..."
 msgstr ""
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "starts with"
+msgstr ""
+
+#: packages/lib/utils/settings-nav.ts
 msgid "Stats"
 msgstr "Statistieken"
 
@@ -11022,9 +11683,9 @@ msgstr "Statistieken"
 #: apps/remix/app/components/tables/inbox-table.tsx
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/components/tables/scoped-webhooks-table.tsx
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/documents._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/audit-log.tsx
 #: packages/lib/server-only/pdf/render-audit-logs.ts
 msgid "Status"
@@ -11047,6 +11708,10 @@ msgstr "Stap <0>{step} van {maxStep}</0>"
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 msgid "Stop"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Stops the event: the name change is not saved, or the document or email is not sent."
 msgstr ""
 
 #: apps/remix/app/components/embed/embed-popup-auth.tsx
@@ -11076,6 +11741,10 @@ msgstr "Onderwerp"
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Subject <0>(Optional)</0>"
 msgstr "Onderwerp <0>(optioneel)</0>"
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Submission blocked"
+msgstr ""
 
 #: apps/remix/app/components/forms/support-ticket-form.tsx
 msgid "Submit"
@@ -11108,6 +11777,9 @@ msgstr ""
 #: apps/remix/app/components/dialogs/admin-organisation-create-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-organisation-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-create-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-tag-update-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-create-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-item-delete-dialog.tsx
@@ -11153,11 +11825,11 @@ msgstr ""
 #: apps/remix/app/components/tables/organisation-member-invites-table.tsx
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
+#: apps/remix/app/components/tables/webhook-calls-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
 #: apps/remix/app/routes/embed+/v1+/authoring+/document.edit.$id.tsx
 #: apps/remix/app/routes/embed+/v1+/authoring+/template.edit.$id.tsx
 msgid "Success"
@@ -11204,6 +11876,25 @@ msgstr "Systeemvereisten"
 msgid "System Theme"
 msgstr "Systeemthema"
 
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "Tag"
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/admin+/tags._index.tsx
+#: apps/remix/app/routes/_authenticated+/admin+/tags._index.tsx
+#: packages/lib/utils/settings-nav.ts
+msgid "Tags"
+msgstr ""
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "Tags on this organisation. Only admins can see them."
+msgstr ""
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "Tags on this user. Only admins can see them."
+msgstr ""
+
 #: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
 #: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
 #: apps/remix/app/components/tables/admin-user-teams-table.tsx
@@ -11237,6 +11928,10 @@ msgstr "Teamtoewijzingen"
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Team Count"
 msgstr "Aantal teams"
+
+#: apps/remix/app/components/dialogs/team-create-dialog.tsx
+msgid "Team creation blocked"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 msgid "Team details"
@@ -11293,6 +11988,10 @@ msgstr "Teamgroepen"
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 msgid "Team ID"
 msgstr "Team-ID"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Team is created or renamed"
+msgstr ""
 
 #: packages/lib/constants/teams-translations.ts
 msgid "Team Manager"
@@ -11353,6 +12052,10 @@ msgstr "Teamrol"
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings._layout.tsx
 msgid "Team Settings"
 msgstr "Teaminstellingen"
+
+#: apps/remix/app/components/forms/team-update-form.tsx
+msgid "Team update blocked"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Team url"
@@ -11527,6 +12230,15 @@ msgstr "Testmail verzonden."
 #: apps/remix/app/components/dialogs/email-transport-send-test-dialog.tsx
 msgid "Test failed."
 msgstr "Test mislukt."
+
+#: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
+msgid "Test request accepted"
+msgstr ""
+
+#: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
+#: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
+msgid "Test request failed"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/webhook-test-dialog.tsx
 msgid "Test Webhook"
@@ -11772,6 +12484,10 @@ msgstr "De naam van het document"
 msgid "The documents will remain in your dashboard marked as Cancelled"
 msgstr "De documenten blijven in uw dashboard staan met de status Geannuleerd"
 
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "The editor could not be opened."
+msgstr ""
+
 #: apps/remix/app/components/forms/email-preferences-form.tsx
 msgid "The email address which will show up in the \"Reply To\" field in emails"
 msgstr "Het e-mailadres dat in het veld \"Reply-To\" in e-mails wordt weergegeven"
@@ -11788,6 +12504,11 @@ msgstr "Het opgegeven e-mailadres of wachtwoord is onjuist."
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "The events that will trigger a webhook to be sent to your URL."
 msgstr "De gebeurtenissen die een webhook naar je URL laten sturen."
+
+#. placeholder {0}: leavingFields[0].groupId
+#: packages/lib/client-only/hooks/use-editor-fields.ts
+msgid "The field left group \"{0}\" and cannot satisfy its validation rule on its own, so the rule has been removed from the field."
+msgstr ""
 
 #: apps/remix/app/components/general/legacy-field-warning-popover.tsx
 msgid "The fields have been updated to the new field insertion method successfully"
@@ -11925,6 +12646,22 @@ msgstr "De ontvanger moet het document ondertekenen voordat het kan worden volto
 msgid "The recipient is required to view the document for it to be completed."
 msgstr "De ontvanger moet het document bekijken voordat het kan worden voltooid."
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "The rule is stored but never evaluated."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
+msgid "The rule that added it can add it again the next time it matches."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "The sender of this document has sent you a 6-digit verification code. Please enter it below to complete the document."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "The sender of this document will send you a 6-digit code"
+msgstr ""
+
 #: packages/ui/components/document/document-share-button.tsx
 msgid "The sharing link could not be created at this time. Please try again."
 msgstr "De deellink kon op dit moment niet worden aangemaakt. Probeer het opnieuw."
@@ -11951,6 +12688,10 @@ msgstr "De onderteken-deadline voor dit document is verstreken. Neem contact op 
 #: packages/ui/primitives/document-flow/add-subject.tsx
 msgid "The signing link has been copied to your clipboard."
 msgstr "De ondertekeningslink is naar je klembord gekopieerd."
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
+msgid "The signing secret stays the same."
+msgstr ""
 
 #: packages/email/templates/recipient-expired.tsx
 msgid "The signing window for \"{recipientName}\" on document \"{documentName}\" has expired."
@@ -11991,6 +12732,10 @@ msgstr "De sjabloon die u zoekt, kon niet worden gevonden."
 msgid "The template you are looking for may have been removed, renamed or may have never existed."
 msgstr "De sjabloon die u zoekt, is mogelijk verwijderd, hernoemd of heeft misschien nooit bestaan."
 
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "The token is missing, has expired, or is scoped to a different document, template or envelope."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/token-delete-dialog.tsx
 msgid "The token was deleted successfully."
 msgstr "Het token is succesvol verwijderd."
@@ -12018,6 +12763,11 @@ msgstr "De typen handtekeningen die ontvangers mogen gebruiken bij het onderteke
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "The URL for Hill Sign to send webhook events to."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
+msgid "The URL must use HTTPS."
 msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
@@ -12111,6 +12861,10 @@ msgstr ""
 msgid "Thickness"
 msgstr ""
 
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "Things to check"
+msgstr ""
+
 #: apps/remix/app/components/forms/signin.tsx
 msgid "This account has been disabled. Please contact support."
 msgstr "Dit account is uitgeschakeld. Neem contact op met de ondersteuning."
@@ -12140,6 +12894,18 @@ msgstr "Deze actie is omkeerbaar, maar wees voorzichtig, want het account kan bl
 msgid "This can take a minute or two depending on the size of your document."
 msgstr "Dit kan een of twee minuten duren, afhankelijk van de grootte van uw document."
 
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
+msgid "This can't be undone."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
+#: apps/remix/app/components/dialogs/team-create-dialog.tsx
+#: apps/remix/app/components/forms/organisation-update-form.tsx
+#: apps/remix/app/components/forms/profile.tsx
+#: apps/remix/app/components/forms/team-update-form.tsx
+msgid "This change is blocked. Please contact support if you believe this is a mistake."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "This claim is locked and cannot be deleted."
 msgstr "Deze claim is vergrendeld en kan niet worden verwijderd."
@@ -12167,6 +12933,14 @@ msgstr ""
 #: packages/email/template-components/template-document-super-delete.tsx
 msgid "This document can not be recovered, if you would like to dispute the reason for future documents please contact support."
 msgstr "Dit document kan niet worden teruggezet. Als je de reden voor toekomstige documenten wilt betwisten, neem dan contact op met de ondersteuning."
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "This document can't be sent. Please contact support if you believe this is a mistake."
+msgstr ""
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "This document can't be submitted. Please contact the sender if you believe this is a mistake."
+msgstr ""
 
 #: apps/remix/app/components/embed/authoring/configure-document-upload.tsx
 msgid "This document cannot be changed"
@@ -12340,6 +13114,10 @@ msgstr "Deze functie is niet beschikbaar in je huidige abonnement."
 msgid "This field cannot be modified or deleted. When you share this template's direct link or add it to your public profile, anyone who accesses it can input their name and email, and fill in the fields assigned to them."
 msgstr "Dit veld kan niet worden gewijzigd of verwijderd. Wanneer je de directe link van deze sjabloon deelt of aan je openbare profiel toevoegt, kan iedereen die toegang heeft zijn naam en e-mailadres invoeren en de aan hem toegewezen velden invullen."
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "This field is required"
+msgstr ""
+
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "This file type isn't supported. Please upload a PDF or Word document."
 msgstr "Dit bestandstype wordt niet ondersteund. Upload een PDF- of Word-document."
@@ -12347,6 +13125,14 @@ msgstr "Dit bestandstype wordt niet ondersteund. Upload een PDF- of Word-documen
 #: apps/remix/app/components/dialogs/folder-delete-dialog.tsx
 msgid "This folder contains multiple items. Deleting it will remove all subfolders and move all nested documents and templates to the root folder."
 msgstr "Deze map bevat meerdere items. Verwijderen zorgt ervoor dat alle submappen worden verwijderd en alle geneste documenten en sjablonen naar de hoofdmap worden verplaatst."
+
+#: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
+msgid "This group ID is used by fields of a different type or recipient"
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "This ID cannot be opened in this editor."
+msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 msgid "This image could not be read. Use a PNG, JPEG or WebP file."
@@ -12373,6 +13159,10 @@ msgstr "Dit is de claim waarmee deze organisatie oorspronkelijk is aangemaakt. E
 msgid "This item cannot be deleted"
 msgstr "Dit item kan niet worden verwijderd"
 
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "This link can no longer be used. Please contact the sender."
+msgstr ""
+
 #: apps/remix/app/routes/_unauthenticated+/team.verify.email.$token.tsx
 msgid "This link is invalid or has expired. Please contact your team to resend a verification."
 msgstr "Deze link is ongeldig of verlopen. Neem contact op met je team om de verificatie opnieuw te laten verzenden."
@@ -12380,6 +13170,14 @@ msgstr "Deze link is ongeldig of verlopen. Neem contact op met je team om de ver
 #: apps/remix/app/components/dialogs/team-member-delete-dialog.tsx
 msgid "This member is inherited from a group and cannot be removed from the team directly."
 msgstr "Dit lid is overgenomen uit een groep en kan niet rechtstreeks uit het team worden verwijderd."
+
+#: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
+msgid "This number could be read in more than one way. Please write it without a thousands separator."
+msgstr ""
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "This organisation has no tags."
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.general.tsx
 msgid "This organisation, and any associated data will be permanently deleted."
@@ -12400,6 +13198,10 @@ msgstr "Deze ontvanger kan niet langer worden gewijzigd, omdat hij/zij een veld 
 
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "This recipient has already signed and cannot be removed."
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "This rule has too many conditions"
 msgstr ""
 
 #: apps/remix/app/components/forms/signin.tsx
@@ -12444,6 +13246,14 @@ msgstr "Dit token is ongeldig of verlopen. Neem contact op met je team voor een 
 #: apps/remix/app/components/forms/team-update-form.tsx
 msgid "This URL is already in use."
 msgstr "Deze URL is al in gebruik."
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "This user has no tags."
+msgstr ""
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "This was created with a different version of the editor."
+msgstr ""
 
 #: packages/ui/components/document/document-email-checkboxes.tsx
 msgid "This will be sent to all recipients if a pending document has been deleted."
@@ -12687,10 +13497,6 @@ msgstr "Token verwijderd"
 msgid "Token has expired. Please try again."
 msgstr "Het token is verlopen. Probeer het opnieuw."
 
-#: apps/remix/app/routes/embed+/v2+/authoring+/_layout.tsx
-msgid "Token Not Found"
-msgstr "Token niet gevonden"
-
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Too many recipients"
 msgstr "Te veel ontvangers"
@@ -12699,6 +13505,10 @@ msgstr "Te veel ontvangers"
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Too many requests"
 msgstr "Te veel verzoeken"
+
+#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+msgid "Too many verification attempts. Please wait 15 minutes and try again."
+msgstr ""
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
@@ -12783,6 +13593,10 @@ msgstr "Opnieuw proberen"
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
 msgstr "Schakel AI-detectie in om automatisch ontvangers en velden in je documenten te vinden. AI-aanbieders bewaren je gegevens niet voor trainingsdoeleinden."
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Turns on the \"disable emails\" claim flag for the document's organisation, so it sends no signing or notification emails."
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 msgid "Two factor authentication"
 msgstr "Twee‑factor‑authenticatie"
@@ -12815,6 +13629,7 @@ msgstr "Twee‑factor‑authenticatie is uitgeschakeld voor je account. Je hoeft
 msgid "Two-Factor Re-Authentication"
 msgstr "Twee‑factor‑herauthenticatie"
 
+#: apps/remix/app/components/forms/admin-tag-form.tsx
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/components/tables/admin-email-transports-table.tsx
 #: apps/remix/app/components/tables/templates-table.tsx
@@ -13018,8 +13833,8 @@ msgstr "Losmaken"
 msgid "Unsaved changes"
 msgstr ""
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
+#: packages/lib/utils/settings-nav.ts
 msgid "Unsealed Documents"
 msgstr "Onverzegelde documenten"
 
@@ -13029,6 +13844,7 @@ msgstr "Naamloze groep"
 
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-item-edit-dialog.tsx
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
 #: apps/remix/app/components/dialogs/folder-update-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
@@ -13134,13 +13950,25 @@ msgstr "Sjabloon bijwerken"
 msgid "Update the role and add fields as required for the direct recipient. The individual who uses the direct link will sign the document as the direct recipient."
 msgstr "Werk de rol bij en voeg velden toe zoals nodig voor de directe ontvanger. De persoon die de directe link gebruikt, ondertekent het document als directe ontvanger."
 
+#: apps/remix/app/components/dialogs/admin-tag-update-dialog.tsx
+msgid "Update the tag's details."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/envelope-item-edit-dialog.tsx
 msgid "Update the title or replace the PDF file."
 msgstr "Werk de titel bij of vervang het PDF-bestand."
 
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
+msgid "Update the user's details and roles"
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
 msgid "Update user"
 msgstr "Gebruiker bijwerken"
+
+#: apps/remix/app/components/tables/admin-tags-table.tsx
+msgid "Updated"
+msgstr ""
 
 #. placeholder {0}: formatRelativeDate(template.updatedAt, i18n.locale)
 #: apps/remix/app/components/general/analytics/analytics-template-usage-card.tsx
@@ -13357,6 +14185,7 @@ msgid "Used by claims"
 msgstr "Gebruikt door claims"
 
 #: apps/remix/app/components/tables/admin-document-logs-table.tsx
+#: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/document-logs-table.tsx
 #: apps/remix/app/components/tables/internal-audit-log-table.tsx
 #: packages/lib/server-only/pdf/render-audit-logs.ts
@@ -13367,6 +14196,10 @@ msgstr "Gebruiker"
 #: packages/lib/server-only/pdf/render-audit-logs.ts
 msgid "User Agent"
 msgstr "User Agent"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "User changes their name"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/admin-user-create-dialog.tsx
 msgid "User created and welcome email sent"
@@ -13396,15 +14229,24 @@ msgstr "Gebruiker niet gevonden."
 msgid "User Organisations"
 msgstr "Gebruikersorganisaties"
 
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "User signs up"
+msgstr ""
+
 #: apps/remix/app/components/forms/email-transport-form.tsx
 msgid "Username"
 msgstr "Gebruikersnaam"
 
 #: apps/remix/app/components/general/use-admin-search-categories.ts
+#: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
+#: packages/lib/utils/settings-nav.ts
 msgid "Users"
 msgstr "Gebruikers"
+
+#: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
+msgid "Users, documents and signing activity across this instance"
+msgstr ""
 
 #: apps/remix/app/components/forms/editor/editor-field-checkbox-form.tsx
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
@@ -13413,10 +14255,6 @@ msgstr "Gebruikers"
 msgid "Validation"
 msgstr "Validatie"
 
-#: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
-msgid "Validation failed"
-msgstr "Validatie mislukt"
-
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
@@ -13424,6 +14262,10 @@ msgstr "Validatie mislukt"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
 msgid "Value"
 msgstr "Waarde"
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "Value is required"
+msgstr ""
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "Verification Code Required"
@@ -13740,6 +14582,26 @@ msgstr "We kunnen deze passkey momenteel niet verwijderen. Probeer het later opn
 msgid "We are unable to update this passkey at the moment. Please try again later."
 msgstr "We kunnen deze passkey momenteel niet bijwerken. Probeer het later opnieuw."
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
+msgid "We could not delete the endpoint. Please try again later."
+msgstr ""
+
+#: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
+msgid "We could not send the test request. Please try again later."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We could not send your code. Try again, or contact the sender of this document."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+msgid "We could not set up the endpoint. Please try again later."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
+msgid "We could not update the endpoint. Please try again later."
+msgstr ""
+
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "We couldn’t complete the search. Try again."
 msgstr ""
@@ -13751,6 +14613,14 @@ msgstr "We konden dit bestand niet converteren. Controleer of het een geldig Wor
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "We couldn't enable AI features right now. Please try again."
 msgstr "We konden AI-functies nu niet inschakelen. Probeer het opnieuw."
+
+#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
+msgid "We couldn't find what you are trying to edit."
+msgstr ""
+
+#: apps/remix/app/components/general/admin-tags-section.tsx
+msgid "We couldn't load the tags. Reload the page to try again."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/admin-organisation-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
@@ -14092,6 +14962,10 @@ msgstr "We scannen uw document om handtekeningvelden te vinden en te bepalen wie
 msgid "We'll send a 6-digit code to your email"
 msgstr "We sturen een 6-cijferige code naar uw e-mailadres"
 
+#: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
+msgid "We'll send each code to this URL so you can pass it on to the recipient."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/webhook-test-dialog.tsx
 msgid "We'll send it to your endpoint shortly. Refresh the page to see the response in the logs."
 msgstr ""
@@ -14178,12 +15052,12 @@ msgstr "Webhook bijgewerkt"
 msgid "Webhook URL"
 msgstr "Webhook‑URL"
 
-#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
+#: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 msgid "Webhooks"
@@ -14256,6 +15130,10 @@ msgstr "Toestemming intrekken"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Within limit"
+msgstr ""
+
+#: packages/lib/constants/admin-rules-translations.ts
+msgid "would run"
 msgstr ""
 
 #: apps/remix/app/components/forms/public-profile-form.tsx
@@ -14366,6 +15244,14 @@ msgctxt "Removing group from team"
 msgid "You are about to remove the following group from <0>{0}</0>."
 msgstr "Je staat op het punt de volgende groep uit <0>{0}</0> te verwijderen."
 
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
+msgid "You are about to remove the following tag from this organisation."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
+msgid "You are about to remove the following tag from this user."
+msgstr ""
+
 #. placeholder {0}: organisation.name
 #: apps/remix/app/components/dialogs/organisation-member-delete-dialog.tsx
 msgid "You are about to remove the following user from <0>{0}</0>."
@@ -14388,10 +15274,6 @@ msgstr "Je staat op het punt de volgende gebruiker uit het team <0>{teamName}</0
 #: apps/remix/app/components/general/teams/team-email-usage.tsx
 msgid "You are about to revoke access for team <0>{0}</0> ({1}) to use your email."
 msgstr "Je staat op het punt de toegang voor team <0>{0}</0> ({1}) om je e‑mail te gebruiken, in te trekken."
-
-#: packages/ui/primitives/document-flow/send-document-action-dialog.tsx
-msgid "You are about to send this document to the recipients. Are you sure you want to continue?"
-msgstr "Je staat op het punt dit document naar de ontvangers te sturen. Weet je zeker dat je wilt doorgaan?"
 
 #. placeholder {0}: data.organisationName
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
@@ -14609,6 +15491,10 @@ msgstr "Je hoeft het niet meer te ondertekenen."
 msgid "You failed to validate a 2FA token for the document"
 msgstr "Je kon een 2FA-token voor het document niet valideren"
 
+#: packages/lib/utils/document-audit-logs.ts
+msgid "You failed to validate an external 2FA token for the document"
+msgstr ""
+
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "You have accepted an invitation from <0>{organisationName}</0> to join their organisation."
 msgstr ""
@@ -14720,6 +15606,10 @@ msgstr "Je hebt het document '{documentName}' geweigerd"
 #: apps/remix/app/routes/_recipient+/sign.$token+/rejected.tsx
 msgid "You have rejected this document"
 msgstr "Je hebt dit document geweigerd."
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "You have requested too many codes. Enter the most recent code, or wait 15 minutes and try again."
+msgstr ""
 
 #: packages/email/template-components/template-document-self-signed.tsx
 msgid "You have signed “{documentName}”"
@@ -14946,6 +15836,10 @@ msgstr "Je hebt een 2FA-token voor het document aangevraagd"
 msgid "You requested a remote signature"
 msgstr "U heeft een externe handtekening aangevraagd"
 
+#: packages/lib/utils/document-audit-logs.ts
+msgid "You requested an external 2FA token for the document"
+msgstr ""
+
 #. placeholder {0}: data.recipientEmail
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You resent an email to {0}"
@@ -15015,6 +15909,10 @@ msgstr "Je hebt de documentzichtbaarheid bijgewerkt"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You validated a 2FA token for the document"
 msgstr "Je hebt een 2FA-token voor het document gevalideerd"
+
+#: packages/lib/utils/document-audit-logs.ts
+msgid "You validated an external 2FA token for the document"
+msgstr ""
 
 #: packages/lib/utils/document-audit-logs.ts
 #: packages/lib/utils/document-audit-logs.ts
@@ -15241,6 +16139,14 @@ msgstr "Je e‑mail wordt momenteel gebruikt door team <0>{0}</0> ({1})."
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.email.tsx
 msgid "Your email preferences have been updated"
 msgstr "Je e-mailvoorkeuren zijn bijgewerkt"
+
+#: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
+msgid "Your endpoint responded with {responseCode}."
+msgstr ""
+
+#: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
+msgid "Your endpoint responded with {responseCode}. Expected a 2xx status."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 msgid "Your envelope has been distributed successfully."

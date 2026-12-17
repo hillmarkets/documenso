@@ -1,4 +1,4 @@
-import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
+import { IS_DOCUMENSO_CLOUD, NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { AppError } from '@documenso/lib/errors/app-error';
 import { SUBSCRIPTION_CLAIM_FEATURE_FLAGS } from '@documenso/lib/types/subscription';
 import { getHighestOrganisationRoleInGroup } from '@documenso/lib/utils/organisations';
@@ -39,6 +39,7 @@ import { AdminOrganisationDeleteDialog } from '~/components/dialogs/admin-organi
 import { AdminOrganisationMemberDeleteDialog } from '~/components/dialogs/admin-organisation-member-delete-dialog';
 import { AdminOrganisationMemberUpdateDialog } from '~/components/dialogs/admin-organisation-member-update-dialog';
 import { AdminGlobalSettingsSection } from '~/components/general/admin-global-settings-section';
+import { AdminTagsSection } from '~/components/general/admin-tags-section';
 import { ClaimLimitFields } from '~/components/general/claim-limit-fields';
 import { GenericErrorLayout } from '~/components/general/generic-error-layout';
 import { OrganisationUsagePanel } from '~/components/general/organisation-usage-panel';
@@ -237,6 +238,10 @@ export default function OrganisationGroupSettingsPage({ params }: Route.Componen
       </SettingsHeader>
 
       <GenericOrganisationAdminForm organisation={organisation} />
+
+      {IS_DOCUMENSO_CLOUD() && (
+        <AdminTagsSection subject={{ type: 'organisation', organisationId: organisation.id }} className="my-10" />
+      )}
 
       <SettingsHeader
         hideDivider

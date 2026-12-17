@@ -1,6 +1,5 @@
 import { useAnalytics } from '@documenso/lib/client-only/hooks/use-analytics';
 import { useCurrentEnvelopeRender } from '@documenso/lib/client-only/providers/envelope-render-provider';
-import { PDF_VIEWER_CONTENT_SELECTOR } from '@documenso/lib/constants/pdf-viewer';
 import { isBase64Image } from '@documenso/lib/constants/signatures';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import type { TRecipientAccessAuth } from '@documenso/lib/types/document-auth';
@@ -13,6 +12,7 @@ import { useMemo } from 'react';
 import { useNavigate, useRevalidator, useSearchParams } from 'react-router';
 
 import { useEmbedSigningContext } from '~/components/embed/embed-signing-context';
+import { scrollToSigningField } from '~/utils/scroll-to-signing-field';
 
 import { DocumentSigningCompleteDialog } from '../document-signing/document-signing-complete-dialog';
 import { useRequiredEnvelopeSigningContext } from '../document-signing/envelope-signing-provider';
@@ -31,7 +31,7 @@ export const EnvelopeSignerCompleteDialog = () => {
     isDirectTemplate,
     envelope,
     setShowPendingFieldTooltip,
-    recipientFieldsRemaining,
+    pendingRecipientSigningItems,
     recipient,
     nextRecipient,
     email,
@@ -52,39 +52,21 @@ export const EnvelopeSignerCompleteDialog = () => {
     trpc.template.createDocumentFromDirectTemplate.useMutation();
 
   const handleOnNextFieldClick = () => {
-    const nextField = recipientFieldsRemaining[0];
+    // A group is pointed out on its first field, which is where the pending tooltip sits.
+    const nextField = pendingRecipientSigningItems[0]?.primaryField;
 
     if (!nextField) {
       setShowPendingFieldTooltip(false);
       return;
     }
 
-    const isEnvelopeItemSwitch = nextField.envelopeItemId !== currentEnvelopeItem?.id;
-
-    if (isEnvelopeItemSwitch) {
-      setCurrentEnvelopeItem(nextField.envelopeItemId);
-    }
-
     setShowPendingFieldTooltip(true);
 
-    setTimeout(
-      () => {
-        const fieldTooltip = document.querySelector(`#field-tooltip`);
-
-        if (fieldTooltip) {
-          fieldTooltip.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          // Tooltip not in DOM (page virtualized away) — signal the PDF viewer
-          // to scroll to the correct page via the data attribute.
-          const pdfContent = document.querySelector(PDF_VIEWER_CONTENT_SELECTOR);
-
-          if (pdfContent) {
-            pdfContent.setAttribute('data-scroll-to-page', String(nextField.page));
-          }
-        }
-      },
-      isEnvelopeItemSwitch ? 150 : 50,
-    );
+    scrollToSigningField({
+      field: nextField,
+      currentEnvelopeItemId: currentEnvelopeItem?.id,
+      setCurrentEnvelopeItem,
+    });
   };
 
   const handleOnCompleteClick = async (
@@ -141,7 +123,11 @@ export const EnvelopeSignerCompleteDialog = () => {
     } catch (err) {
       const error = AppError.parseError(err);
 
-      if (error.code !== AppErrorCode.TWO_FACTOR_AUTH_FAILED) {
+      const isTwoFactorRetry =
+        error.code === AppErrorCode.TWO_FACTOR_AUTH_FAILED ||
+        (error.code === AppErrorCode.TOO_MANY_REQUESTS && Boolean(accessAuthOptions));
+
+      if (!isTwoFactorRetry) {
         analytics.captureException(err, {
           source: 'signing',
           location: 'complete_document',
@@ -265,7 +251,7 @@ export const EnvelopeSignerCompleteDialog = () => {
       recipientPayload={recipientPayload}
       onSignatureComplete={isDirectTemplate ? handleDirectTemplateCompleteClick : handleOnCompleteClick}
       documentTitle={envelope.title}
-      fields={recipientFieldsRemaining}
+      isComplete={pendingRecipientSigningItems.length === 0}
       fieldsValidated={handleOnNextFieldClick}
       recipient={recipient}
       allowDictateNextSigner={Boolean(nextRecipient && envelope.documentMeta.allowDictateNextSigner)}
