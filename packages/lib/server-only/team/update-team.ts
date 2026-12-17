@@ -17,25 +17,29 @@ export type UpdateTeamOptions = {
 
 export const updateTeam = async ({ userId, teamId, data }: UpdateTeamOptions): Promise<void> => {
   try {
-    const foundTeamWithUrl = await prisma.team.findFirst({
-      where: {
-        url: data.url,
-        id: {
-          not: teamId,
+    // Prisma ignores an undefined `url` filter, so without this guard a name-only update would
+    // match any other team and always be rejected.
+    if (data.url) {
+      const foundTeamWithUrl = await prisma.team.findFirst({
+        where: {
+          url: data.url,
+          id: {
+            not: teamId,
+          },
         },
-      },
-    });
-
-    const foundOrganisationWithUrl = await prisma.organisation.findFirst({
-      where: {
-        url: data.url,
-      },
-    });
-
-    if (foundTeamWithUrl || foundOrganisationWithUrl) {
-      throw new AppError(AppErrorCode.ALREADY_EXISTS, {
-        message: 'Team URL already exists.',
       });
+
+      const foundOrganisationWithUrl = await prisma.organisation.findFirst({
+        where: {
+          url: data.url,
+        },
+      });
+
+      if (foundTeamWithUrl || foundOrganisationWithUrl) {
+        throw new AppError(AppErrorCode.ALREADY_EXISTS, {
+          message: 'Team URL already exists.',
+        });
+      }
     }
 
     await prisma.team.update({

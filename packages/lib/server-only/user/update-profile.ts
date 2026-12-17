@@ -1,13 +1,12 @@
 import { prisma } from '@documenso/prisma';
 import { UserSecurityAuditLogType } from '@prisma/client';
-
-import type { RequestMetadata } from '../../universal/extract-request-metadata';
+import type { ApiRequestMetadata } from '../../universal/extract-request-metadata';
 
 export type UpdateProfileOptions = {
   userId: number;
   name: string;
   signature: string;
-  requestMetadata?: RequestMetadata;
+  requestMetadata?: ApiRequestMetadata;
 };
 
 export const updateProfile = async ({ userId, name, signature, requestMetadata }: UpdateProfileOptions) => {
@@ -23,8 +22,8 @@ export const updateProfile = async ({ userId, name, signature, requestMetadata }
       data: {
         userId,
         type: UserSecurityAuditLogType.ACCOUNT_PROFILE_UPDATE,
-        userAgent: requestMetadata?.userAgent,
-        ipAddress: requestMetadata?.ipAddress,
+        userAgent: requestMetadata?.requestMetadata.userAgent,
+        ipAddress: requestMetadata?.requestMetadata.ipAddress,
       },
     });
 

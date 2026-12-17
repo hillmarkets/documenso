@@ -11,7 +11,10 @@ import {
   ZTextFieldMeta,
 } from '@documenso/lib/types/field-meta';
 import type { CompletedField } from '@documenso/lib/types/fields';
-import { isFieldUnsignedAndRequired } from '@documenso/lib/utils/advanced-fields-helpers';
+import {
+  fieldsContainUnsignedRequiredField,
+  isFieldUnsignedAndRequired,
+} from '@documenso/lib/utils/advanced-fields-helpers';
 import { getBrandingLogoDimensions } from '@documenso/lib/utils/branding-logo-size';
 import { getDocumentDataUrlForPdfViewer } from '@documenso/lib/utils/envelope-download';
 import { validateFieldsInserted } from '@documenso/lib/utils/fields';
@@ -134,7 +137,7 @@ export const DocumentSigningPageViewV1 = ({
   let senderName = document.user.name ?? '';
   let senderEmail = `(${document.user.email})`;
 
-  if (includeSenderDetails) {
+  if (!includeSenderDetails) {
     senderName = document.team?.name ?? '';
     senderEmail = document.team?.teamEmail?.email ? `(${document.team.teamEmail.email})` : '';
   }
@@ -297,10 +300,12 @@ export const DocumentSigningPageViewV1 = ({
                         <DocumentSigningCompleteDialog
                           isSubmitting={isSubmitting}
                           documentTitle={document.title}
-                          fields={fields}
+                          isComplete={!fieldsContainUnsignedRequiredField(fields)}
                           fieldsValidated={fieldsValidated}
                           disabled={!isRecipientsTurn}
-                          onSignatureComplete={async (nextSigner) => completeDocument({ nextSigner })}
+                          onSignatureComplete={async (nextSigner, accessAuthOptions) =>
+                            completeDocument({ nextSigner, accessAuthOptions })
+                          }
                           recipient={recipient}
                           allowDictateNextSigner={nextRecipient && documentMeta?.allowDictateNextSigner}
                           defaultNextSigner={

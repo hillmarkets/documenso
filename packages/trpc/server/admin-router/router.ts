@@ -26,6 +26,7 @@ import { findOrganisationStatsRoute } from './find-organisation-stats';
 import { findSubscriptionClaimsRoute } from './find-subscription-claims';
 import { findUnsealedDocumentsRoute } from './find-unsealed-documents';
 import { findUserTeamsRoute } from './find-user-teams';
+import { findUsersRoute } from './find-users';
 import { getAdminOrganisationRoute } from './get-admin-organisation';
 import { getAdminTeamRoute } from './get-admin-team';
 import { getUserRoute } from './get-user';
@@ -33,6 +34,11 @@ import { promoteMemberToOwnerRoute } from './promote-member-to-owner';
 import { resealDocumentRoute } from './reseal-document';
 import { resetOrganisationMonthlyStatRoute } from './reset-organisation-monthly-stat';
 import { resetTwoFactorRoute } from './reset-two-factor-authentication';
+import { createAdminTagRoute } from './tags/create-admin-tag';
+import { deleteAdminTagRoute } from './tags/delete-admin-tag';
+import { findAdminTagsRoute } from './tags/find-admin-tags';
+import { getAdminTagsRoute } from './tags/get-admin-tags';
+import { updateAdminTagRoute } from './tags/update-admin-tag';
 import { updateAdminOrganisationRoute } from './update-admin-organisation';
 import { updateOrganisationMemberRoleRoute } from './update-organisation-member-role';
 import { updateRecipientRoute } from './update-recipient';
@@ -64,6 +70,7 @@ export const adminRouter = router({
     delete: deleteSubscriptionClaimRoute,
   },
   user: {
+    find: findUsersRoute,
     get: getUserRoute,
     create: createUserRoute,
     update: updateUserRoute,
@@ -72,6 +79,13 @@ export const adminRouter = router({
     disable: disableUserRoute,
     resetTwoFactor: resetTwoFactorRoute,
     findTeams: findUserTeamsRoute,
+  },
+  tag: {
+    find: findAdminTagsRoute,
+    getMany: getAdminTagsRoute,
+    create: createAdminTagRoute,
+    update: updateAdminTagRoute,
+    delete: deleteAdminTagRoute,
   },
   document: {
     find: findDocumentsRoute,

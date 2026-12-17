@@ -13,11 +13,11 @@ import { Spinner } from '@documenso/ui/primitives/spinner';
 import { Trans } from '@lingui/react/macro';
 import { OrganisationMemberRole, OrganisationType, TeamMemberRole } from '@prisma/client';
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { isRouteErrorResponse, Outlet, useLoaderData } from 'react-router';
-import { match } from 'ts-pattern';
+import { isRouteErrorResponse, Outlet, redirect, useLoaderData } from 'react-router';
 
 import { TeamProvider } from '~/providers/team';
 import { injectCss } from '~/utils/css-vars';
+import { getEmbedAuthoringErrorPath } from '~/utils/embed-authoring-error';
 
 import type { Route } from './+types/_layout';
 
@@ -29,13 +29,13 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
   const token = url.searchParams.get('token');
 
   if (!token) {
-    throw new Response('Invalid token', { status: 404 });
+    throw redirect(getEmbedAuthoringErrorPath('v2', 'invalid-token'));
   }
 
   const result = await verifyEmbeddingPresignToken({ token }).catch(() => null);
 
   if (!result) {
-    throw new Response('Invalid token', { status: 404 });
+    throw redirect(getEmbedAuthoringErrorPath('v2', 'invalid-token'));
   }
 
   const organisationClaim = await getOrganisationClaimByTeamId({
@@ -175,26 +175,10 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <div>
-      {match(errorCode)
-        .with(404, () => (
-          <div>
-            <p>
-              <Trans>Token Not Found</Trans>
-            </p>
-
-            <ul>
-              <li>
-                <Trans>Ensure that you are using the embedding token, not the API token</Trans>
-              </li>
-            </ul>
-          </div>
-        ))
-        .otherwise(() => (
-          <p>
-            <Trans>An error occurred</Trans>
-            {errorCode}
-          </p>
-        ))}
+      <p>
+        <Trans>An error occurred</Trans>
+        {errorCode}
+      </p>
     </div>
   );
 }
