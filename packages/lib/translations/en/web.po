@@ -1383,10 +1383,6 @@ msgstr "Acknowledgment"
 msgid "Action"
 msgstr "Action"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Action is not available for this trigger"
-msgstr "Action is not available for this trigger"
-
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
@@ -1782,10 +1778,6 @@ msgstr "AI features are disabled for your team. Please ask your team owner or or
 msgid "All"
 msgstr "All"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "all are in list"
-msgstr "all are in list"
-
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 msgid "All claims"
@@ -2126,8 +2118,8 @@ msgid "An identifier for your own systems."
 msgstr "An identifier for your own systems."
 
 #: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
-msgid "An identifier for your own systems. Not used by Documenso."
-msgstr "An identifier for your own systems. Not used by Documenso."
+msgid "An identifier for your own systems. Not used by Hill Sign."
+msgstr "An identifier for your own systems. Not used by Hill Sign."
 
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
 msgid "An organisation has exceeded their fair use limits"
@@ -2217,21 +2209,9 @@ msgstr "Analyzing page layout"
 msgid "Analyzing pages"
 msgstr "Analyzing pages"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "and"
-msgstr "and"
-
 #: apps/remix/app/routes/_authenticated+/inbox.tsx
 msgid "Any documents that you have been invited to will appear here"
 msgstr "Any documents that you have been invited to will appear here"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "any is in list"
-msgstr "any is in list"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "any matches regex"
-msgstr "any matches regex"
 
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 msgid "Any Source"
@@ -2600,10 +2580,6 @@ msgstr "Black"
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "Block signups from additional email domains on top of the bundled disposable email list. Subdomains are matched automatically (e.g. blocking \"bad.com\" also blocks \"foo.bad.com\")."
 msgstr "Block signups from additional email domains on top of the bundled disposable email list. Subdomains are matched automatically (e.g. blocking \"bad.com\" also blocks \"foo.bad.com\")."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Block the event"
-msgstr "Block the event"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Blocked"
@@ -3269,18 +3245,6 @@ msgstr "Completed on {formattedDate}"
 msgid "Completion rate"
 msgstr "Completion rate"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Condition groups are nested too deeply"
-msgstr "Condition groups are nested too deeply"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Conditions are evaluated and actions run."
-msgstr "Conditions are evaluated and actions run."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Conditions are evaluated and logged but no actions run. Useful for tuning a rule."
-msgstr "Conditions are evaluated and logged but no actions run. Useful for tuning a rule."
-
 #: packages/lib/constants/pdf-viewer-i18n.ts
 #: packages/lib/constants/pdf-viewer-i18n.ts
 #: packages/lib/constants/pdf-viewer-i18n.ts
@@ -3416,10 +3380,6 @@ msgstr "Contact us"
 #: apps/remix/app/components/general/settings-upsell/settings-upsell-card.tsx
 msgid "Contact your organisation owner to upgrade plans."
 msgstr "Contact your organization owner to upgrade plans."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "contains"
-msgstr "contains"
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "Content"
@@ -3622,10 +3582,6 @@ msgstr "Copy your token now. For security reasons you will not be able to see it
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Could not connect to the Hill Sign embed. Close this window and try again."
 msgstr "Could not connect to the Hill Sign embed. Close this window and try again."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "count is greater than"
-msgstr "count is greater than"
 
 #: apps/remix/app/components/general/organisation-usage-reset-button.tsx
 msgid "Counter reset."
@@ -4502,30 +4458,17 @@ msgstr "Disable account"
 msgid "Disable Account"
 msgstr "Disable Account"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Disable organisation emails"
-msgstr "Disable organization emails"
-
 #: apps/remix/app/components/dialogs/account-delete-dialog.tsx
 msgid "Disable Two Factor Authentication before deleting your account."
 msgstr "Disable Two Factor Authentication before deleting your account."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Disable user"
-msgstr "Disable user"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 #: apps/remix/app/components/tables/scoped-webhooks-table.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
-#: packages/lib/constants/admin-rules-translations.ts
 msgid "Disabled"
 msgstr "Disabled"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Disables the user's account, so they can't sign in until an administrator re-enables them."
-msgstr "Disables the user's account, so they can't sign in until an administrator re-enables them."
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Disabling direct link signing will prevent anyone from accessing the link."
@@ -4767,10 +4710,6 @@ msgstr "Document inbox"
 #: apps/remix/app/components/embed/authoring/configure-document-upload.tsx
 msgid "Document is already uploaded"
 msgstr "Document is already uploaded"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Document is sent"
-msgstr "Document is sent"
 
 #: apps/remix/app/components/general/legacy-field-warning-popover.tsx
 msgid "Document is using legacy field insertion"
@@ -5464,10 +5403,6 @@ msgstr "Email document settings"
 msgid "Email is required"
 msgstr "Email is required"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Email is sent"
-msgstr "Email is sent"
-
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Email Options"
 msgstr "Email Options"
@@ -5588,10 +5523,6 @@ msgstr "Embed sessions"
 #: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 msgid "Embedded editor"
 msgstr "Embedded editor"
-
-#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
-msgid "Embedding docs"
-msgstr "Embedding docs"
 
 #: packages/ui/primitives/document-flow/add-fields.tsx
 msgid "Empty field"
@@ -5714,14 +5645,6 @@ msgstr "Endpoint updated"
 msgid "Endpoint URL"
 msgstr "Endpoint URL"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "ends with"
-msgstr "ends with"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Enforce"
-msgstr "Enforce"
-
 #: packages/lib/constants/i18n.ts
 msgid "English"
 msgstr "English"
@@ -5749,10 +5672,6 @@ msgstr "Enter a name for your new folder. Folders help you organize your items."
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
 msgid "Enter a new title"
 msgstr "Enter a new title"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Enter a number"
-msgstr "Enter a number"
 
 #: apps/remix/app/components/general/rate-limit-array-input.tsx
 msgid "Enter a window, e.g. 5m"
@@ -5803,10 +5722,6 @@ msgstr "Enter the next signer's email"
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Enter the next signer's name"
 msgstr "Enter the next signer's name"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Enter two numbers, smallest first"
-msgstr "Enter two numbers, smallest first"
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Enter verification code"
@@ -5923,10 +5838,6 @@ msgstr "Envelopes are not supported in this embed."
 #: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 msgid "Envelopes from the V2 editor open in <0>EmbedUpdateEnvelope</0>."
 msgstr "Envelopes from the V2 editor open in <0>EmbedUpdateEnvelope</0>."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "equals"
-msgstr "equals"
 
 #: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
@@ -6114,10 +6025,6 @@ msgstr "External Two-Factor Authentication"
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Extracting contact details"
 msgstr "Extracting contact details"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "failed"
-msgstr "failed"
 
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
 #: apps/remix/app/components/tables/webhook-calls-table.tsx
@@ -6376,10 +6283,6 @@ msgstr "First"
 #: packages/lib/utils/settings-nav.test.ts
 msgid "First child"
 msgstr "First child"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Flag account for review"
-msgstr "Flag account for review"
 
 #: packages/lib/constants/admin-tags-translations.ts
 msgid "Flagged for review"
@@ -7163,10 +7066,6 @@ msgstr "Invalid link"
 msgid "Invalid presign token"
 msgstr "Invalid presign token"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Invalid regex"
-msgstr "Invalid regex"
-
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "Invalid token"
 msgstr "Invalid token"
@@ -7248,46 +7147,6 @@ msgstr "IP Address"
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Irreversible actions for this organisation"
 msgstr "Irreversible actions for this organization"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is"
-msgstr "is"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is between"
-msgstr "is between"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is empty"
-msgstr "is empty"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is false"
-msgstr "is false"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is greater than"
-msgstr "is greater than"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is greater than or equal to"
-msgstr "is greater than or equal to"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is in list"
-msgstr "is in list"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is less than"
-msgstr "is less than"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is less than or equal to"
-msgstr "is less than or equal to"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is true"
-msgstr "is true"
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "It is crucial to keep your contact information, especially your email address, up to date with us. Please notify us immediately of any changes to ensure that you continue to receive all necessary communications."
@@ -7616,10 +7475,6 @@ msgstr "Loading..."
 msgid "Local timezone"
 msgstr "Local timezone"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Log only"
-msgstr "Log only"
-
 #: apps/remix/app/components/general/direct-template/direct-template-signing-auth-page.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-account.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-page.tsx
@@ -7794,14 +7649,6 @@ msgstr "Mark as viewed"
 msgid "Mark as Viewed"
 msgstr "Mark as Viewed"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Marks the user's account for manual review by an administrator."
-msgstr "Marks the user's account for manual review by an administrator."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "matches regex"
-msgstr "matches regex"
-
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "MAU (created document)"
 msgstr "MAU (created document)"
@@ -7951,10 +7798,6 @@ msgstr "Modify the details of the email transport."
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Modify the details of the subscription claim."
 msgstr "Modify the details of the subscription claim."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Monitor"
-msgstr "Monitor"
 
 #: apps/remix/app/components/general/analytics/analytics-documents-over-time-card.tsx
 msgid "Monthly"
@@ -8467,7 +8310,6 @@ msgstr "Not set up"
 msgid "Not supported"
 msgstr "Not supported"
 
-#: packages/lib/constants/admin-rules-translations.ts
 #: packages/lib/constants/admin-tags-translations.ts
 msgid "Note"
 msgstr "Note"
@@ -8537,10 +8379,6 @@ msgstr "Oldest first"
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "On"
 msgstr "On"
-
-#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
-msgid "On staging, set the <0>host</0> prop to https://stg-app.documenso.com."
-msgstr "On staging, set the <0>host</0> prop to https://stg-app.documenso.com."
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 msgid "On this page, you can create a new webhook."
@@ -8654,10 +8492,6 @@ msgstr "Open menu"
 msgid "Opened"
 msgstr "Opened"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Operator is not valid for this field"
-msgstr "Operator is not valid for this field"
-
 #: apps/remix/app/components/forms/editor/editor-field-dropdown-form.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
@@ -8685,10 +8519,6 @@ msgstr "Optional. Shown instead of the logo when the viewer's theme is dark. Lea
 #: apps/remix/app/components/dialogs/sign-field-dropdown-dialog.tsx
 msgid "Options"
 msgstr "Options"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "or"
-msgstr "or"
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 #: apps/remix/app/components/forms/signup.tsx
@@ -8767,10 +8597,6 @@ msgstr "Organization invitation"
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 msgid "Organisation invitations have been sent."
 msgstr "Organization invitations have been sent."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Organisation is created or renamed"
-msgstr "Organization is created or renamed"
 
 #: packages/lib/constants/organisations-translations.ts
 msgid "Organisation Manager"
@@ -9595,10 +9421,6 @@ msgstr "Radio Settings"
 msgid "Radio values"
 msgstr "Radio values"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "ran"
-msgstr "ran"
-
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
@@ -9631,7 +9453,6 @@ msgstr "Ready"
 
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
-#: packages/lib/constants/admin-rules-translations.ts
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Reason"
 msgstr "Reason"
@@ -9879,10 +9700,6 @@ msgstr "Record Type"
 #: apps/remix/app/components/dialogs/organisation-email-domain-records-dialog.tsx
 msgid "Record Value"
 msgstr "Record Value"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Records the match without taking any other action."
-msgstr "Records the match without taking any other action."
 
 #: apps/remix/app/components/forms/2fa/recovery-code-list.tsx
 msgid "Recovery code copied"
@@ -10413,30 +10230,6 @@ msgstr "Rows per page"
 msgid "Rule: {ruleName}"
 msgstr "Rule: {ruleName}"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs after a new account is created through email, OAuth or SSO sign-up."
-msgstr "Runs after a new account is created through email, OAuth or SSO sign-up."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs before a document is distributed to its recipients."
-msgstr "Runs before a document is distributed to its recipients."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs before a signing request, reminder, completion or rejection email is sent."
-msgstr "Runs before a signing request, reminder, completion or rejection email is sent."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs before a team is created or its name is changed."
-msgstr "Runs before a team is created or its name is changed."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs before an organisation is created or its name is changed."
-msgstr "Runs before an organization is created or its name is changed."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs when any user updates their profile name."
-msgstr "Runs when any user updates their profile name."
-
 #: apps/remix/app/components/forms/editor/editor-field-initials-form.tsx
 msgid "Sans-Serif"
 msgstr "Sans-Serif"
@@ -10644,10 +10437,6 @@ msgstr "Select"
 #: apps/remix/app/components/dialogs/folder-move-dialog.tsx
 msgid "Select a destination for this folder."
 msgstr "Select a destination for this folder."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Select a field"
-msgstr "Select a field"
 
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
 msgid "Select a field type"
@@ -11466,10 +11255,6 @@ msgstr "Site Settings"
 msgid "Skip"
 msgstr "Skip"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "skipped"
-msgstr "skipped"
-
 #: apps/remix/app/components/forms/editor/editor-content-generic-field-forms.tsx
 msgid "Solid"
 msgstr "Solid"
@@ -11662,10 +11447,6 @@ msgstr "Spanish"
 msgid "Starting sign in..."
 msgstr "Starting sign in..."
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "starts with"
-msgstr "starts with"
-
 #: packages/lib/utils/settings-nav.ts
 msgid "Stats"
 msgstr "Stats"
@@ -11704,10 +11485,6 @@ msgstr "Step <0>{step} of {maxStep}</0>"
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 msgid "Stop"
 msgstr "Stop"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Stops the event: the name change is not saved, or the document or email is not sent."
-msgstr "Stops the event: the name change is not saved, or the document or email is not sent."
 
 #: apps/remix/app/components/embed/embed-popup-auth.tsx
 msgid "Storage access was denied, so we cannot keep you signed in inside this embed. Please try again."
@@ -11983,10 +11760,6 @@ msgstr "Team Groups"
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 msgid "Team ID"
 msgstr "Team ID"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Team is created or renamed"
-msgstr "Team is created or renamed"
 
 #: packages/lib/constants/teams-translations.ts
 msgid "Team Manager"
@@ -12641,10 +12414,6 @@ msgstr "The recipient is required to sign the document for it to be completed."
 msgid "The recipient is required to view the document for it to be completed."
 msgstr "The recipient is required to view the document for it to be completed."
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "The rule is stored but never evaluated."
-msgstr "The rule is stored but never evaluated."
-
 #: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
 msgid "The rule that added it can add it again the next time it matches."
 msgstr "The rule that added it can add it again the next time it matches."
@@ -13109,10 +12878,6 @@ msgstr "This feature is not available on your current plan"
 msgid "This field cannot be modified or deleted. When you share this template's direct link or add it to your public profile, anyone who accesses it can input their name and email, and fill in the fields assigned to them."
 msgstr "This field cannot be modified or deleted. When you share this template's direct link or add it to your public profile, anyone who accesses it can input their name and email, and fill in the fields assigned to them."
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "This field is required"
-msgstr "This field is required"
-
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "This file type isn't supported. Please upload a PDF or Word document."
 msgstr "This file type isn't supported. Please upload a PDF or Word document."
@@ -13194,10 +12959,6 @@ msgstr "This recipient can no longer be modified as they have signed a field, or
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "This recipient has already signed and cannot be removed."
 msgstr "This recipient has already signed and cannot be removed."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "This rule has too many conditions"
-msgstr "This rule has too many conditions"
 
 #: apps/remix/app/components/forms/signin.tsx
 msgid "This session has expired. Please try again."
@@ -13587,10 +13348,6 @@ msgstr "Try again"
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
 msgstr "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Turns on the \"disable emails\" claim flag for the document's organisation, so it sends no signing or notification emails."
-msgstr "Turns on the \"disable emails\" claim flag for the document's organization, so it sends no signing or notification emails."
 
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 msgid "Two factor authentication"
@@ -14192,10 +13949,6 @@ msgstr "User"
 msgid "User Agent"
 msgstr "User Agent"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "User changes their name"
-msgstr "User changes their name"
-
 #: apps/remix/app/components/dialogs/admin-user-create-dialog.tsx
 msgid "User created and welcome email sent"
 msgstr "User created and welcome email sent"
@@ -14223,10 +13976,6 @@ msgstr "User not found."
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
 msgid "User Organisations"
 msgstr "User Organizations"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "User signs up"
-msgstr "User signs up"
 
 #: apps/remix/app/components/forms/email-transport-form.tsx
 msgid "Username"
@@ -14257,10 +14006,6 @@ msgstr "Validation"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
 msgid "Value"
 msgstr "Value"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Value is required"
-msgstr "Value is required"
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "Verification Code Required"
@@ -15126,10 +14871,6 @@ msgstr "Withdrawing Consent"
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Within limit"
 msgstr "Within limit"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "would run"
-msgstr "would run"
 
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "Write a description to display on your public profile"

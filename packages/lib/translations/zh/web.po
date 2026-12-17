@@ -1388,10 +1388,6 @@ msgstr "确认"
 msgid "Action"
 msgstr "操作"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Action is not available for this trigger"
-msgstr ""
-
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
@@ -1787,10 +1783,6 @@ msgstr "您团队的 AI 功能已被禁用。请联系您团队的所有者或�
 msgid "All"
 msgstr "全部"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "all are in list"
-msgstr ""
-
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 msgid "All claims"
@@ -2131,7 +2123,7 @@ msgid "An identifier for your own systems."
 msgstr ""
 
 #: apps/remix/app/components/forms/editor/editor-field-advanced-form.tsx
-msgid "An identifier for your own systems. Not used by Documenso."
+msgid "An identifier for your own systems. Not used by Hill Sign."
 msgstr ""
 
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
@@ -2222,21 +2214,9 @@ msgstr "正在分析页面布局"
 msgid "Analyzing pages"
 msgstr "正在分析页面"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "and"
-msgstr ""
-
 #: apps/remix/app/routes/_authenticated+/inbox.tsx
 msgid "Any documents that you have been invited to will appear here"
 msgstr "任何邀请您参与的文档都会显示在此处"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "any is in list"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "any matches regex"
-msgstr ""
 
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 msgid "Any Source"
@@ -2605,10 +2585,6 @@ msgstr "黑色"
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "Block signups from additional email domains on top of the bundled disposable email list. Subdomains are matched automatically (e.g. blocking \"bad.com\" also blocks \"foo.bad.com\")."
 msgstr "在内置的一次性邮箱列表基础上，额外阻止更多邮箱域名注册。子域名会自动匹配（例如，阻止 \"bad.com\" 也会同时阻止 \"foo.bad.com\"）。"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Block the event"
-msgstr ""
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Blocked"
@@ -3274,18 +3250,6 @@ msgstr "完成时间 {formattedDate}"
 msgid "Completion rate"
 msgstr ""
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Condition groups are nested too deeply"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Conditions are evaluated and actions run."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Conditions are evaluated and logged but no actions run. Useful for tuning a rule."
-msgstr ""
-
 #: packages/lib/constants/pdf-viewer-i18n.ts
 #: packages/lib/constants/pdf-viewer-i18n.ts
 #: packages/lib/constants/pdf-viewer-i18n.ts
@@ -3420,10 +3384,6 @@ msgstr "联系我们"
 
 #: apps/remix/app/components/general/settings-upsell/settings-upsell-card.tsx
 msgid "Contact your organisation owner to upgrade plans."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "contains"
 msgstr ""
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
@@ -3626,10 +3586,6 @@ msgstr ""
 
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Could not connect to the Hill Sign embed. Close this window and try again."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "count is greater than"
 msgstr ""
 
 #: apps/remix/app/components/general/organisation-usage-reset-button.tsx
@@ -4507,30 +4463,17 @@ msgstr "禁用账户"
 msgid "Disable Account"
 msgstr "禁用账户"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Disable organisation emails"
-msgstr ""
-
 #: apps/remix/app/components/dialogs/account-delete-dialog.tsx
 msgid "Disable Two Factor Authentication before deleting your account."
 msgstr "在删除账号之前，请先禁用双重验证。"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Disable user"
-msgstr ""
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 #: apps/remix/app/components/tables/scoped-webhooks-table.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
-#: packages/lib/constants/admin-rules-translations.ts
 msgid "Disabled"
 msgstr "已禁用"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Disables the user's account, so they can't sign in until an administrator re-enables them."
-msgstr ""
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Disabling direct link signing will prevent anyone from accessing the link."
@@ -4772,10 +4715,6 @@ msgstr "文档收件箱"
 #: apps/remix/app/components/embed/authoring/configure-document-upload.tsx
 msgid "Document is already uploaded"
 msgstr "文档已上传"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Document is sent"
-msgstr ""
 
 #: apps/remix/app/components/general/legacy-field-warning-popover.tsx
 msgid "Document is using legacy field insertion"
@@ -5469,10 +5408,6 @@ msgstr "文档邮件设置"
 msgid "Email is required"
 msgstr "邮箱为必填项"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Email is sent"
-msgstr ""
-
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Email Options"
 msgstr "邮件选项"
@@ -5592,10 +5527,6 @@ msgstr ""
 
 #: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 msgid "Embedded editor"
-msgstr ""
-
-#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
-msgid "Embedding docs"
 msgstr ""
 
 #: packages/ui/primitives/document-flow/add-fields.tsx
@@ -5719,14 +5650,6 @@ msgstr ""
 msgid "Endpoint URL"
 msgstr ""
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "ends with"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Enforce"
-msgstr ""
-
 #: packages/lib/constants/i18n.ts
 msgid "English"
 msgstr "英语"
@@ -5754,10 +5677,6 @@ msgstr "为新文件夹输入名称。文件夹可以帮助您整理项目。"
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
 msgid "Enter a new title"
 msgstr "输入新标题"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Enter a number"
-msgstr ""
 
 #: apps/remix/app/components/general/rate-limit-array-input.tsx
 msgid "Enter a window, e.g. 5m"
@@ -5808,10 +5727,6 @@ msgstr "输入下一位签署人的电子邮件"
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Enter the next signer's name"
 msgstr "输入下一位签署人的姓名"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Enter two numbers, smallest first"
-msgstr ""
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Enter verification code"
@@ -5927,10 +5842,6 @@ msgstr ""
 
 #: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 msgid "Envelopes from the V2 editor open in <0>EmbedUpdateEnvelope</0>."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "equals"
 msgstr ""
 
 #: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
@@ -6119,10 +6030,6 @@ msgstr ""
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Extracting contact details"
 msgstr "正在提取联系方式"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "failed"
-msgstr ""
 
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
 #: apps/remix/app/components/tables/webhook-calls-table.tsx
@@ -6380,10 +6287,6 @@ msgstr ""
 
 #: packages/lib/utils/settings-nav.test.ts
 msgid "First child"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Flag account for review"
 msgstr ""
 
 #: packages/lib/constants/admin-tags-translations.ts
@@ -7168,10 +7071,6 @@ msgstr "链接无效"
 msgid "Invalid presign token"
 msgstr ""
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Invalid regex"
-msgstr ""
-
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "Invalid token"
 msgstr "令牌无效"
@@ -7253,46 +7152,6 @@ msgstr "IP 地址"
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Irreversible actions for this organisation"
 msgstr "对此组织执行的不可逆操作"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is between"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is empty"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is false"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is greater than"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is greater than or equal to"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is in list"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is less than"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is less than or equal to"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "is true"
-msgstr ""
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "It is crucial to keep your contact information, especially your email address, up to date with us. Please notify us immediately of any changes to ensure that you continue to receive all necessary communications."
@@ -7621,10 +7480,6 @@ msgstr "正在加载..."
 msgid "Local timezone"
 msgstr "本地时区"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Log only"
-msgstr ""
-
 #: apps/remix/app/components/general/direct-template/direct-template-signing-auth-page.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-account.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-page.tsx
@@ -7799,14 +7654,6 @@ msgstr "标记为已查看"
 msgid "Mark as Viewed"
 msgstr "标记为已查看"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Marks the user's account for manual review by an administrator."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "matches regex"
-msgstr ""
-
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "MAU (created document)"
 msgstr "月活跃用户（创建过文档）"
@@ -7956,10 +7803,6 @@ msgstr "修改该电子邮件传输方式的详细信息。"
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Modify the details of the subscription claim."
 msgstr "修改订阅声明的详细信息。"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Monitor"
-msgstr ""
 
 #: apps/remix/app/components/general/analytics/analytics-documents-over-time-card.tsx
 msgid "Monthly"
@@ -8472,7 +8315,6 @@ msgstr ""
 msgid "Not supported"
 msgstr "不支持"
 
-#: packages/lib/constants/admin-rules-translations.ts
 #: packages/lib/constants/admin-tags-translations.ts
 msgid "Note"
 msgstr ""
@@ -8542,10 +8384,6 @@ msgstr ""
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "On"
 msgstr "开启"
-
-#: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
-msgid "On staging, set the <0>host</0> prop to https://stg-app.documenso.com."
-msgstr ""
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 msgid "On this page, you can create a new webhook."
@@ -8659,10 +8497,6 @@ msgstr "打开菜单"
 msgid "Opened"
 msgstr "已打开"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Operator is not valid for this field"
-msgstr ""
-
 #: apps/remix/app/components/forms/editor/editor-field-dropdown-form.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
@@ -8690,10 +8524,6 @@ msgstr ""
 #: apps/remix/app/components/dialogs/sign-field-dropdown-dialog.tsx
 msgid "Options"
 msgstr "选项"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "or"
-msgstr ""
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 #: apps/remix/app/components/forms/signup.tsx
@@ -8772,10 +8602,6 @@ msgstr "组织邀请"
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 msgid "Organisation invitations have been sent."
 msgstr "组织邀请已发送。"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Organisation is created or renamed"
-msgstr ""
 
 #: packages/lib/constants/organisations-translations.ts
 msgid "Organisation Manager"
@@ -9600,10 +9426,6 @@ msgstr "单选按钮设置"
 msgid "Radio values"
 msgstr "单选值"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "ran"
-msgstr ""
-
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
@@ -9636,7 +9458,6 @@ msgstr "就绪"
 
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
-#: packages/lib/constants/admin-rules-translations.ts
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Reason"
 msgstr "原因"
@@ -9884,10 +9705,6 @@ msgstr "记录类型"
 #: apps/remix/app/components/dialogs/organisation-email-domain-records-dialog.tsx
 msgid "Record Value"
 msgstr "记录值"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Records the match without taking any other action."
-msgstr ""
 
 #: apps/remix/app/components/forms/2fa/recovery-code-list.tsx
 msgid "Recovery code copied"
@@ -10418,30 +10235,6 @@ msgstr "每页行数"
 msgid "Rule: {ruleName}"
 msgstr ""
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs after a new account is created through email, OAuth or SSO sign-up."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs before a document is distributed to its recipients."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs before a signing request, reminder, completion or rejection email is sent."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs before a team is created or its name is changed."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs before an organisation is created or its name is changed."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Runs when any user updates their profile name."
-msgstr ""
-
 #: apps/remix/app/components/forms/editor/editor-field-initials-form.tsx
 msgid "Sans-Serif"
 msgstr ""
@@ -10649,10 +10442,6 @@ msgstr "选择"
 #: apps/remix/app/components/dialogs/folder-move-dialog.tsx
 msgid "Select a destination for this folder."
 msgstr "请选择此文件夹的目标位置。"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Select a field"
-msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
 msgid "Select a field type"
@@ -11471,10 +11260,6 @@ msgstr "站点设置"
 msgid "Skip"
 msgstr "跳过"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "skipped"
-msgstr ""
-
 #: apps/remix/app/components/forms/editor/editor-content-generic-field-forms.tsx
 msgid "Solid"
 msgstr ""
@@ -11667,10 +11452,6 @@ msgstr "西班牙语"
 msgid "Starting sign in..."
 msgstr ""
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "starts with"
-msgstr ""
-
 #: packages/lib/utils/settings-nav.ts
 msgid "Stats"
 msgstr "统计"
@@ -11708,10 +11489,6 @@ msgstr "步骤 <0>{step} / {maxStep}</0>"
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 msgid "Stop"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Stops the event: the name change is not saved, or the document or email is not sent."
 msgstr ""
 
 #: apps/remix/app/components/embed/embed-popup-auth.tsx
@@ -11988,10 +11765,6 @@ msgstr "团队组"
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 msgid "Team ID"
 msgstr "团队 ID"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Team is created or renamed"
-msgstr ""
 
 #: packages/lib/constants/teams-translations.ts
 msgid "Team Manager"
@@ -12646,10 +12419,6 @@ msgstr "收件人必须签署该文档，文档才算完成。"
 msgid "The recipient is required to view the document for it to be completed."
 msgstr "收件人必须查看该文档，文档才算完成。"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "The rule is stored but never evaluated."
-msgstr ""
-
 #: apps/remix/app/components/dialogs/admin-tag-delete-dialog.tsx
 msgid "The rule that added it can add it again the next time it matches."
 msgstr ""
@@ -13114,10 +12883,6 @@ msgstr "此功能在您当前的方案中不可用"
 msgid "This field cannot be modified or deleted. When you share this template's direct link or add it to your public profile, anyone who accesses it can input their name and email, and fill in the fields assigned to them."
 msgstr "此字段无法修改或删除。将此模板的直链分享出去或添加到您的公开主页后，任何访问该链接的人都可以输入自己的姓名和邮箱，并填写分配给 TA 的字段。"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "This field is required"
-msgstr ""
-
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "This file type isn't supported. Please upload a PDF or Word document."
 msgstr "不支持该文件类型。请上传 PDF 或 Word 文档。"
@@ -13198,10 +12963,6 @@ msgstr "该收件人已签署某个字段或已完成文档，因此无法再修
 
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "This recipient has already signed and cannot be removed."
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "This rule has too many conditions"
 msgstr ""
 
 #: apps/remix/app/components/forms/signin.tsx
@@ -13592,10 +13353,6 @@ msgstr "重试"
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
 msgstr "开启 AI 检测，可在文档中自动查找收件人和字段。AI 服务提供商不会保留您的数据用于训练。"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Turns on the \"disable emails\" claim flag for the document's organisation, so it sends no signing or notification emails."
-msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 msgid "Two factor authentication"
@@ -14197,10 +13954,6 @@ msgstr "用户"
 msgid "User Agent"
 msgstr "用户代理"
 
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "User changes their name"
-msgstr ""
-
 #: apps/remix/app/components/dialogs/admin-user-create-dialog.tsx
 msgid "User created and welcome email sent"
 msgstr "用户已创建并已发送欢迎电子邮件"
@@ -14228,10 +13981,6 @@ msgstr "未找到用户。"
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
 msgid "User Organisations"
 msgstr "用户组织"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "User signs up"
-msgstr ""
 
 #: apps/remix/app/components/forms/email-transport-form.tsx
 msgid "Username"
@@ -14262,10 +14011,6 @@ msgstr "校验"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
 msgid "Value"
 msgstr "值"
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "Value is required"
-msgstr ""
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "Verification Code Required"
@@ -15130,10 +14875,6 @@ msgstr "撤回同意"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Within limit"
-msgstr ""
-
-#: packages/lib/constants/admin-rules-translations.ts
-msgid "would run"
 msgstr ""
 
 #: apps/remix/app/components/forms/public-profile-form.tsx
