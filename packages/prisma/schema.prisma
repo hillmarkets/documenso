@@ -1472,3 +1472,16 @@ model AdminTag {
   @@index([userId])
   @@index([organisationId])
 }
+
+/// Hill fork: a Lighthouse firm's own organisation, team and machine user, made by `POST /api/hill/v1/teams`.
+/// A team listed here is held to its own envelopes and webhooks (`packages/lib/server-only/hill`). No relations, so
+/// upstream's models stay untouched; a team that isn't listed keeps upstream's behaviour exactly.
+model HillLighthouseFirm {
+  id               String    @id
+  organisationId   String    @unique
+  teamId           Int       @unique
+  machineUserId    Int       @unique
+  tokenIssuedAt    DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}

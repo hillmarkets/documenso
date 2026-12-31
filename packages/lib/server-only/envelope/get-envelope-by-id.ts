@@ -5,6 +5,7 @@ import { TEAM_DOCUMENT_VISIBILITY_MAP } from '../../constants/teams';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import type { EnvelopeIdOptions } from '../../utils/envelope';
 import { unsafeBuildEnvelopeIdQuery } from '../../utils/envelope';
+import { holdToHillFirmBoundary } from '../hill/lighthouse-firms';
 import { getTeamById } from '../team/get-team';
 
 export type GetEnvelopeByIdOptions = {
@@ -161,6 +162,9 @@ export const getEnvelopeWhereInput = async ({ id, userId, teamId, type }: GetEnv
       },
     });
   }
+
+  // Hill fork: a Lighthouse firm's envelopes are reachable only from its own team. A no-op for any other team.
+  await holdToHillFirmBoundary(envelopeOrInput, team.id);
 
   // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
   // NOTE: DO NOT PUT ANY CODE AFTER THIS POINT.

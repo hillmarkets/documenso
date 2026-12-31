@@ -1,0 +1,414 @@
+import { randomBytes } from 'node:crypto';
+
+import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
+import { assertHillSealAllowed } from '@documenso/lib/server-only/hill/lighthouse-firms';
+import { provisionHillFirm } from '@documenso/lib/server-only/hill/provision-firm';
+import { createApiToken } from '@documenso/lib/server-only/public-api/create-api-token';
+import { createInstanceApiToken } from '@documenso/lib/server-only/public-api/create-scoped-api-token';
+import { createWebhook } from '@documenso/lib/server-only/webhooks/create-webhook';
+import { createInstanceWebhook } from '@documenso/lib/server-only/webhooks/scoped/scoped-webhooks';
+import { triggerWebhook } from '@documenso/lib/server-only/webhooks/trigger/trigger-webhook';
+import { prisma } from '@documenso/prisma';
+import { seedPendingDocument } from '@documenso/prisma/seed/documents';
+import { seedTeam } from '@documenso/prisma/seed/teams';
+import { seedUser } from '@documenso/prisma/seed/users';
+import { type APIRequestContext, expect, test } from '@playwright/test';
+import { DocumentStatus, SigningStatus, WebhookScope, WebhookTriggerEvents } from '@prisma/client';
+import { nanoid } from 'nanoid';
+
+/**
+ * Hill fork: Lighthouse firms (signing spec R1, R5, G1, G2, G6). Each test pairs a firm's team with an ordinary team
+ * in the same setup, so it proves both the new rule and that an ordinary team (all of HillOS's) behaves as before.
+ */
+
+const WEBAPP_BASE_URL = NEXT_PUBLIC_WEBAPP_URL();
+const V2 = `${WEBAPP_BASE_URL}/api/v2`;
+const HILL = `${WEBAPP_BASE_URL}/api/hill/v1`;
+
+test.describe.configure({
+  mode: 'parallel',
+});
+
+const secret = () => randomBytes(32).toString('base64url');
+const firmId = () =>
+  `t-${nanoid(10)
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, 'x')}`;
+const auth = (token: string) => ({
+  Authorization: `Bearer ${token}`,
+});
+
+const provisionFirm = async (name = 'Test firm') => {
+  const id = firmId();
+  const firm = await provisionHillFirm({
+    firmId: id,
+    firmName: name,
+    webhookUrl: `https://example.com/hooks/hillsign/${id}`,
+    webhookSecret: secret(),
+  });
+
+  return {
+    id,
+    ...firm,
+    apiToken: firm.apiToken as string,
+  };
+};
+
+const getEnvelope = (request: APIRequestContext, token: string, envelopeId: string) =>
+  request.get(`${V2}/envelope/${envelopeId}`, {
+    headers: auth(token),
+  });
+
+test.describe('Provisioning', () => {
+  test('an instance token sets a firm up once; a second run issues no new token; nothing else may call it', async ({
+    request,
+  }) => {
+    const { user: admin } = await seedUser({ isAdmin: true });
+    const { owner, team } = await seedTeam();
+    const instanceToken = (await createInstanceApiToken({ userId: admin.id, tokenName: 'i', expiresIn: null })).token;
+    const teamToken = (await createApiToken({ userId: owner.id, teamId: team.id, tokenName: 't', expiresIn: null }))
+      .token;
+
+    const id = firmId();
+    const body = {
+      orgId: id,
+      firmName: 'Northgate Partners',
+      webhookUrl: `https://example.com/hooks/hillsign/${id}`,
+      webhookSecret: secret(),
+    };
+
+    expect((await request.post(`${HILL}/teams`, { data: body })).status()).toBe(401);
+    expect((await request.post(`${HILL}/teams`, { headers: auth(teamToken), data: body })).status()).toBe(403);
+    expect(
+      (
+        await request.post(`${HILL}/teams`, {
+          headers: auth(instanceToken),
+          data: {
+            ...body,
+            webhookSecret: 'short',
+          },
+        })
+      ).status(),
+    ).toBe(400);
+
+    const first = await request.post(`${HILL}/teams`, { headers: auth(instanceToken), data: body });
+    expect(first.status()).toBe(200);
+    const created = await first.json();
+    expect(created.apiToken).toMatch(/^api_/);
+
+    const again = await (await request.post(`${HILL}/teams`, { headers: auth(instanceToken), data: body })).json();
+    expect(again).toEqual({
+      ...created,
+      apiToken: null,
+    });
+
+    // Its own organisation, team and machine user, and nobody else in them.
+    const organisation = await prisma.organisation.findUniqueOrThrow({
+      where: {
+        id: created.organisationId,
+      },
+      include: {
+        members: true,
+      },
+    });
+    expect(organisation.ownerUserId).toBe(created.machineUserId);
+    expect(organisation.members.map((member) => member.userId)).toEqual([created.machineUserId]);
+    expect(
+      await prisma.apiToken.count({
+        where: {
+          teamId: created.teamId,
+        },
+      }),
+    ).toBe(1);
+
+    // Settings (G6), and the checks provisioning reads back (G1, G2).
+    const settings = {
+      includeSigningCertificate: true,
+      includeAuditLog: true,
+      envelopeExpirationDays: 30,
+      reminderDays: 3,
+    };
+    expect(
+      (
+        await request.put(`${HILL}/teams/${created.teamId}/settings`, {
+          headers: auth(instanceToken),
+          data: settings,
+        })
+      ).status(),
+    ).toBe(200);
+    expect(
+      await (await request.get(`${HILL}/teams/${created.teamId}/settings`, { headers: auth(instanceToken) })).json(),
+    ).toEqual({
+      includeSigningCertificate: true,
+      includeAuditLog: true,
+    });
+
+    const hooks = await (
+      await request.get(`${HILL}/teams/${created.teamId}/webhooks`, { headers: auth(instanceToken) })
+    ).json();
+    expect(hooks).toEqual([
+      {
+        id: expect.any(String),
+        url: body.webhookUrl,
+        hasSecret: true,
+      },
+    ]);
+    expect(
+      await (
+        await request.get(`${HILL}/organisations/${created.organisationId}/webhooks`, { headers: auth(instanceToken) })
+      ).json(),
+    ).toEqual([]);
+
+    // Never one of Hill's own teams.
+    expect(
+      (
+        await request.put(`${HILL}/teams/${team.id}/settings`, {
+          headers: auth(instanceToken),
+          data: settings,
+        })
+      ).status(),
+    ).toBe(404);
+  });
+});
+
+test.describe('Firm boundary (R1)', () => {
+  test("another firm's token reaches none of a firm's envelope routes", async ({ request }) => {
+    const firmA = await provisionFirm('Firm A');
+    const firmB = await provisionFirm('Firm B');
+    const machineA = await prisma.user.findUniqueOrThrow({
+      where: {
+        id: firmA.machineUserId,
+      },
+    });
+
+    const envelope = await seedPendingDocument(machineA, firmA.teamId, ['signer@example.com']);
+
+    expect((await getEnvelope(request, firmA.apiToken, envelope.id)).status()).toBe(200);
+    expect((await getEnvelope(request, firmB.apiToken, envelope.id)).status()).toBe(404);
+
+    for (const path of [
+      `/envelope/${envelope.id}/certificate/download`,
+      `/envelope/${envelope.id}/audit-log/download`,
+    ]) {
+      expect((await request.get(`${V2}${path}`, { headers: auth(firmB.apiToken) })).ok()).toBe(false);
+    }
+
+    for (const [path, data] of [
+      ['/envelope/cancel', { envelopeId: envelope.id }],
+      ['/envelope/redistribute', { envelopeId: envelope.id, recipients: [] }],
+      ['/envelope/delete', { envelopeId: envelope.id }],
+    ] as const) {
+      expect((await request.post(`${V2}${path}`, { headers: auth(firmB.apiToken), data })).ok()).toBe(false);
+    }
+
+    const after = await prisma.envelope.findUniqueOrThrow({
+      where: {
+        id: envelope.id,
+      },
+    });
+    expect(after.status).toBe(DocumentStatus.PENDING);
+  });
+
+  test("a user's token from another team reaches an envelope they own only when it isn't a firm's", async ({
+    request,
+  }) => {
+    // One person in two teams: Hill's own team, and a team they once helped. Upstream lets their token for Hill's
+    // team reach an envelope they own in the other team (the owner branch). Kept for an ordinary team; closed for a
+    // firm's.
+    const { owner: person, team: hillTeam } = await seedTeam();
+    const token = (await createApiToken({ userId: person.id, teamId: hillTeam.id, tokenName: 'h', expiresIn: null }))
+      .token;
+
+    const { team: ordinaryTeam } = await seedTeam();
+    const ordinaryEnvelope = await seedPendingDocument(person, ordinaryTeam.id, ['signer@example.com']);
+
+    const firm = await provisionFirm('Firm C');
+    const firmEnvelope = await seedPendingDocument(person, firm.teamId, ['signer@example.com']);
+
+    expect((await getEnvelope(request, token, ordinaryEnvelope.id)).status()).toBe(200);
+    expect((await getEnvelope(request, token, firmEnvelope.id)).status()).toBe(404);
+  });
+});
+
+test.describe('Void and seal (R5)', () => {
+  const signEveryone = async (envelopeId: string) =>
+    prisma.recipient.updateMany({
+      where: {
+        envelopeId,
+      },
+      data: {
+        signingStatus: SigningStatus.SIGNED,
+      },
+    });
+
+  test("once everyone has signed, a firm's envelope can't be cancelled; an ordinary team's still can", async ({
+    request,
+  }) => {
+    const firm = await provisionFirm('Firm D');
+    const machine = await prisma.user.findUniqueOrThrow({
+      where: {
+        id: firm.machineUserId,
+      },
+    });
+    const firmEnvelope = await seedPendingDocument(machine, firm.teamId, ['a@example.com', 'b@example.com']);
+
+    const { owner, team } = await seedTeam();
+    const teamToken = (await createApiToken({ userId: owner.id, teamId: team.id, tokenName: 't', expiresIn: null }))
+      .token;
+    const ordinaryEnvelope = await seedPendingDocument(owner, team.id, ['a@example.com', 'b@example.com']);
+
+    await signEveryone(firmEnvelope.id);
+    await signEveryone(ordinaryEnvelope.id);
+
+    const refused = await request.post(`${V2}/envelope/cancel`, {
+      headers: auth(firm.apiToken),
+      data: {
+        envelopeId: firmEnvelope.id,
+      },
+    });
+    expect(refused.ok()).toBe(false);
+    expect(await refused.text()).toContain('Everyone has signed');
+
+    const allowed = await request.post(`${V2}/envelope/cancel`, {
+      headers: auth(teamToken),
+      data: {
+        envelopeId: ordinaryEnvelope.id,
+      },
+    });
+    expect(allowed.status()).toBe(200);
+
+    const statuses = await prisma.envelope.findMany({
+      where: {
+        id: {
+          in: [firmEnvelope.id, ordinaryEnvelope.id],
+        },
+      },
+      select: {
+        id: true,
+        status: true,
+      },
+    });
+    expect(Object.fromEntries(statuses.map((s) => [s.id, s.status]))).toEqual({
+      [firmEnvelope.id]: DocumentStatus.PENDING,
+      [ordinaryEnvelope.id]: DocumentStatus.CANCELLED,
+    });
+  });
+
+  test('a partly signed firm envelope can still be cancelled', async ({ request }) => {
+    const firm = await provisionFirm('Firm E');
+    const machine = await prisma.user.findUniqueOrThrow({
+      where: {
+        id: firm.machineUserId,
+      },
+    });
+    const envelope = await seedPendingDocument(machine, firm.teamId, ['a@example.com', 'b@example.com']);
+
+    const response = await request.post(`${V2}/envelope/cancel`, {
+      headers: auth(firm.apiToken),
+      data: {
+        envelopeId: envelope.id,
+      },
+    });
+    expect(response.status()).toBe(200);
+  });
+
+  test("the seal refuses a firm's cancelled envelope, and leaves an ordinary team's alone", async () => {
+    const firm = await provisionFirm('Firm F');
+    const machine = await prisma.user.findUniqueOrThrow({
+      where: {
+        id: firm.machineUserId,
+      },
+    });
+    const firmEnvelope = await seedPendingDocument(machine, firm.teamId, ['a@example.com']);
+    const { owner, team } = await seedTeam();
+    const ordinaryEnvelope = await seedPendingDocument(owner, team.id, ['a@example.com']);
+
+    await prisma.envelope.updateMany({
+      where: {
+        id: {
+          in: [firmEnvelope.id, ordinaryEnvelope.id],
+        },
+      },
+      data: {
+        status: DocumentStatus.CANCELLED,
+      },
+    });
+
+    await expect(
+      prisma.$transaction(async (tx) => assertHillSealAllowed(tx, firmEnvelope.id, firm.teamId)),
+    ).rejects.toThrow('cancelled before it could be sealed');
+    await expect(
+      prisma.$transaction(async (tx) => assertHillSealAllowed(tx, ordinaryEnvelope.id, team.id)),
+    ).resolves.toBeUndefined();
+  });
+});
+
+test.describe('Webhooks (G1)', () => {
+  test("a firm's events reach only its own team webhook, without signing tokens; an ordinary team's are unchanged", async () => {
+    const { user: admin } = await seedUser({ isAdmin: true });
+    const instanceHook = await createInstanceWebhook({
+      webhookUrl: 'https://example.com/instance',
+      eventTriggers: [WebhookTriggerEvents.DOCUMENT_SENT],
+      secret: null,
+      enabled: true,
+      userId: admin.id,
+    });
+
+    const firm = await provisionFirm('Firm G');
+    const firmHook = await prisma.webhook.findFirstOrThrow({
+      where: {
+        scope: WebhookScope.TEAM,
+        teamId: firm.teamId,
+      },
+    });
+
+    const { owner, team } = await seedTeam();
+    const teamHook = await createWebhook({
+      webhookUrl: 'https://example.com/team',
+      eventTriggers: [WebhookTriggerEvents.DOCUMENT_SENT],
+      secret: null,
+      enabled: true,
+      userId: owner.id,
+      teamId: team.id,
+    });
+
+    const payload = (teamId: number) => ({
+      teamId,
+      recipients: [
+        {
+          id: 1,
+          email: 'a@example.com',
+          token: `signing-token-${teamId}`,
+        },
+      ],
+    });
+
+    await triggerWebhook({
+      event: WebhookTriggerEvents.DOCUMENT_SENT,
+      data: payload(firm.teamId),
+      teamId: firm.teamId,
+    });
+    await triggerWebhook({ event: WebhookTriggerEvents.DOCUMENT_SENT, data: payload(team.id), teamId: team.id });
+
+    const jobs = await prisma.backgroundJob.findMany({
+      where: {
+        jobId: 'internal.execute-webhook',
+      },
+      orderBy: {
+        id: 'desc',
+      },
+      take: 50,
+    });
+    const deliveries = jobs
+      .map((job) => job.payload as { webhookId: string; teamId: number; data: { recipients: { token: string }[] } })
+      .filter((p) => [instanceHook.id, firmHook.id, teamHook.id].includes(p.webhookId));
+
+    const firmDeliveries = deliveries.filter((d) => d.teamId === firm.teamId);
+    expect(firmDeliveries.map((d) => d.webhookId)).toEqual([firmHook.id]);
+    expect(firmDeliveries[0].data.recipients[0].token).toBe('');
+
+    const ordinaryDeliveries = deliveries.filter((d) => d.teamId === team.id);
+    expect(ordinaryDeliveries.map((d) => d.webhookId).sort()).toEqual([instanceHook.id, teamHook.id].sort());
+    expect(ordinaryDeliveries.every((d) => d.data.recipients[0].token === `signing-token-${team.id}`)).toBe(true);
+  });
+});

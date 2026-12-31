@@ -6,6 +6,7 @@ import type { Expression, ExpressionBuilder, SelectQueryBuilder, SqlBool } from 
 import { TEAM_DOCUMENT_VISIBILITY_MAP } from '../../constants/teams';
 import type { FindResultResponse } from '../../types/search-params';
 import { maskRecipientTokensForDocument } from '../../utils/mask-recipient-tokens-for-document';
+import { getHillFirmBoundary, holdListBranchToFirmBoundary } from '../hill/lighthouse-firms';
 import { getTeamById } from '../team/get-team';
 import { hasExpiredRecipient } from './query-helpers';
 
@@ -129,6 +130,7 @@ export const findEnvelopes = async ({
   const searchPattern = `%${searchQuery}%`;
 
   const teamEmail = team.teamEmail?.email ?? null;
+  const hillFirmBoundary = teamEmail ? await getHillFirmBoundary(team.id) : null;
   const allowedVisibilities = TEAM_DOCUMENT_VISIBILITY_MAP[team.currentTeamRole];
 
   // ─── Build Kysely query ──────────────────────────────────────────────
@@ -218,11 +220,12 @@ export const findEnvelopes = async ({
       eb.and([eb('Envelope.teamId', '=', team.id), visibilityFilter(eb)]),
     ];
 
-    if (teamEmail) {
+    if (teamEmail && hillFirmBoundary) {
       // Docs sent by the team email user
-      accessBranches.push(senderEmailIs(eb, teamEmail));
+      // Hill fork: held to the Lighthouse firm boundary, a no-op when no team is a firm.
+      accessBranches.push(holdListBranchToFirmBoundary(eb, senderEmailIs(eb, teamEmail), team.id, hillFirmBoundary));
       // Docs received by the team email
-      accessBranches.push(recipientExists(eb, teamEmail));
+      accessBranches.push(holdListBranchToFirmBoundary(eb, recipientExists(eb, teamEmail), team.id, hillFirmBoundary));
     }
 
     return eb.or(accessBranches);
