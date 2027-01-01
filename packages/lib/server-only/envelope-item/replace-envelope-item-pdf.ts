@@ -9,6 +9,7 @@ import { type Envelope, type EnvelopeContent, EnvelopeType, type Field, type Rec
 import { assertEnvelopeMutable } from '../envelope/assert-envelope-mutable';
 import { assertContentCanBeChanged } from '../envelope-content/assert-content-can-be-changed';
 import { reconcileEnvelopeFieldGroups } from '../field/reconcile-envelope-field-groups';
+import { getHillFieldMinimumSize } from '../hill/lighthouse-firms';
 import { convertPlaceholdersToFieldInputs, extractPdfPlaceholders } from '../pdf/auto-place-fields';
 import { findRecipientByPlaceholder } from '../pdf/helpers';
 import { insertFormValuesInPdf } from '../pdf/insert-form-values-in-pdf';
@@ -197,6 +198,8 @@ export const UNSAFE_replaceEnvelopeItemPdf = async ({
         (recipientPlaceholder, placeholder) =>
           findRecipientByPlaceholder(recipientPlaceholder, placeholder, orderedRecipients, orderedRecipients),
         updatedItem.id,
+        // Hill fork: bigger fields for a Lighthouse firm's team, nothing for any other.
+        await getHillFieldMinimumSize({ envelopeId: envelope.id }),
       );
 
       if (fieldsToCreate.length > 0) {

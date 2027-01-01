@@ -6,6 +6,7 @@ import type { Expression, ExpressionBuilder, SqlBool } from 'kysely';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { lockEnvelope } from '../envelope/lock-envelope';
+import { type FieldMinimumSizeResolver, hillFirmMinimumFieldSize } from './firm-field-sizes';
 import {
   type HillFirmBoundary,
   holdEnvelopeBranchesToFirmBoundary,
@@ -148,4 +149,32 @@ export const holdListBranchToFirmBoundary = (
   }
 
   return eb.and([branch, eb('Envelope.teamId', 'not in', firmTeamIds)]);
+};
+
+/**
+ * The field size floor for placeholder fields: a firm's team gets one, every other team gets `undefined`, which
+ * leaves the upstream sizing untouched. Pass `envelopeId` where the caller doesn't hold the team.
+ */
+export const getHillFieldMinimumSize = async (
+  owner: { teamId: number } | { envelopeId: string },
+): Promise<FieldMinimumSizeResolver | undefined> => {
+  const teamId =
+    'teamId' in owner
+      ? owner.teamId
+      : (
+          await prisma.envelope.findUnique({
+            where: {
+              id: owner.envelopeId,
+            },
+            select: {
+              teamId: true,
+            },
+          })
+        )?.teamId;
+
+  if (teamId === undefined || !(await isHillFirmTeam(teamId))) {
+    return undefined;
+  }
+
+  return hillFirmMinimumFieldSize;
 };

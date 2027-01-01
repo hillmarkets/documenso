@@ -1,3 +1,4 @@
+import { getHillFieldMinimumSize } from '@documenso/lib/server-only/hill/lighthouse-firms';
 import {
   convertPlaceholdersToFieldInputs,
   extractPdfPlaceholders,
@@ -137,6 +138,8 @@ export const UNSAFE_createEnvelopeItems = async ({
           (recipientPlaceholder, placeholder) =>
             findRecipientByPlaceholder(recipientPlaceholder, placeholder, orderedRecipients, orderedRecipients),
           createdItem.id,
+          // Hill fork: bigger fields for a Lighthouse firm's team, nothing for any other.
+          await getHillFieldMinimumSize({ teamId: envelope.teamId }),
         );
 
         if (fieldsToCreate.length > 0) {
