@@ -17,6 +17,7 @@ import { isTspEnvelope } from '../../types/signature-level';
 import { isRecipientTurnBySigningOrder } from '../../utils/recipient-groups';
 import { isRecipientExpired } from '../../utils/recipients';
 import { isRecipientAuthorized } from '../document/is-recipient-authorized';
+import { getHillEnvelopeSender } from '../hill/envelope-sender';
 import { getTeamSettings } from '../team/get-team-settings';
 import { assertSenderNotDisabled } from '../user/assert-user-not-disabled';
 
@@ -273,10 +274,13 @@ export const getEnvelopeForRecipientSigning = async ({
     envelope.documentMeta.signingOrder !== DocumentSigningOrder.SEQUENTIAL ||
     isRecipientTurnBySigningOrder(envelope.recipients, recipient, { strictlySequential: isTspEnvelope(envelope) });
 
+  // Hill fork: a Lighthouse firm's envelope names its broker, not the firm's machine user.
+  const hillSender = await getHillEnvelopeSender(envelope);
+
   const sender = settings.includeSenderDetails
     ? {
-        email: envelope.user.email,
-        name: envelope.user.name || '',
+        email: hillSender?.email ?? envelope.user.email,
+        name: hillSender?.name ?? (envelope.user.name || ''),
       }
     : {
         email: envelope.team.teamEmail?.email || '',
@@ -284,7 +288,16 @@ export const getEnvelopeForRecipientSigning = async ({
       };
 
   return ZEnvelopeForSigningResponse.parse({
-    envelope,
+    envelope: hillSender
+      ? {
+          ...envelope,
+          user: {
+            ...envelope.user,
+            name: hillSender.name,
+            email: hillSender.email,
+          },
+        }
+      : envelope,
     recipient,
     recipientSignature,
     isRecipientsTurn,

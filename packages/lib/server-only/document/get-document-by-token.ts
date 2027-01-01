@@ -4,6 +4,7 @@ import { EnvelopeType } from '@prisma/client';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import type { TDocumentAuthMethods } from '../../types/document-auth';
 import { mapSecondaryIdToDocumentId } from '../../utils/envelope';
+import { getHillEnvelopeSender } from '../hill/envelope-sender';
 import { assertSenderNotDisabled } from '../user/assert-user-not-disabled';
 import { isRecipientAuthorized } from './is-recipient-authorized';
 
@@ -151,12 +152,15 @@ export const getDocumentAndSenderByToken = async ({
 
   const legacyDocumentId = mapSecondaryIdToDocumentId(result.secondaryId);
 
+  // Hill fork: a Lighthouse firm's envelope names its broker, not the firm's machine user.
+  const hillSender = await getHillEnvelopeSender(result);
+
   return {
     ...result,
     user: {
       id: result.user.id,
-      email: result.user.email,
-      name: result.user.name,
+      email: hillSender?.email ?? result.user.email,
+      name: hillSender?.name ?? result.user.name,
     },
     documentData: firstDocumentData,
     id: legacyDocumentId,

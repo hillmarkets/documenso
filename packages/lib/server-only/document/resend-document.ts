@@ -31,6 +31,7 @@ import { shouldShowNewAccountWarning } from '../../utils/sender-trust';
 import { buildEnvelopeEmailHeaders } from '../email/build-envelope-email-headers';
 import { getEmailContext } from '../email/get-email-context';
 import { getEnvelopeWhereInput } from '../envelope/get-envelope-by-id';
+import { getHillEnvelopeSender } from '../hill/envelope-sender';
 import { assertOrganisationRatesAndLimits } from '../rate-limit/assert-organisation-rates-and-limits';
 import { updateRecipientNextReminder } from '../recipient/update-recipient-next-reminder';
 import { assertUserNotDisabled } from '../user/assert-user-not-disabled';
@@ -206,6 +207,9 @@ export const resendDocument = async ({ id, userId, recipients, teamId, requestMe
     organisationClaim: claims,
   });
 
+  // Hill fork: a Lighthouse firm's envelope is sent on behalf of its broker, not the firm's machine user.
+  const hillSender = await getHillEnvelopeSender(envelope);
+
   await Promise.all(
     recipientsToRemind.map(async (recipient) => {
       if (recipient.role === RecipientRole.CC || !isRecipientEmailValidForSending(recipient)) {
@@ -235,7 +239,7 @@ export const resendDocument = async ({ id, userId, recipients, teamId, requestMe
         emailSubject = i18n._(msg`Reminder: ${envelope.team.name} invited you to ${recipientActionVerb} a document`);
 
         if (!emailMessage) {
-          const inviterName = user.name || user.email;
+          const inviterName = hillSender?.name ?? (user.name || user.email);
 
           emailMessage = i18n._(
             settings.includeSenderDetails
@@ -257,11 +261,12 @@ export const resendDocument = async ({ id, userId, recipients, teamId, requestMe
 
       const template = createElement(DocumentInviteEmailTemplate, {
         documentName: envelope.title,
-        inviterName: user.name || undefined,
+        inviterName: (hillSender?.name ?? user.name) || undefined,
         inviterEmail:
-          organisationType === OrganisationType.ORGANISATION
+          hillSender?.email ??
+          (organisationType === OrganisationType.ORGANISATION
             ? envelope.team?.teamEmail?.email || user.email
-            : user.email,
+            : user.email),
         assetBaseUrl,
         signDocumentLink,
         customBody: renderCustomEmailTemplate(emailMessage, customEmailTemplate),

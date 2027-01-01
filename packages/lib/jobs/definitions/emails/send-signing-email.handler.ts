@@ -17,6 +17,7 @@ import { NEXT_PUBLIC_WEBAPP_URL } from '../../../constants/app';
 import { RECIPIENT_ROLE_TO_EMAIL_TYPE, RECIPIENT_ROLES_DESCRIPTION } from '../../../constants/recipient-roles';
 import { buildEnvelopeEmailHeaders } from '../../../server-only/email/build-envelope-email-headers';
 import { getEmailContext } from '../../../server-only/email/get-email-context';
+import { getHillEnvelopeSender } from '../../../server-only/hill/envelope-sender';
 import { assertOrganisationRatesAndLimits } from '../../../server-only/rate-limit/assert-organisation-rates-and-limits';
 import { updateRecipientNextReminder } from '../../../server-only/recipient/update-recipient-next-reminder';
 import { DOCUMENT_AUDIT_LOG_TYPE } from '../../../types/document-audit-logs';
@@ -116,6 +117,9 @@ export const run = async ({ payload, io }: { payload: TSendSigningEmailJobDefini
     return;
   }
 
+  // Hill fork: a Lighthouse firm's envelope is sent on behalf of its broker, not the firm's machine user.
+  const hillSender = await getHillEnvelopeSender(envelope);
+
   const customEmail = envelope?.documentMeta;
   const isDirectTemplate = envelope.source === DocumentSource.TEMPLATE_DIRECT_LINK;
 
@@ -150,7 +154,7 @@ export const run = async ({ payload, io }: { payload: TSendSigningEmailJobDefini
     emailMessage = customEmail?.message ?? '';
 
     if (!emailMessage) {
-      const inviterName = user.name || '';
+      const inviterName = hillSender?.name ?? user.name ?? '';
 
       emailMessage = i18n._(
         settings.includeSenderDetails
@@ -179,9 +183,10 @@ export const run = async ({ payload, io }: { payload: TSendSigningEmailJobDefini
 
   const template = createElement(DocumentInviteEmailTemplate, {
     documentName: envelope.title,
-    inviterName: user.name || undefined,
+    inviterName: (hillSender?.name ?? user.name) || undefined,
     inviterEmail:
-      organisationType === OrganisationType.ORGANISATION ? team?.teamEmail?.email || user.email : user.email,
+      hillSender?.email ??
+      (organisationType === OrganisationType.ORGANISATION ? team?.teamEmail?.email || user.email : user.email),
     assetBaseUrl,
     signDocumentLink,
     customBody: renderCustomEmailTemplate(emailMessage, customEmailTemplate),

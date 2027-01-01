@@ -81,7 +81,7 @@ const requireInstanceToken = createMiddleware<HonoEnv>(async (c, next) => {
   await next();
 });
 
-const statusOf = (error: unknown) => {
+export const statusOf = (error: unknown) => {
   const parsed = AppError.parseError(error);
 
   if (parsed.code === AppErrorCode.NOT_FOUND) {
