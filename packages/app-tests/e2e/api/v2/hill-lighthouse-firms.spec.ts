@@ -3,14 +3,16 @@ import { randomBytes } from 'node:crypto';
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { createEmbeddingPresignToken } from '@documenso/lib/server-only/embedding-presign/create-embedding-presign-token';
 import { verifyEmbeddingPresignToken } from '@documenso/lib/server-only/embedding-presign/verify-embedding-presign-token';
+import { getEditorEnvelopeById } from '@documenso/lib/server-only/envelope/get-editor-envelope-by-id';
 import { getHillEnvelopeSender } from '@documenso/lib/server-only/hill/envelope-sender';
 import { assertHillSealAllowed } from '@documenso/lib/server-only/hill/lighthouse-firms';
-import { provisionHillFirm } from '@documenso/lib/server-only/hill/provision-firm';
+import { hillFirmMachineEmail, provisionHillFirm } from '@documenso/lib/server-only/hill/provision-firm';
 import { createApiToken } from '@documenso/lib/server-only/public-api/create-api-token';
 import { createInstanceApiToken } from '@documenso/lib/server-only/public-api/create-scoped-api-token';
 import { createWebhook } from '@documenso/lib/server-only/webhooks/create-webhook';
 import { createInstanceWebhook } from '@documenso/lib/server-only/webhooks/scoped/scoped-webhooks';
 import { triggerWebhook } from '@documenso/lib/server-only/webhooks/trigger/trigger-webhook';
+import { ZDocumentEmailSettingsSchema } from '@documenso/lib/types/document-email';
 import { prisma } from '@documenso/prisma';
 import { seedDraftDocument, seedPendingDocument } from '@documenso/prisma/seed/documents';
 import { seedTeam } from '@documenso/prisma/seed/teams';
@@ -18,6 +20,8 @@ import { seedUser } from '@documenso/prisma/seed/users';
 import { type APIRequestContext, expect, test } from '@playwright/test';
 import { DocumentStatus, SigningStatus, WebhookScope, WebhookTriggerEvents } from '@prisma/client';
 import { nanoid } from 'nanoid';
+
+import { apiSignin } from '../../fixtures/authentication';
 
 /**
  * Hill fork: Lighthouse firms (signing spec R1, R5, G1, G2, G6). Each test pairs a firm's team with an ordinary team
@@ -729,6 +733,164 @@ test.describe('Field editor session: fields only', () => {
         })
       ).status(),
     ).toBe(200);
+  });
+});
+
+test.describe('Signing tokens and the firm boundary', () => {
+  test("a firm's editor answer and page carry no signing token; an ordinary team's editor still does", async ({
+    request,
+  }) => {
+    const firm = await provisionFirm('Token firm');
+    const machine = await machineUserOf(firm.machineUserId);
+    const draft = await seedDraftDocument(machine, firm.teamId, ['signer@example.com'], { internalVersion: 2 });
+    const recipient = await prisma.recipient.findFirstOrThrow({ where: { envelopeId: draft.id } });
+    expect(recipient.token.length).toBeGreaterThan(5);
+
+    const editor = await getEditorEnvelopeById({
+      id: { type: 'envelopeId', id: draft.id },
+      userId: machine.id,
+      teamId: firm.teamId,
+      type: null,
+    });
+    expect(editor.recipients.map((r) => r.token)).toEqual(['']);
+
+    const session = await (
+      await request.post(`${HILL}/team/authoring-sessions`, {
+        headers: auth(firm.apiToken),
+        data: { envelopeId: draft.id },
+      })
+    ).json();
+    const page = await request.get(`${WEBAPP_BASE_URL}${session.path}`);
+    expect(page.status()).toBe(200);
+    const html = await page.text();
+    expect(html).toContain(draft.id);
+    expect(html).not.toContain(recipient.token);
+
+    const { owner, team } = await seedTeam();
+    const ordinary = await seedDraftDocument(owner, team.id, ['signer@example.com'], { internalVersion: 2 });
+    const ordinaryRecipient = await prisma.recipient.findFirstOrThrow({ where: { envelopeId: ordinary.id } });
+    const ordinaryEditor = await getEditorEnvelopeById({
+      id: { type: 'envelopeId', id: ordinary.id },
+      userId: owner.id,
+      teamId: team.id,
+      type: null,
+    });
+    expect(ordinaryEditor.recipients[0].token).toBe(ordinaryRecipient.token);
+  });
+
+  test("another team's team email reaches neither a firm's envelope sent to it nor one it sent, but still reaches an ordinary team's", async ({
+    page,
+    request,
+  }) => {
+    const { user: owner, team } = await seedUser();
+    const token = (await createApiToken({ userId: owner.id, teamId: team.id, tokenName: 't', expiresIn: null })).token;
+    await apiSignin({ page, email: owner.email });
+    const firm = await provisionFirm('Listed firm');
+    const machine = await machineUserOf(firm.machineUserId);
+    const { owner: otherOwner, team: otherTeam } = await seedTeam();
+
+    const teamEmail = `team-${nanoid(8).toLowerCase()}@example.com`;
+    await prisma.teamEmail.create({
+      data: {
+        teamId: team.id,
+        name: 'Team mail',
+        email: teamEmail,
+      },
+    });
+
+    const received = await seedPendingDocument(machine, firm.teamId, [teamEmail]);
+    const control = await seedPendingDocument(otherOwner, otherTeam.id, [teamEmail]);
+
+    const list = async () => {
+      const input = encodeURIComponent(JSON.stringify({ json: { status: 'ALL', page: 1, perPage: 50 } }));
+      const response = await page
+        .context()
+        .request.get(`${WEBAPP_BASE_URL}/api/trpc/document.findDocumentsInternal?input=${input}`, {
+          headers: { 'x-team-id': String(team.id) },
+        });
+      expect(response.status()).toBe(200);
+      const body = await response.json();
+
+      return { text: JSON.stringify(body), all: body.result.data.json.stats.ALL as number };
+    };
+
+    const byIds = async (ids: string[]) =>
+      (
+        await request.post(`${V2}/envelope/get-many`, {
+          headers: { ...auth(token), 'x-team-id': String(team.id) },
+          data: { ids: { type: 'envelopeId', ids } },
+        })
+      ).text();
+
+    const before = await list();
+    expect(before.text).toContain(control.id);
+    expect(before.text).not.toContain(received.id);
+    expect(before.all).toBe(1);
+
+    // Held to the boundary, so a received firm envelope is not reachable by id either.
+    expect(await byIds([received.id, control.id])).not.toContain(received.id);
+
+    // The sender branch: the team email held by the firm's machine user.
+    await prisma.teamEmail.update({ where: { teamId: team.id }, data: { email: machine.email } });
+    const after = await list();
+    expect(after.text).not.toContain(received.id);
+    expect(after.all).toBe(0);
+    expect(await byIds([received.id])).not.toContain(received.id);
+  });
+});
+
+test.describe('Firm provisioning hardening', () => {
+  test('owner emails are off, for a firm set up before this as well; a user who took the address first is refused', async () => {
+    const firm = await provisionFirm('Owner mail firm');
+    const team = await prisma.team.findUniqueOrThrow({
+      where: { id: firm.teamId },
+      include: { teamGlobalSettings: true },
+    });
+    const organisation = await prisma.organisation.findUniqueOrThrow({
+      where: { id: firm.organisationId },
+      include: { organisationGlobalSettings: true },
+    });
+    const off = {
+      ownerDocumentCompleted: false,
+      recipientSigned: false,
+      ownerRecipientExpired: false,
+      ownerDocumentCreated: false,
+    };
+    expect(team.teamGlobalSettings.emailDocumentSettings).toMatchObject(off);
+    expect(organisation.organisationGlobalSettings.emailDocumentSettings).toMatchObject(off);
+
+    // A firm set up before: switched back on, then provisioned again.
+    await prisma.teamGlobalSettings.update({
+      where: { id: team.teamGlobalSettingsId },
+      data: { emailDocumentSettings: { ...ZDocumentEmailSettingsSchema.parse({}), ownerDocumentCompleted: true } },
+    });
+    await provisionHillFirm({
+      firmId: firm.id,
+      firmName: 'Owner mail firm',
+      webhookUrl: `https://example.com/hooks/hillsign/${firm.id}`,
+      webhookSecret: secret(),
+    });
+    const again = await prisma.teamGlobalSettings.findUniqueOrThrow({ where: { id: team.teamGlobalSettingsId } });
+    expect(again.emailDocumentSettings).toMatchObject(off);
+
+    // Somebody registered the firm's machine address first.
+    const id = firmId();
+    await prisma.user.create({
+      data: {
+        name: 'Early bird',
+        email: hillFirmMachineEmail(id),
+        password: 'not-a-real-hash',
+      },
+    });
+    await expect(
+      provisionHillFirm({
+        firmId: id,
+        firmName: 'Squatted firm',
+        webhookUrl: `https://example.com/hooks/hillsign/${id}`,
+        webhookSecret: secret(),
+      }),
+    ).rejects.toThrow(/machine user/);
+    expect(await prisma.hillLighthouseFirm.findUnique({ where: { id } })).toBeNull();
   });
 });
 

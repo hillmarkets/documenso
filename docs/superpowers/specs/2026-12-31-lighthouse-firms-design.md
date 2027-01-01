@@ -74,6 +74,24 @@ Five more changes for firms. Each is a no-op for a team that isn't in `HillLight
    and turns branding off so the Hill wordmark shows. `GET` on the same path answers `{ hasLogo }`. The email header
    and the signing page header already read team branding, so no template changes.
 
+## Hardening after review
+
+- **No signing tokens in the editor.** `getEditorEnvelopeById` blanks every recipient's `token` for a firm's envelope,
+  so the rep's browser (the embed page's loader data) never holds a client's signing link. Other teams unchanged.
+- **Ids compared as sets.** A field editor save's items, recipients, contents and attachments must carry exactly the
+  stored ids, each once; `[a, a]` against `[a, b]` is refused, a reorder passes.
+- **Team-email branches held to the firm boundary.** `find-documents.ts`, `get-stats.ts` and `get-envelopes-by-ids.ts`
+  now apply the same boundary as `find-envelopes.ts`: a firm's envelope reaches no other team through a team email,
+  whether that address received it or belongs to its sender. Listing and stats add one AND condition to the base
+  query, and only for a team that has a team email.
+- **Owner emails off.** Provisioning turns `recipientSigned`, `ownerDocumentCompleted`, `ownerRecipientExpired` and
+  `ownerDocumentCreated` off on the firm's organisation and team, on every run, so a firm set up earlier gets it when
+  provisioned again. The machine user has no inbox, and the owner's completed email is awaited ahead of the signers'.
+- **Machine user not adopted.** With a recorded firm the machine user is the one it names. Otherwise an existing user
+  with the machine address is refused unless it has no password, accounts or passkeys and belongs to no organisation
+  but the firm's.
+- **Sender write under the envelope lock**, so it can't race a send.
+
 ## Tests
 
 - Vitest, pure rules: `packages/lib/server-only/hill/*.test.ts` (firm boundary, field sizes, embed scope, logo).
