@@ -14,7 +14,6 @@ import {
   WebhookTriggerEvents,
 } from '@prisma/client';
 import { DateTime } from 'luxon';
-
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { jobs } from '../../jobs/client';
 import type { TRecipientAccessAuth } from '../../types/document-auth';
@@ -26,6 +25,7 @@ import { mapSecondaryIdToDocumentId, unsafeBuildEnvelopeIdQuery } from '../../ut
 import { getRecipientsInActiveSigningStep, isRecipientTurnBySigningOrder } from '../../utils/recipient-groups';
 import { isRecipientBefore } from '../../utils/recipients';
 import { lockEnvelope } from '../envelope/lock-envelope';
+import { isHillFirmTeam } from '../hill/lighthouse-firms';
 import { getIsRecipientsTurnToSign } from '../recipient/get-is-recipient-turn';
 import { assertSenderNotDisabled } from '../user/assert-user-not-disabled';
 import { triggerWebhook } from '../webhooks/trigger/trigger-webhook';
@@ -393,7 +393,9 @@ export const completeDocumentWithToken = async ({
         const canDictateNextSigner =
           Boolean(dictatedNextSigner) &&
           Boolean(envelope.documentMeta?.allowDictateNextSigner) &&
-          nextRecipients.length === 1;
+          nextRecipients.length === 1 &&
+          // Hill fork: a Lighthouse firm's signing order is fixed; nobody dictates who signs next.
+          !(await isHillFirmTeam(envelope.teamId));
 
         if (canDictateNextSigner && dictatedNextSigner) {
           await prisma.$transaction(async (tx) => {

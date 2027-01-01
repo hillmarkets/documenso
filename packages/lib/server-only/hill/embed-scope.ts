@@ -1,10 +1,11 @@
+import { prisma } from '@documenso/prisma';
 import { decodeJwt } from 'jose';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { createEmbeddingPresignToken } from '../embedding-presign/create-embedding-presign-token';
 import {
-  type EmbeddedEditEnvelope,
   type EmbeddedEditPayload,
+  type EmbeddedEditStored,
   findHillEmbeddedEditViolation,
   hillEnvelopeScope,
   isHillScopedPresignAllowed,
@@ -45,19 +46,52 @@ export const assertHillPresignScope = async ({
 export const assertHillEmbeddedEditAllowed = async ({
   presignToken,
   teamId,
-  envelope,
+  envelopeId,
   payload,
 }: {
   presignToken: string;
   teamId: number;
-  envelope: EmbeddedEditEnvelope;
+  envelopeId: string;
   payload: EmbeddedEditPayload;
 }) => {
   if (typeof decodeJwt(presignToken).scope !== 'string' || !(await isHillFirmTeam(teamId))) {
     return;
   }
 
-  const violation = findHillEmbeddedEditViolation(envelope, payload);
+  const envelope = await prisma.envelope.findUniqueOrThrow({
+    where: {
+      id: envelopeId,
+    },
+    include: {
+      documentMeta: true,
+      envelopeItems: true,
+      recipients: true,
+      contents: true,
+      envelopeAttachments: true,
+      fields: true,
+    },
+  });
+
+  const violation = findHillEmbeddedEditViolation(
+    {
+      status: envelope.status,
+      title: envelope.title,
+      externalId: envelope.externalId,
+      visibility: envelope.visibility,
+      folderId: envelope.folderId,
+      authOptions: envelope.authOptions as EmbeddedEditStored['authOptions'],
+      documentMeta: envelope.documentMeta as Record<string, unknown> | null,
+      envelopeItems: envelope.envelopeItems,
+      recipients: envelope.recipients.map((recipient) => ({
+        ...recipient,
+        authOptions: recipient.authOptions as EmbeddedEditStored['recipients'][number]['authOptions'],
+      })),
+      contents: envelope.contents,
+      attachments: envelope.envelopeAttachments,
+      fields: envelope.fields,
+    },
+    payload,
+  );
 
   if (violation) {
     throw new AppError(AppErrorCode.INVALID_REQUEST, {

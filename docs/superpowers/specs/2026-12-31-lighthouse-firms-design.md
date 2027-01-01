@@ -58,10 +58,16 @@ Five more changes for firms. Each is a no-op for a team that isn't in `HillLight
    site passes `scope`; every other one accepted a scoped token for anything its team holds. For a firm's team,
    `verifyEmbeddingPresignToken` now refuses a scoped token unless the call site acts on that envelope (create, upload
    and the authoring create page name nothing, so they refuse; the authoring layout and the three file reads pass
-   `hillScope`). A team that isn't a firm is untouched. A save from a scoped firm session may only move fields: no
-   upload, replace or drop of a PDF, no recipient added, dropped or edited, no title change, and only on a draft
-   (`hill/embed-scope-rules.ts`), because the editor's `features` arrive in the URL hash and can be edited. Nothing in
-   the embed update can distribute. The organisation claim flag `embedAuthoring` is only read when minting through
+   `hillScope`). A team that isn't a firm is untouched. A save from a scoped firm session may only create, move, resize or delete
+   fields. It is an allow-list (`hill/embed-scope-rules.ts`): the payload is compared with the stored envelope, and any
+   difference in the items, recipients (including signing order and action auth), title, external id, visibility,
+   folder, access or action auth, contents, attachments or any `meta` key is refused with 400, as is any upload or a
+   non-draft envelope, and any new or changed field whose meta is read-only with a value filled in (a way to print
+   new wording). The editor echoes unchanged values back, so an unchanged value passes. The features arrive in the URL
+   hash and can be edited, which is why the server holds the line. Separately, `completeDocumentWithToken` ignores
+   next-signer dictation for a firm's envelope (one line), so `allowDictateNextSigner` can't let a signer rewrite the
+   next recipient through any door. Nothing in the embed update can distribute.
+   The organisation claim flag `embedAuthoring` is only read when minting through
    tRPC; this route doesn't, and the edit page doesn't read it, so firm provisioning sets nothing.
 5. **Firm logo.** `PUT /api/hill/v1/teams/:teamId/branding` with `{ logoPngBase64 }` (PNG, at most 256 KB decoded,
    magic bytes checked) stores the logo as the team's `brandingLogo` and turns `brandingEnabled` on; `null` clears it

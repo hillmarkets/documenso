@@ -113,9 +113,10 @@ export const updateEmbeddingEnvelopeRoute = procedure
     await assertHillEmbeddedEditAllowed({
       presignToken,
       teamId: apiToken.teamId,
-      envelope,
+      envelopeId: envelope.id,
       payload: {
         data,
+        meta,
         fileCount: files.length,
         contentImageCount: contentImages.length,
       },

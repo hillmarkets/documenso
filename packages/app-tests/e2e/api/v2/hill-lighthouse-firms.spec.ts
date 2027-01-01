@@ -565,6 +565,173 @@ test.describe('Field editor session', () => {
   });
 });
 
+test.describe('Field editor session: fields only', () => {
+  const setup = async (teamId: number, owner: Awaited<ReturnType<typeof machineUserOf>>) => {
+    const draft = await seedDraftDocument(owner, teamId, ['signer@example.com'], { internalVersion: 2 });
+    const envelope = await prisma.envelope.findUniqueOrThrow({
+      where: {
+        id: draft.id,
+      },
+      include: {
+        envelopeItems: true,
+        recipients: true,
+      },
+    });
+
+    return envelope;
+  };
+
+  const save = async (
+    request: APIRequestContext,
+    token: string,
+    envelope: Awaited<ReturnType<typeof setup>>,
+    overrides: {
+      data?: Record<string, unknown>;
+      meta?: Record<string, unknown>;
+      fields?: unknown[];
+      recipient?: object;
+    } = {},
+  ) => {
+    const [item] = envelope.envelopeItems;
+    const [recipient] = envelope.recipients;
+
+    const payload = {
+      envelopeId: envelope.id,
+      data: {
+        title: envelope.title,
+        envelopeItems: [{ id: item.id, title: item.title, order: item.order }],
+        recipients: [
+          {
+            id: recipient.id,
+            email: recipient.email,
+            name: recipient.name,
+            role: recipient.role,
+            actionAuth: [],
+            fields: overrides.fields ?? [],
+            ...overrides.recipient,
+          },
+        ],
+        attachments: [],
+        ...overrides.data,
+      },
+      ...(overrides.meta ? { meta: overrides.meta } : {}),
+    };
+
+    const formData = new FormData();
+    formData.append('payload', JSON.stringify(payload));
+
+    return await request.post(`${WEBAPP_BASE_URL}/api/trpc/embeddingPresign.updateEmbeddingEnvelope`, {
+      headers: { authorization: `Bearer ${token}` },
+      multipart: formData,
+    });
+  };
+
+  const textField = (envelope: Awaited<ReturnType<typeof setup>>, fieldMeta: object = { type: 'text' }) => ({
+    type: 'TEXT',
+    fieldMeta,
+    page: 1,
+    positionX: 10,
+    positionY: 10,
+    width: 25,
+    height: 5,
+    envelopeItemId: envelope.envelopeItems[0].id,
+  });
+
+  test("a firm's scoped session saves fields and nothing else; an ordinary team's scoped token is unchanged", async ({
+    request,
+  }) => {
+    const firm = await provisionFirm('Fields only firm');
+    const machine = await machineUserOf(firm.machineUserId);
+    const envelope = await setup(firm.teamId, machine);
+
+    const session = await (
+      await request.post(`${HILL}/team/authoring-sessions`, {
+        headers: auth(firm.apiToken),
+        data: { envelopeId: envelope.id },
+      })
+    ).json();
+
+    const fieldCount = () => prisma.field.count({ where: { envelopeId: envelope.id } });
+
+    // The editor's own echo of an untouched envelope saves.
+    expect((await save(request, session.token, envelope)).status()).toBe(200);
+
+    expect((await save(request, session.token, envelope, { fields: [textField(envelope)] })).status()).toBe(200);
+    expect(await fieldCount()).toBe(1);
+
+    const [field] = await prisma.field.findMany({ where: { envelopeId: envelope.id } });
+    const moved = { ...textField(envelope), id: field.id, positionX: 40 };
+    expect((await save(request, session.token, envelope, { fields: [moved] })).status()).toBe(200);
+    expect(Number((await prisma.field.findUniqueOrThrow({ where: { id: field.id } })).positionX)).toBe(40);
+
+    const refused: [string, Parameters<typeof save>[3]][] = [
+      ['dictating the next signer', { meta: { allowDictateNextSigner: true } }],
+      ['a redirect', { meta: { redirectUrl: 'https://evil.example.com' } }],
+      ['email settings', { meta: { emailSettings: { recipientSigningRequest: false } } }],
+      [
+        'contents',
+        {
+          data: {
+            contents: [
+              {
+                id: 'PRESIGNED_content_1',
+                envelopeItemId: envelope.envelopeItems[0].id,
+                contentMeta: { type: 'text', page: 1, positionX: 1, positionY: 1, width: 10, height: 5, text: 'Hi' },
+                dataContentId: null,
+              },
+            ],
+          },
+        },
+      ],
+      ['an external id', { data: { externalId: 'colleague-send' } }],
+      ['a signing order', { recipient: { signingOrder: 2 } }],
+      ['an action auth', { recipient: { actionAuth: ['PASSWORD'] } }],
+      [
+        'a read-only filled field',
+        { fields: [textField(envelope, { type: 'text', text: 'Approved', readOnly: true })] },
+      ],
+    ];
+
+    for (const [name, overrides] of refused) {
+      const response = await save(request, session.token, envelope, overrides);
+      expect(response.status(), name).toBe(400);
+    }
+
+    const meta = await prisma.documentMeta.findUniqueOrThrow({ where: { id: envelope.documentMetaId } });
+    expect(meta.allowDictateNextSigner).toBe(false);
+    expect(meta.redirectUrl).toBeNull();
+    expect(await fieldCount()).toBe(1);
+
+    // Deleting the field still saves.
+    expect((await save(request, session.token, envelope, { fields: [] })).status()).toBe(200);
+    expect(await fieldCount()).toBe(0);
+
+    // An ordinary team's scoped token still may do all of it.
+    const { owner, team } = await seedTeam();
+    const ordinary = await setup(team.id, owner);
+    const { token: apiToken } = await createApiToken({
+      userId: owner.id,
+      teamId: team.id,
+      tokenName: 'o',
+      expiresIn: null,
+    });
+    const { token } = await createEmbeddingPresignToken({
+      apiToken,
+      expiresIn: 10,
+      scope: `envelopeId:${ordinary.id}`,
+    });
+
+    expect((await save(request, token, ordinary, { meta: { allowDictateNextSigner: true } })).status()).toBe(200);
+    expect(
+      (
+        await save(request, token, ordinary, {
+          fields: [textField(ordinary, { type: 'text', text: 'x', readOnly: true })],
+        })
+      ).status(),
+    ).toBe(200);
+  });
+});
+
 test.describe('Firm logo', () => {
   // A 1 x 1 PNG.
   const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
