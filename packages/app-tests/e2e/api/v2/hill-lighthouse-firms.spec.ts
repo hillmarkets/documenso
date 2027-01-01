@@ -1,6 +1,9 @@
 import { randomBytes } from 'node:crypto';
 
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
+import { createEmbeddingPresignToken } from '@documenso/lib/server-only/embedding-presign/create-embedding-presign-token';
+import { verifyEmbeddingPresignToken } from '@documenso/lib/server-only/embedding-presign/verify-embedding-presign-token';
+import { getHillEnvelopeSender } from '@documenso/lib/server-only/hill/envelope-sender';
 import { assertHillSealAllowed } from '@documenso/lib/server-only/hill/lighthouse-firms';
 import { provisionHillFirm } from '@documenso/lib/server-only/hill/provision-firm';
 import { createApiToken } from '@documenso/lib/server-only/public-api/create-api-token';
@@ -9,7 +12,7 @@ import { createWebhook } from '@documenso/lib/server-only/webhooks/create-webhoo
 import { createInstanceWebhook } from '@documenso/lib/server-only/webhooks/scoped/scoped-webhooks';
 import { triggerWebhook } from '@documenso/lib/server-only/webhooks/trigger/trigger-webhook';
 import { prisma } from '@documenso/prisma';
-import { seedPendingDocument } from '@documenso/prisma/seed/documents';
+import { seedDraftDocument, seedPendingDocument } from '@documenso/prisma/seed/documents';
 import { seedTeam } from '@documenso/prisma/seed/teams';
 import { seedUser } from '@documenso/prisma/seed/users';
 import { type APIRequestContext, expect, test } from '@playwright/test';
@@ -410,5 +413,203 @@ test.describe('Webhooks (G1)', () => {
     const ordinaryDeliveries = deliveries.filter((d) => d.teamId === team.id);
     expect(ordinaryDeliveries.map((d) => d.webhookId).sort()).toEqual([instanceHook.id, teamHook.id].sort());
     expect(ordinaryDeliveries.every((d) => d.data.recipients[0].token === `signing-token-${team.id}`)).toBe(true);
+  });
+});
+
+const machineUserOf = (machineUserId: number) =>
+  prisma.user.findUniqueOrThrow({
+    where: {
+      id: machineUserId,
+    },
+  });
+
+test.describe('Broker as the sender', () => {
+  test("a firm's token names the broker on its own draft only; an ordinary team's envelope never shows one", async ({
+    request,
+  }) => {
+    const { user: admin } = await seedUser({ isAdmin: true });
+    const instanceToken = (await createInstanceApiToken({ userId: admin.id, tokenName: 'i', expiresIn: null })).token;
+    const { owner, team } = await seedTeam();
+    const teamToken = (await createApiToken({ userId: owner.id, teamId: team.id, tokenName: 't', expiresIn: null }))
+      .token;
+
+    const firm = await provisionFirm('Sender firm');
+    const otherFirm = await provisionFirm('Other sender firm');
+    const machine = await machineUserOf(firm.machineUserId);
+
+    const draft = await seedDraftDocument(machine, firm.teamId, ['signer@example.com'], { internalVersion: 2 });
+    const pending = await seedPendingDocument(machine, firm.teamId, ['signer@example.com']);
+    const sender = { name: 'Jane Smith', email: 'jane@broker.example.com' };
+    const put = (token: string, envelopeId: string, data: unknown) =>
+      request.put(`${HILL}/team/envelopes/${envelopeId}/sender`, { headers: auth(token), data });
+
+    expect((await request.put(`${HILL}/team/envelopes/${draft.id}/sender`, { data: sender })).status()).toBe(401);
+    expect((await put(instanceToken, draft.id, sender)).status()).toBe(403);
+    expect((await put(teamToken, draft.id, sender)).status()).toBe(403);
+    expect((await put(otherFirm.apiToken, draft.id, sender)).status()).toBe(404);
+    expect((await put(firm.apiToken, draft.id, { name: 'Jane', email: 'not-an-email' })).status()).toBe(400);
+    expect((await put(firm.apiToken, draft.id, { name: '', email: sender.email })).status()).toBe(400);
+    expect((await put(firm.apiToken, pending.id, sender)).status()).toBe(400);
+
+    expect(await getHillEnvelopeSender(draft)).toBeNull();
+    expect((await put(firm.apiToken, draft.id, sender)).status()).toBe(200);
+    expect(await getHillEnvelopeSender(draft)).toEqual(sender);
+
+    const renamed = { name: 'Jane Q. Smith', email: sender.email };
+    expect((await put(firm.apiToken, draft.id, renamed)).status()).toBe(200);
+    expect(await getHillEnvelopeSender(draft)).toEqual(renamed);
+
+    // A row on an ordinary team's envelope is never read: the sender stays the user who sent it.
+    const ordinary = await seedDraftDocument(owner, team.id, ['signer@example.com']);
+    await prisma.hillEnvelopeSender.create({
+      data: {
+        envelopeId: ordinary.id,
+        ...sender,
+      },
+    });
+    expect(await getHillEnvelopeSender(ordinary)).toBeNull();
+  });
+});
+
+test.describe('Field editor session', () => {
+  test('a firm gets ten minutes on one draft, and the token opens that envelope and nothing else', async ({
+    request,
+  }) => {
+    const { owner, team } = await seedTeam();
+    const teamToken = (await createApiToken({ userId: owner.id, teamId: team.id, tokenName: 't', expiresIn: null }))
+      .token;
+
+    const firm = await provisionFirm('Editor firm');
+    const otherFirm = await provisionFirm('Other editor firm');
+    const machine = await machineUserOf(firm.machineUserId);
+
+    const draft = await seedDraftDocument(machine, firm.teamId, ['signer@example.com'], { internalVersion: 2 });
+    const second = await seedDraftDocument(machine, firm.teamId, ['signer@example.com'], { internalVersion: 2 });
+    const legacy = await seedDraftDocument(machine, firm.teamId, ['signer@example.com'], { internalVersion: 1 });
+    const pending = await seedPendingDocument(machine, firm.teamId, ['signer@example.com'], { internalVersion: 2 });
+
+    const open = (token: string, envelopeId: string) =>
+      request.post(`${HILL}/team/authoring-sessions`, { headers: auth(token), data: { envelopeId } });
+
+    expect((await request.post(`${HILL}/team/authoring-sessions`, { data: { envelopeId: draft.id } })).status()).toBe(
+      401,
+    );
+    expect((await open(teamToken, draft.id)).status()).toBe(403);
+    expect((await open(otherFirm.apiToken, draft.id)).status()).toBe(404);
+    expect((await open(firm.apiToken, legacy.id)).status()).toBe(400);
+    expect((await open(firm.apiToken, pending.id)).status()).toBe(400);
+
+    const response = await open(firm.apiToken, draft.id);
+    expect(response.status()).toBe(200);
+    const session = await response.json();
+    expect(session.path).toBe(`/embed/v2/authoring/envelope/edit/${draft.id}?token=${session.token}`);
+
+    const minutesLeft = (new Date(session.expiresAt).getTime() - Date.now()) / 60_000;
+    expect(minutesLeft).toBeGreaterThan(9);
+    expect(minutesLeft).toBeLessThanOrEqual(10);
+
+    // Verified where the call site names the envelope; refused anywhere that names nothing or another envelope.
+    await verifyEmbeddingPresignToken({ token: session.token, scope: `envelopeId:${draft.id}` });
+    await expect(verifyEmbeddingPresignToken({ token: session.token })).rejects.toThrow();
+    await expect(
+      verifyEmbeddingPresignToken({ token: session.token, scope: `envelopeId:${second.id}` }),
+    ).rejects.toThrow();
+    await expect(
+      verifyEmbeddingPresignToken({ token: session.token, hillScope: `envelopeId:${second.id}` }),
+    ).rejects.toThrow();
+
+    const [draftItem] = await prisma.envelopeItem.findMany({ where: { envelopeId: draft.id } });
+    const [secondItem] = await prisma.envelopeItem.findMany({ where: { envelopeId: second.id } });
+    const file = (envelopeId: string, itemId: string) =>
+      request.get(`${WEBAPP_BASE_URL}/api/files/envelope/${envelopeId}/envelopeItem/${itemId}?token=${session.token}`);
+
+    expect((await file(draft.id, draftItem.id)).status()).toBe(200);
+    expect((await file(second.id, secondItem.id)).ok()).toBe(false);
+
+    const upload = await request.post(`${WEBAPP_BASE_URL}/api/files/upload-pdf?token=${session.token}`, {
+      multipart: {
+        file: {
+          name: 'x.pdf',
+          mimeType: 'application/pdf',
+          buffer: Buffer.from('%PDF-1.4'),
+        },
+      },
+    });
+    expect(upload.ok()).toBe(false);
+
+    const create = await request.get(`${WEBAPP_BASE_URL}/embed/v2/authoring/envelope/create?token=${session.token}`, {
+      maxRedirects: 0,
+    });
+    expect(create.status()).toBe(302);
+    expect(create.headers().location).toContain('invalid-token');
+  });
+
+  test("an ordinary team's scoped token is as permissive as it was", async () => {
+    const { owner, team } = await seedTeam();
+    const { token: apiToken } = await createApiToken({
+      userId: owner.id,
+      teamId: team.id,
+      tokenName: 't',
+      expiresIn: null,
+    });
+
+    const { token } = await createEmbeddingPresignToken({
+      apiToken,
+      expiresIn: 10,
+      scope: 'envelopeId:envelope_abc',
+    });
+
+    await verifyEmbeddingPresignToken({ token });
+    await verifyEmbeddingPresignToken({ token, hillScope: 'envelopeId:envelope_other' });
+    await verifyEmbeddingPresignToken({ token, scope: 'envelopeId:envelope_abc' });
+  });
+});
+
+test.describe('Firm logo', () => {
+  // A 1 x 1 PNG.
+  const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+
+  test("an instance token sets and clears a firm's logo; an ordinary team's branding is never touched", async ({
+    request,
+  }) => {
+    const { user: admin } = await seedUser({ isAdmin: true });
+    const instanceToken = (await createInstanceApiToken({ userId: admin.id, tokenName: 'i', expiresIn: null })).token;
+    const { team } = await seedTeam();
+    const firm = await provisionFirm('Logo firm');
+    const branding = (teamId: number) => `${HILL}/teams/${teamId}/branding`;
+    const put = (token: string, teamId: number, data: unknown) =>
+      request.put(branding(teamId), { headers: auth(token), data });
+
+    expect((await put(firm.apiToken, firm.teamId, { logoPngBase64: PNG })).status()).toBe(403);
+    expect((await put(instanceToken, team.id, { logoPngBase64: PNG })).status()).toBe(404);
+    expect(
+      (await put(instanceToken, firm.teamId, { logoPngBase64: Buffer.from('GIF89a').toString('base64') })).status(),
+    ).toBe(400);
+    expect((await put(instanceToken, firm.teamId, { logoPngBase64: 'A'.repeat(400_000) })).status()).toBe(400);
+
+    const hasLogo = async (teamId: number) =>
+      (await (await request.get(branding(teamId), { headers: auth(instanceToken) })).json()).hasLogo;
+
+    expect(await hasLogo(firm.teamId)).toBe(false);
+    expect((await put(instanceToken, firm.teamId, { logoPngBase64: PNG })).status()).toBe(200);
+    expect(await hasLogo(firm.teamId)).toBe(true);
+
+    const served = await request.get(`${WEBAPP_BASE_URL}/api/branding/logo/team/${firm.teamId}`);
+    expect(served.status()).toBe(200);
+    expect(served.headers()['content-type']).toContain('image/');
+
+    expect((await put(instanceToken, firm.teamId, { logoPngBase64: null })).status()).toBe(200);
+    expect(await hasLogo(firm.teamId)).toBe(false);
+    expect((await request.get(`${WEBAPP_BASE_URL}/api/branding/logo/team/${firm.teamId}`)).ok()).toBe(false);
+
+    const untouched = await prisma.teamGlobalSettings.findFirstOrThrow({
+      where: {
+        team: {
+          id: team.id,
+        },
+      },
+    });
+    expect(untouched.brandingEnabled).toBeNull();
+    expect(untouched.brandingLogo).toBeNull();
   });
 });
