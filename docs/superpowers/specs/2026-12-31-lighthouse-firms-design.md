@@ -28,13 +28,49 @@ design is hillos `docs/superpowers/specs/2026-12-15-signing-on-hillsign-design.m
 - One new table, `HillLighthouseFirm`, with no relations, so no upstream model changes.
 - All logic in `packages/lib/server-only/hill/` and `apps/remix/server/api/hill/`.
 - Upstream files gain one call each, marked `Hill fork:`: `get-envelope-by-id.ts`, `find-envelopes.ts`,
-  `cancel-document.ts`, `delete-document.ts`, `seal-document.handler.ts`, `trigger-webhook.ts`, `router.ts`.
+  `cancel-document.ts`, `delete-document.ts`, `seal-document.handler.ts`, `trigger-webhook.ts`, `router.ts`, and for the changes below the placeholder call sites,
+  `complete.tsx`, the signing email, resend, signing-page and token readers, `verify-embedding-presign-token.ts`, the
+  embed layout, file reads and envelope update.
 - **Every hook is a no-op for a team that isn't in `HillLighthouseFirm`.** Hill's own teams are never in it, so they
   keep upstream's behaviour exactly. Nothing is switched on by an environment variable or a default.
 
+## Broker sender, field editor, logo and field sizes
+
+Five more changes for firms. Each is a no-op for a team that isn't in `HillLighthouseFirm`.
+
+1. **Bigger auto-placed fields.** A `{{signature, r1}}` marker is a few words wide, so a field sized to it printed a
+   signature tiny and cut a name short. `convertPlaceholdersToFieldInputs` takes an optional resolver of minimum sizes
+   and grows each field to it, then moves it back onto the page. Only the three placeholder call sites pass one, and
+   only for a firm's team. Minimums, as a share of the page (on Letter, 612 x 792 pt): signature, free signature and
+   initials 25% x 5% (153 x 40 pt); name, email and text 25% x 2.5% (153 x 20 pt); date 15% x 2.5% (92 x 20 pt). Other
+   types are left at the marker's size. In `hill/firm-field-sizes.ts`.
+2. **No "Claim account" after signing.** The completion page's `canSignUp` is also false for a firm's envelope.
+3. **The broker is the sender.** The firm's machine user owns every envelope, so the invitation read "<firm>
+   (Lighthouse)". A new table `HillEnvelopeSender` (`envelopeId`, `name`, `email`, no relations) holds the broker, set
+   by `PUT /api/hill/v1/team/envelopes/:envelopeId/sender` with the firm's **team** API token, while the envelope is a
+   draft. The signing invitation, the resend, the signing page's sender and the v1 signing page read it, for a firm's
+   envelope only, so the email says "Jane Smith on behalf of <firm>". Reminders and the completed-document email never
+   name a sender. Team-token routes live in `apps/remix/server/api/hill/hill-team.ts`, mounted before the
+   instance-token router with their own auth: a team token of a firm, nothing else.
+4. **Field editor, one envelope, ten minutes.** `POST /api/hill/v1/team/authoring-sessions` with `{ envelopeId }`
+   mints an embed presign token from the request's own team token (its hash is the HMAC secret, so nothing is stored),
+   scoped to `envelopeId:<id>`, and answers the edit page's path. Upstream only checks a token's scope where a call
+   site passes `scope`; every other one accepted a scoped token for anything its team holds. For a firm's team,
+   `verifyEmbeddingPresignToken` now refuses a scoped token unless the call site acts on that envelope (create, upload
+   and the authoring create page name nothing, so they refuse; the authoring layout and the three file reads pass
+   `hillScope`). A team that isn't a firm is untouched. A save from a scoped firm session may only move fields: no
+   upload, replace or drop of a PDF, no recipient added, dropped or edited, no title change, and only on a draft
+   (`hill/embed-scope-rules.ts`), because the editor's `features` arrive in the URL hash and can be edited. Nothing in
+   the embed update can distribute. The organisation claim flag `embedAuthoring` is only read when minting through
+   tRPC; this route doesn't, and the edit page doesn't read it, so firm provisioning sets nothing.
+5. **Firm logo.** `PUT /api/hill/v1/teams/:teamId/branding` with `{ logoPngBase64 }` (PNG, at most 256 KB decoded,
+   magic bytes checked) stores the logo as the team's `brandingLogo` and turns `brandingEnabled` on; `null` clears it
+   and turns branding off so the Hill wordmark shows. `GET` on the same path answers `{ hasLogo }`. The email header
+   and the signing page header already read team branding, so no template changes.
+
 ## Tests
 
-- Vitest, pure rules: `packages/lib/server-only/hill/firm-boundary.test.ts`.
+- Vitest, pure rules: `packages/lib/server-only/hill/*.test.ts` (firm boundary, field sizes, embed scope, logo).
 - Playwright API, real server and database: `packages/app-tests/e2e/api/v2/hill-lighthouse-firms.spec.ts`. Each test
   sets a firm's team beside an ordinary team, so it proves the new rule and the unchanged behaviour in one run.
 
@@ -43,4 +79,5 @@ design is hillos `docs/superpowers/specs/2026-12-15-signing-on-hillsign-design.m
 - The per-team email from-name and "sent via Lighthouse" sentence, and hiding the product name in a firm's pages
   (hillos spec, decision 22). Waiting on wording.
 - A unique `(teamId, externalId)` with an exact lookup (R6). hillos creates safely without it.
-- Turning on embedded field authoring for firms. Waiting on a product decision.
+- A presign token still works for a firm's own unscoped use: one minted by the firm's API token holder without a scope.
+  They already hold the team token, so it grants nothing.
