@@ -1,4 +1,5 @@
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { getHillFirmBranding, setHillFirmLogo } from '@documenso/lib/server-only/hill/firm-branding';
 import {
   getHillFirmTeamSettings,
   listHillFirmTeamWebhooks,
@@ -41,6 +42,11 @@ const ZTeamSettingsRequestSchema = z.object({
   includeAuditLog: z.boolean(),
   envelopeExpirationDays: z.number().int().min(1).max(365),
   reminderDays: z.number().int().min(1).max(30),
+});
+
+const ZTeamBrandingRequestSchema = z.object({
+  // 256 KB decoded is about 350,000 characters of base64.
+  logoPngBase64: z.string().min(1).max(360_000).nullable(),
 });
 
 const requireInstanceToken = createMiddleware<HonoEnv>(async (c, next) => {
@@ -137,6 +143,26 @@ export const hillRoute = new Hono<HonoEnv>()
     const { teamId } = c.req.valid('param');
 
     return c.json(await getHillFirmTeamSettings(teamId));
+  })
+  .put(
+    '/teams/:teamId/branding',
+    sValidator('param', ZTeamParamsSchema),
+    sValidator('json', ZTeamBrandingRequestSchema),
+    async (c) => {
+      const { teamId } = c.req.valid('param');
+      const { logoPngBase64 } = c.req.valid('json');
+
+      await setHillFirmLogo(teamId, logoPngBase64);
+
+      return c.json({
+        ok: true,
+      });
+    },
+  )
+  .get('/teams/:teamId/branding', sValidator('param', ZTeamParamsSchema), async (c) => {
+    const { teamId } = c.req.valid('param');
+
+    return c.json(await getHillFirmBranding(teamId));
   })
   .get('/teams/:teamId/webhooks', sValidator('param', ZTeamParamsSchema), async (c) => {
     const { teamId } = c.req.valid('param');
