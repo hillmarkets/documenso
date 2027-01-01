@@ -5,8 +5,8 @@ import { isSignupEnabledForProvider } from '@documenso/lib/constants/auth';
 import { loadRecipientBrandingByTeamId } from '@documenso/lib/server-only/branding/load-recipient-branding';
 import { getDocumentAndSenderByToken } from '@documenso/lib/server-only/document/get-document-by-token';
 import { isRecipientAuthorized } from '@documenso/lib/server-only/document/is-recipient-authorized';
-import { isHillFirmTeam } from '@documenso/lib/server-only/hill/lighthouse-firms';
 import { getFieldsForToken } from '@documenso/lib/server-only/field/get-fields-for-token';
+import { isHillFirmTeam } from '@documenso/lib/server-only/hill/lighthouse-firms';
 import { getRecipientByToken } from '@documenso/lib/server-only/recipient/get-recipient-by-token';
 import { getRecipientSignatures } from '@documenso/lib/server-only/recipient/get-recipient-signatures';
 import { getUserByEmail } from '@documenso/lib/server-only/user/get-user-by-email';
@@ -85,8 +85,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     recipient.name || fields.find((field) => field.type === FieldType.NAME)?.customText || recipient.email;
 
   // Hill fork: a Lighthouse firm's signers are not offered a Hill Sign account.
-  const canSignUp =
-    !isExistingUser && isSignupEnabledForProvider('email') && !(await isHillFirmTeam(document.teamId));
+  const canSignUp = !isExistingUser && isSignupEnabledForProvider('email') && !(await isHillFirmTeam(document.teamId));
 
   const canRedirectToFolder = user && document.userId === user.id && document.folderId && document.team?.url;
 

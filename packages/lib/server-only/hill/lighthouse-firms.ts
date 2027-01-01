@@ -6,7 +6,6 @@ import type { Expression, ExpressionBuilder, SqlBool } from 'kysely';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { lockEnvelope } from '../envelope/lock-envelope';
-import { type FieldMinimumSizeResolver, hillFirmMinimumFieldSize } from './firm-field-sizes';
 import {
   type HillFirmBoundary,
   holdEnvelopeBranchesToFirmBoundary,
@@ -14,6 +13,7 @@ import {
   isWebhookDeliverableForFirm,
   withoutSigningTokens,
 } from './firm-boundary';
+import { type FieldMinimumSizeResolver, hillFirmMinimumFieldSize } from './firm-field-sizes';
 
 /**
  * Hill fork: the hooks upstream code calls for Lighthouse firms. Every one is a no-op for a team that isn't a firm,

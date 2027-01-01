@@ -2,10 +2,7 @@ import { type TFieldAndMeta, ZEnvelopeFieldAndMetaSchema } from '@documenso/lib/
 import { PDF, rgb } from '@libpdf/core';
 import type { FieldType, Recipient } from '@prisma/client';
 
-import {
-  applyHillMinimumFieldSize,
-  type FieldMinimumSizeResolver,
-} from '../hill/firm-field-sizes';
+import { applyHillMinimumFieldSize, type FieldMinimumSizeResolver } from '../hill/firm-field-sizes';
 import { parseFieldMetaFromPlaceholder, parseFieldTypeFromPlaceholder } from './helpers';
 
 const PLACEHOLDER_REGEX = /\{\{([^}]+)\}\}/g;
