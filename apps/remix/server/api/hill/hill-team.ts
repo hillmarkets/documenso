@@ -1,4 +1,5 @@
 import { AppError } from '@documenso/lib/errors/app-error';
+import { openHillAuthoringSession } from '@documenso/lib/server-only/hill/authoring-session';
 import { setHillEnvelopeSender } from '@documenso/lib/server-only/hill/envelope-sender';
 import { isHillFirmTeam } from '@documenso/lib/server-only/hill/lighthouse-firms';
 import { getApiTokenByToken } from '@documenso/lib/server-only/public-api/get-api-token-by-token';
@@ -31,6 +32,10 @@ const ZEnvelopeParamsSchema = z.object({
 const ZSenderRequestSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().max(254).email(),
+});
+
+const ZAuthoringSessionRequestSchema = z.object({
+  envelopeId: z.string().min(1).max(64),
 });
 
 const requireFirmTeamToken = createMiddleware<HillTeamEnv>(async (c, next) => {
@@ -104,4 +109,15 @@ export const hillTeamRoute = new Hono<HillTeamEnv>()
         ok: true,
       });
     },
-  );
+  )
+  .post('/authoring-sessions', sValidator('json', ZAuthoringSessionRequestSchema), async (c) => {
+    const { envelopeId } = c.req.valid('json');
+
+    const session = await openHillAuthoringSession({
+      teamId: c.get('hillTeamId'),
+      apiToken: c.get('hillRawToken'),
+      envelopeId,
+    });
+
+    return c.json(session);
+  });

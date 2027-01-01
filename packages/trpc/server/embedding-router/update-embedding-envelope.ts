@@ -10,6 +10,7 @@ import { UNSAFE_replaceEnvelopeItemPdf } from '@documenso/lib/server-only/envelo
 import { UNSAFE_updateEnvelopeItems } from '@documenso/lib/server-only/envelope-item/update-envelope-items';
 import { setFieldsForDocument } from '@documenso/lib/server-only/field/set-fields-for-document';
 import { setFieldsForTemplate } from '@documenso/lib/server-only/field/set-fields-for-template';
+import { assertHillEmbeddedEditAllowed } from '@documenso/lib/server-only/hill/embed-scope';
 import { setDocumentRecipients } from '@documenso/lib/server-only/recipient/set-document-recipients';
 import { setTemplateRecipients } from '@documenso/lib/server-only/recipient/set-template-recipients';
 import { CONTENT_TYPE_DATA_CONTENT_TYPE } from '@documenso/lib/types/envelope-content-meta';
@@ -107,6 +108,18 @@ export const updateEmbeddingEnvelopeRoute = procedure
         message: 'Cannot modify completed envelope',
       });
     }
+
+    // Hill fork: a Lighthouse firm's field editor session may only place fields.
+    await assertHillEmbeddedEditAllowed({
+      presignToken,
+      teamId: apiToken.teamId,
+      envelope,
+      payload: {
+        data,
+        fileCount: files.length,
+        contentImageCount: contentImages.length,
+      },
+    });
 
     // Contents are frozen once sent, so they are skipped rather than rejected.
     const contentsToSet = data.contents && canContentBeChanged(envelope) ? data.contents : null;

@@ -4,13 +4,20 @@ import type { JWTPayload } from 'jose';
 import { decodeJwt, jwtVerify } from 'jose';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
+import { assertHillPresignScope } from '../hill/embed-scope';
 
 export type VerifyEmbeddingPresignTokenOptions = {
   token: string;
   scope?: string;
+
+  /**
+   * Hill fork: the scope this request acts on, for call sites that don't pass `scope`. Read only for a Lighthouse
+   * firm's scoped token; see hill/embed-scope.ts.
+   */
+  hillScope?: string;
 };
 
-export const verifyEmbeddingPresignToken = async ({ token, scope }: VerifyEmbeddingPresignTokenOptions) => {
+export const verifyEmbeddingPresignToken = async ({ token, scope, hillScope }: VerifyEmbeddingPresignTokenOptions) => {
   // First decode the JWT to get the claims without verification
   let decodedToken: JWTPayload;
 
@@ -130,6 +137,9 @@ export const verifyEmbeddingPresignToken = async ({ token, scope }: VerifyEmbedd
       message: 'Failed to verify presign token',
     });
   }
+
+  // Hill fork: a firm's scoped token works only where the request acts on what it names.
+  await assertHillPresignScope({ token, teamId, actingOnScope: scope ?? hillScope });
 
   return {
     ...apiToken,
