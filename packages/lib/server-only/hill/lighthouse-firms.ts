@@ -129,6 +129,35 @@ export const holdHillFirmWebhooks = async <T extends { scope: WebhookScope; team
 };
 
 /**
+ * A firm's rep sees the editor, and whatever the editor is sent reaches their browser. A recipient's signing token is
+ * the client's signature, so a firm's envelope goes to the editor without any.
+ */
+export const withoutHillSigningTokensInEditor = async <T extends { teamId: number; recipients: { token: string }[] }>(
+  envelope: T,
+): Promise<T> => {
+  if (!(await isHillFirmTeam(envelope.teamId))) {
+    return envelope;
+  }
+
+  return {
+    ...envelope,
+    recipients: envelope.recipients.map((recipient) => ({
+      ...recipient,
+      token: '',
+    })),
+  };
+};
+
+/**
+ * For a query that has many access branches: one condition to AND on, holding all of them to the firm boundary.
+ */
+export const holdQueryToFirmBoundary = (
+  eb: ExpressionBuilder<DB, 'Envelope'>,
+  teamId: number,
+  boundary: HillFirmBoundary,
+): Expression<SqlBool> => holdListBranchToFirmBoundary(eb, eb.lit(true), teamId, boundary);
+
+/**
  * The envelope list's team-email branches, held to the firm boundary the same way as
  * `holdEnvelopeBranchesToFirmBoundary` holds a single envelope's.
  */

@@ -9,6 +9,7 @@ import { DateTime } from 'luxon';
 import { STATS_COUNT_CAP } from '../../constants/document';
 import { TEAM_DOCUMENT_VISIBILITY_MAP } from '../../constants/teams';
 import { hasExpiredRecipient } from '../envelope/query-helpers';
+import { getHillFirmBoundary, holdQueryToFirmBoundary } from '../hill/lighthouse-firms';
 import { getTeamById } from '../team/get-team';
 
 // Kysely query builder type for Envelope queries.
@@ -93,6 +94,9 @@ export const getStats = async ({ userId, teamId, period, search = '', folderId, 
   const currentTeamRole = team.currentTeamRole ?? TeamMemberRole.MEMBER;
   const allowedVisibilities = TEAM_DOCUMENT_VISIBILITY_MAP[currentTeamRole];
 
+  // Hill fork: the team-email branches below must not reach a Lighthouse firm's envelopes. See find-documents.ts.
+  const hillFirmBoundary = teamEmail ? await getHillFirmBoundary(team.id) : null;
+
   const searchQuery = search.trim();
   const hasSearch = searchQuery.length > 0;
   const searchPattern = `%${searchQuery}%`;
@@ -104,6 +108,10 @@ export const getStats = async ({ userId, teamId, period, search = '', folderId, 
 
     // Type = DOCUMENT
     qb = qb.where('Envelope.type', '=', sql.lit(EnvelopeType.DOCUMENT));
+
+    if (hillFirmBoundary) {
+      qb = qb.where((eb) => holdQueryToFirmBoundary(eb, team.id, hillFirmBoundary));
+    }
 
     // Folder filter
     qb =
