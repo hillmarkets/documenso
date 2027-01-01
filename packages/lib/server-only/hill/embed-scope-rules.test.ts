@@ -151,6 +151,56 @@ describe('Hill firm embedded edit: only fields may change', () => {
     expect(findHillEmbeddedEditViolation(already, payload)).toBeNull();
   });
 
+  it('refuses a duplicated id that hides a dropped one, and accepts a reorder of the same set', () => {
+    const two: EmbeddedEditStored = {
+      ...stored,
+      envelopeItems: [
+        { id: 'a', title: 'a.pdf', order: 1 },
+        { id: 'b', title: 'b.pdf', order: 2 },
+      ],
+      attachments: [
+        { id: 'x', type: 'link', label: 'x', data: 'https://x.example.com' },
+        { id: 'y', type: 'link', label: 'y', data: 'https://y.example.com' },
+      ],
+    };
+    const base = withData({
+      envelopeItems: [
+        { id: 'a', title: 'a.pdf', order: 1 },
+        { id: 'b', title: 'b.pdf', order: 2 },
+      ],
+      attachments: two.attachments,
+    });
+
+    expect(findHillEmbeddedEditViolation(two, base)).toBeNull();
+
+    const reordered = withData({ ...base.data, envelopeItems: [...base.data.envelopeItems].reverse() });
+    expect(findHillEmbeddedEditViolation(two, reordered)).toBeNull();
+
+    const duplicatedItems = withData({
+      ...base.data,
+      envelopeItems: [
+        { id: 'a', title: 'a.pdf', order: 1 },
+        { id: 'a', title: 'a.pdf', order: 1 },
+      ],
+    });
+    expect(findHillEmbeddedEditViolation(two, duplicatedItems)).toMatch(/documents/);
+
+    const duplicatedAttachments = withData({
+      ...base.data,
+      attachments: [two.attachments[0], two.attachments[0]],
+    });
+    expect(findHillEmbeddedEditViolation(two, duplicatedAttachments)).toMatch(/attachments/);
+
+    const recipient = echo().data.recipients[0];
+    const twoRecipients: EmbeddedEditStored = {
+      ...stored,
+      recipients: [...stored.recipients, { ...stored.recipients[0], id: 8, email: 'b@example.com' }],
+    };
+    expect(findHillEmbeddedEditViolation(twoRecipients, withData({ recipients: [recipient, recipient] }))).toMatch(
+      /recipients/,
+    );
+  });
+
   it('refuses an uploaded or replaced PDF, a dropped document and a sent envelope', () => {
     const replaced = withData({
       envelopeItems: [{ id: 'envelope_item_1', title: 'a.pdf', order: 1, replaceFileIndex: 0 }],

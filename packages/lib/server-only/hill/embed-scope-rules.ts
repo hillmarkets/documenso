@@ -109,6 +109,10 @@ const same = (a: unknown, b: unknown) => stable(unset(a)) === stable(unset(b));
 const sameSet = (a: unknown[] | undefined, b: unknown[] | undefined) =>
   stable([...(a ?? [])].map(stable).sort()) === stable([...(b ?? [])].map(stable).sort());
 
+// The same ids, each once: a duplicate would pass a "each one exists" check while the save drops the one it hides.
+const sameIds = (payloadIds: (string | number | undefined)[], storedIds: (string | number)[]) =>
+  stable([...payloadIds].sort()) === stable([...storedIds].sort());
+
 const PREFILLED_KEYS = ['text', 'value', 'defaultValue'];
 
 const isReadOnlyPrefilled = (fieldMeta: unknown) => {
@@ -146,7 +150,10 @@ export const findHillEmbeddedEditViolation = (stored: EmbeddedEditStored, payloa
   }
 
   const sameItems =
-    data.envelopeItems.length === stored.envelopeItems.length &&
+    sameIds(
+      data.envelopeItems.map((item) => item.id),
+      stored.envelopeItems.map((item) => item.id),
+    ) &&
     data.envelopeItems.every((item) => {
       const existing = stored.envelopeItems.find((candidate) => candidate.id === item.id);
 
@@ -164,7 +171,10 @@ export const findHillEmbeddedEditViolation = (stored: EmbeddedEditStored, payloa
   }
 
   const sameRecipients =
-    data.recipients.length === stored.recipients.length &&
+    sameIds(
+      data.recipients.map((recipient) => recipient.id),
+      stored.recipients.map((recipient) => recipient.id),
+    ) &&
     data.recipients.every((recipient) => {
       const existing = stored.recipients.find((candidate) => candidate.id === recipient.id);
 
@@ -199,7 +209,10 @@ export const findHillEmbeddedEditViolation = (stored: EmbeddedEditStored, payloa
 
   if (data.contents !== undefined) {
     const sameContents =
-      data.contents.length === stored.contents.length &&
+      sameIds(
+        data.contents.map((content) => content.id),
+        stored.contents.map((content) => content.id),
+      ) &&
       data.contents.every((content) => {
         const existing = stored.contents.find((candidate) => candidate.id === content.id);
 
@@ -218,7 +231,10 @@ export const findHillEmbeddedEditViolation = (stored: EmbeddedEditStored, payloa
   }
 
   const sameAttachments =
-    data.attachments.length === stored.attachments.length &&
+    sameIds(
+      data.attachments.map((attachment) => attachment.id),
+      stored.attachments.map((attachment) => attachment.id),
+    ) &&
     data.attachments.every((attachment) =>
       stored.attachments.some(
         (existing) =>
