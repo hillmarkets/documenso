@@ -2,6 +2,7 @@ import { prisma } from '@documenso/prisma';
 import { OrganisationType, WebhookScope, WebhookTriggerEvents } from '@prisma/client';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
+import { ZDocumentEmailSettingsSchema } from '../../types/document-email';
 import { INTERNAL_CLAIM_ID } from '../../types/subscription';
 import { createOrganisation } from '../organisation/create-organisation';
 import { createApiToken } from '../public-api/create-api-token';
@@ -82,7 +83,7 @@ export const provisionHillFirm = async ({
     },
   });
 
-  const machineUser = await findOrCreateMachineUser(firmId, firmName);
+  const machineUser = await findOrCreateMachineUser(firmId, firmName, existing?.machineUserId ?? null);
 
   const organisation =
     (await prisma.organisation.findUnique({
@@ -152,6 +153,8 @@ export const provisionHillFirm = async ({
     });
   }
 
+  await holdOwnerEmailsOff(organisation.id, team.id);
+
   await upsertFirmWebhook({
     teamId: team.id,
     userId: machineUser.id,
@@ -210,16 +213,112 @@ export const provisionHillFirm = async ({
   };
 };
 
-const findOrCreateMachineUser = async (firmId: string, firmName: string) => {
+const OWNER_EMAILS_OFF = {
+  recipientSigned: false,
+  ownerDocumentCompleted: false,
+  ownerRecipientExpired: false,
+  ownerDocumentCreated: false,
+};
+
+/**
+ * The firm's machine user has no inbox, so the emails to a document's owner go nowhere, and the completed one is
+ * awaited before the signers' own copies. Switched off on the organisation and the team, on every run, so a firm set
+ * up before this existed gets it when it is provisioned again.
+ */
+const holdOwnerEmailsOff = async (organisationId: string, teamId: number) => {
+  const organisation = await prisma.organisation.findUniqueOrThrow({
+    where: {
+      id: organisationId,
+    },
+    include: {
+      organisationGlobalSettings: true,
+    },
+  });
+
+  const settings = {
+    ...ZDocumentEmailSettingsSchema.parse(organisation.organisationGlobalSettings.emailDocumentSettings ?? {}),
+    ...OWNER_EMAILS_OFF,
+  };
+
+  await prisma.organisationGlobalSettings.update({
+    where: {
+      id: organisation.organisationGlobalSettingsId,
+    },
+    data: {
+      emailDocumentSettings: settings,
+    },
+  });
+
+  const team = await prisma.team.findUniqueOrThrow({
+    where: {
+      id: teamId,
+    },
+    select: {
+      teamGlobalSettingsId: true,
+    },
+  });
+
+  await prisma.teamGlobalSettings.update({
+    where: {
+      id: team.teamGlobalSettingsId,
+    },
+    data: {
+      emailDocumentSettings: settings,
+    },
+  });
+};
+
+const findOrCreateMachineUser = async (firmId: string, firmName: string, recordedUserId: number | null) => {
   const email = hillFirmMachineEmail(firmId);
 
+  // Once the firm is recorded its machine user is the one it names, whatever the address says now.
   const found = await prisma.user.findUnique({
-    where: {
-      email,
+    where:
+      recordedUserId === null
+        ? {
+            email,
+          }
+        : {
+            id: recordedUserId,
+          },
+    include: {
+      accounts: {
+        select: {
+          id: true,
+        },
+      },
+      passkeys: {
+        select: {
+          id: true,
+        },
+      },
+      organisationMember: {
+        select: {
+          organisation: {
+            select: {
+              url: true,
+            },
+          },
+        },
+      },
     },
   });
 
   if (found) {
+    // Only what this firm's own earlier run could have made: no way to sign in, and no place but its organisation.
+    // Anything else is somebody who registered the address first, and it is not ours to take over.
+    const isOurs =
+      found.password === null &&
+      found.accounts.length === 0 &&
+      found.passkeys.length === 0 &&
+      found.organisationMember.every((member) => member.organisation.url === hillFirmUrl(firmId));
+
+    if (!isOurs) {
+      throw new AppError(AppErrorCode.INVALID_REQUEST, {
+        message: `${email} already belongs to a user who isn't this firm's machine user`,
+      });
+    }
+
     return found;
   }
 

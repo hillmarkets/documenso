@@ -2,6 +2,7 @@ import { prisma } from '@documenso/prisma';
 import { DocumentStatus } from '@prisma/client';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
+import { lockEnvelope } from '../envelope/lock-envelope';
 import { isHillFirmTeam } from './lighthouse-firms';
 
 /**
@@ -32,7 +33,7 @@ export const setHillEnvelopeSender = async ({ teamId, envelopeId, name, email }:
       teamId,
     },
     select: {
-      status: true,
+      id: true,
     },
   });
 
@@ -42,25 +43,30 @@ export const setHillEnvelopeSender = async ({ teamId, envelopeId, name, email }:
     });
   }
 
-  if (envelope.status !== DocumentStatus.DRAFT) {
-    throw new AppError(AppErrorCode.INVALID_REQUEST, {
-      message: 'The sender can only be set while the envelope is a draft',
-    });
-  }
+  // Under the envelope lock, so a send can't land between the draft check and the write.
+  await prisma.$transaction(async (tx) => {
+    const locked = await lockEnvelope(tx, envelopeId);
 
-  await prisma.hillEnvelopeSender.upsert({
-    where: {
-      envelopeId,
-    },
-    create: {
-      envelopeId,
-      name,
-      email,
-    },
-    update: {
-      name,
-      email,
-    },
+    if (locked.status !== DocumentStatus.DRAFT) {
+      throw new AppError(AppErrorCode.INVALID_REQUEST, {
+        message: 'The sender can only be set while the envelope is a draft',
+      });
+    }
+
+    await tx.hillEnvelopeSender.upsert({
+      where: {
+        envelopeId,
+      },
+      create: {
+        envelopeId,
+        name,
+        email,
+      },
+      update: {
+        name,
+        email,
+      },
+    });
   });
 };
 
