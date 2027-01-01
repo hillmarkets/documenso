@@ -14,6 +14,7 @@ import { type EnvelopeIdOptions, unsafeBuildEnvelopeIdQuery } from '../../utils/
 import { isRecipientEmailValidForSending } from '../../utils/recipients';
 import { getEmailContext } from '../email/get-email-context';
 import { getEnvelopeWhereInput } from '../envelope/get-envelope-by-id';
+import { assertHillVoidAllowed } from '../hill/lighthouse-firms';
 import { triggerWebhook } from '../webhooks/trigger/trigger-webhook';
 
 export type DeleteDocumentOptions = {
@@ -168,6 +169,9 @@ const handleDocumentOwnerDelete = async ({ envelope, user, requestMetadata }: Ha
 
   // Hard delete draft and pending documents.
   const deletedEnvelope = await prisma.$transaction(async (tx) => {
+    // Hill fork: a Lighthouse firm's envelope can't be deleted once everyone has signed (R5).
+    await assertHillVoidAllowed(tx, envelope.id, envelope.teamId);
+
     // Currently redundant since deleting a document will delete the audit logs.
     // However may be useful if we disassociate audit logs and documents if required.
     await tx.documentAuditLog.create({

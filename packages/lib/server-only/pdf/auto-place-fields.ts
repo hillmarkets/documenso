@@ -2,6 +2,7 @@ import { type TFieldAndMeta, ZEnvelopeFieldAndMetaSchema } from '@documenso/lib/
 import { PDF, rgb } from '@libpdf/core';
 import type { FieldType, Recipient } from '@prisma/client';
 
+import { applyHillMinimumFieldSize, type FieldMinimumSizeResolver } from '../hill/firm-field-sizes';
 import { parseFieldMetaFromPlaceholder, parseFieldTypeFromPlaceholder } from './helpers';
 
 const PLACEHOLDER_REGEX = /\{\{([^}]+)\}\}/g;
@@ -204,6 +205,8 @@ export const convertPlaceholdersToFieldInputs = (
   placeholders: PlaceholderInfo[],
   recipientResolver: (recipientPlaceholder: string, placeholder: string) => Pick<Recipient, 'id'>,
   envelopeItemId?: string,
+  // Hill fork: a floor for each field's size, given only for Lighthouse firm teams (see hill/firm-field-sizes.ts).
+  minimumSize?: FieldMinimumSizeResolver,
 ): FieldToCreate[] => {
   return placeholders.map((p) => {
     const xPercent = (p.x / p.pageWidth) * 100;
@@ -215,15 +218,22 @@ export const convertPlaceholdersToFieldInputs = (
 
     const recipient = recipientResolver(p.recipient, p.placeholder);
 
+    const sized = applyHillMinimumFieldSize(
+      {
+        positionX: xPercent,
+        positionY: yPercent,
+        width: widthPercent,
+        height: finalHeightPercent,
+      },
+      minimumSize?.(p.fieldAndMeta.type),
+    );
+
     return {
       ...p.fieldAndMeta,
       envelopeItemId,
       recipientId: recipient.id,
       page: p.page,
-      positionX: xPercent,
-      positionY: yPercent,
-      width: widthPercent,
-      height: finalHeightPercent,
+      ...sized,
     };
   });
 };

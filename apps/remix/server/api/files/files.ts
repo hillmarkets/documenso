@@ -2,6 +2,7 @@ import { getOptionalNonEmbedSession } from '@documenso/auth/server/lib/session/e
 import { APP_DOCUMENT_UPLOAD_SIZE_LIMIT } from '@documenso/lib/constants/app';
 import { AppError } from '@documenso/lib/errors/app-error';
 import { verifyEmbeddingPresignToken } from '@documenso/lib/server-only/embedding-presign/verify-embedding-presign-token';
+import { hillEnvelopeScope } from '@documenso/lib/server-only/hill/embed-scope-rules';
 import { putNormalizedPdfFileServerSide } from '@documenso/lib/universal/upload/put-file.server';
 import { prisma } from '@documenso/prisma';
 import { sValidator } from '@hono/standard-validator';
@@ -77,6 +78,7 @@ export const filesRoute = new Hono<HonoEnv>()
       if (token) {
         const presignToken = await verifyEmbeddingPresignToken({
           token,
+          hillScope: hillEnvelopeScope(envelopeId),
         }).catch(() => undefined);
 
         userId = presignToken?.userId;

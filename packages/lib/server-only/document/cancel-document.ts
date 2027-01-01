@@ -11,6 +11,7 @@ import type { EnvelopeIdOptions } from '../../utils/envelope';
 import { mapSecondaryIdToDocumentId } from '../../utils/envelope';
 import { isMemberManagerOrAbove } from '../../utils/teams';
 import { getEnvelopeWhereInput } from '../envelope/get-envelope-by-id';
+import { assertHillVoidAllowed } from '../hill/lighthouse-firms';
 import { getMemberRoles } from '../team/get-member-roles';
 import { triggerWebhook } from '../webhooks/trigger/trigger-webhook';
 
@@ -75,6 +76,9 @@ export const cancelDocument = async ({ id, userId, teamId, reason, requestMetada
   }
 
   const updatedEnvelope = await prisma.$transaction(async (tx) => {
+    // Hill fork: a Lighthouse firm's envelope can't be cancelled once everyone has signed (R5).
+    await assertHillVoidAllowed(tx, envelope.id, envelope.teamId);
+
     const updated = await tx.envelope.update({
       where: {
         id: envelope.id,

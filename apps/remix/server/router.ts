@@ -26,6 +26,8 @@ import type { Logger } from 'pino';
 import { aiRoute } from './api/ai/route';
 import { downloadRoute } from './api/download/download';
 import { filesRoute } from './api/files/files';
+import { hillRoute } from './api/hill/hill';
+import { hillTeamRoute } from './api/hill/hill-team';
 import { bodyLimitMiddleware } from './body-limit-middleware';
 import { type AppContext, appContext } from './context';
 import { csrfMiddleware } from './csrf-middleware';
@@ -134,6 +136,10 @@ app.route('/api/ai', aiRoute);
 
 // API servers.
 app.route('/api/v1', tsRestHonoApp);
+// Hill fork: Lighthouse firm provisioning, instance tokens only (./api/hill/hill.ts).
+// The team-token routes are mounted first, with their own auth, so the instance-token check never sees them.
+app.route('/api/hill/v1/team', hillTeamRoute);
+app.route('/api/hill/v1', hillRoute);
 app.use('/api/jobs/*', jobsClient.getApiHandler());
 
 app.use('/api/trpc/*', trpcRateLimitMiddleware);

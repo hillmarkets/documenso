@@ -4,6 +4,7 @@ import type { EnvelopeType } from '@prisma/client';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import type { EnvelopeIdOptions } from '../../utils/envelope';
+import { withoutHillSigningTokensInEditor } from '../hill/lighthouse-firms';
 
 export type GetEditorEnvelopeByIdOptions = {
   id: EnvelopeIdOptions;
@@ -93,8 +94,9 @@ export const getEditorEnvelopeById = async ({ id, userId, teamId, type }: GetEdi
     });
   }
 
+  // Hill fork: no signing tokens in a Lighthouse firm's editor, a no-op for any other team.
   return {
-    ...envelope,
+    ...(await withoutHillSigningTokensInEditor(envelope)),
     attachments: envelope.envelopeAttachments,
     user: {
       id: envelope.user.id,

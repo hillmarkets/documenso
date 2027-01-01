@@ -3,6 +3,7 @@ import { LimitsProvider } from '@documenso/lib/client-only/providers/limits';
 import { OrganisationProvider } from '@documenso/lib/client-only/providers/organisation';
 import { APP_I18N_OPTIONS } from '@documenso/lib/constants/i18n';
 import { verifyEmbeddingPresignToken } from '@documenso/lib/server-only/embedding-presign/verify-embedding-presign-token';
+import { getHillAuthoringScopeFromPath } from '@documenso/lib/server-only/hill/embed-scope-rules';
 import { getOrganisationClaimByTeamId } from '@documenso/lib/server-only/organisation/get-organisation-claims';
 import { getTeamSettings } from '@documenso/lib/server-only/team/get-team-settings';
 import { ZBaseEmbedDataSchema } from '@documenso/lib/types/embed-base-schemas';
@@ -32,7 +33,11 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
     throw redirect(getEmbedAuthoringErrorPath('v2', 'invalid-token'));
   }
 
-  const result = await verifyEmbeddingPresignToken({ token }).catch(() => null);
+  const result = await verifyEmbeddingPresignToken({
+    token,
+    // Hill fork: a firm's scoped token opens the layout only for the envelope it names.
+    hillScope: getHillAuthoringScopeFromPath(url.pathname),
+  }).catch(() => null);
 
   if (!result) {
     throw redirect(getEmbedAuthoringErrorPath('v2', 'invalid-token'));

@@ -1,5 +1,6 @@
 import { getOptionalNonEmbedSession } from '@documenso/auth/server/lib/session/embed-session-restrictions';
 import { verifyEmbeddingPresignToken } from '@documenso/lib/server-only/embedding-presign/verify-embedding-presign-token';
+import { hillEnvelopeScope } from '@documenso/lib/server-only/hill/embed-scope-rules';
 import type { DocumentDataVersion } from '@documenso/lib/types/document';
 import { sha256 } from '@documenso/lib/universal/crypto';
 import { getFileServerSide } from '@documenso/lib/universal/upload/get-file.server';
@@ -45,6 +46,7 @@ route.get(
     if (presignToken) {
       const verifiedToken = await verifyEmbeddingPresignToken({
         token: presignToken,
+        hillScope: hillEnvelopeScope(envelopeId),
       }).catch(() => undefined);
 
       userId = verifiedToken?.userId;

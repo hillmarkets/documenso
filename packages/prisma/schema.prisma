@@ -1472,3 +1472,26 @@ model AdminTag {
   @@index([userId])
   @@index([organisationId])
 }
+
+/// Hill fork: a Lighthouse firm's own organisation, team and machine user, made by `POST /api/hill/v1/teams`.
+/// A team listed here is held to its own envelopes and webhooks (`packages/lib/server-only/hill`). No relations, so
+/// upstream's models stay untouched; a team that isn't listed keeps upstream's behaviour exactly.
+model HillLighthouseFirm {
+  id               String    @id
+  organisationId   String    @unique
+  teamId           Int       @unique
+  machineUserId    Int       @unique
+  tokenIssuedAt    DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+/// Hill fork: the broker a Lighthouse firm's envelope is sent on behalf of, set through
+/// `PUT /api/hill/v1/team/envelopes/:envelopeId/sender`. The firm's machine user owns the envelope, so its name
+/// would otherwise be the sender's. No relations; read only for an envelope whose team is a firm.
+model HillEnvelopeSender {
+  envelopeId String   @id
+  name       String
+  email      String
+  createdAt  DateTime @default(now())
+}

@@ -14,6 +14,7 @@ import { nanoid } from 'nanoid';
 import { NEXT_PRIVATE_USE_PLAYWRIGHT_PDF } from '../../../constants/app';
 import { AppError, AppErrorCode } from '../../../errors/app-error';
 import { loadContentImages } from '../../../server-only/data-content/load-content-images';
+import { assertHillSealAllowed } from '../../../server-only/hill/lighthouse-firms';
 import { getAuditLogsPdf } from '../../../server-only/htmltopdf/get-audit-logs-pdf';
 import { getCertificatePdf } from '../../../server-only/htmltopdf/get-certificate-pdf';
 import { insertFieldInPDFV1 } from '../../../server-only/pdf/insert-field-in-pdf-v1';
@@ -276,6 +277,9 @@ export const run = async ({ payload, io }: { payload: TSealDocumentJobDefinition
     }
 
     await prisma.$transaction(async (tx) => {
+      // Hill fork: a Lighthouse firm's envelope cancelled before the seal is never completed (R5).
+      await assertHillSealAllowed(tx, envelope.id, envelope.teamId);
+
       for (const { oldDocumentDataId, newDocumentDataId } of newDocumentData) {
         await tx.envelopeItem.update({
           where: {

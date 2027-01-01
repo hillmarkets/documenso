@@ -17,6 +17,7 @@ import { match } from 'ts-pattern';
 import type { FindResultResponse } from '../../types/search-params';
 import { maskRecipientTokensForDocument } from '../../utils/mask-recipient-tokens-for-document';
 import { hasExpiredRecipient } from '../envelope/query-helpers';
+import { getHillFirmBoundary, holdQueryToFirmBoundary } from '../hill/lighthouse-firms';
 import { getTeamById } from '../team/get-team';
 
 export type PeriodSelectorValue = '' | '7d' | '14d' | '30d';
@@ -135,6 +136,10 @@ export const findDocuments = async ({
     team = await getTeamById({ userId, teamId });
   }
 
+  // Hill fork: the team-email branches below must not reach a Lighthouse firm's envelopes. Only those branches can,
+  // so a team without a team email skips it, and for a team that isn't next to a firm the filter changes nothing.
+  const hillFirmBoundary = team?.teamEmail ? await getHillFirmBoundary(team.id) : null;
+
   const orderByColumn = orderBy?.column ?? 'createdAt';
   const orderByDirection = orderBy?.direction ?? 'desc';
   const searchQuery = query.trim();
@@ -152,6 +157,10 @@ export const findDocuments = async ({
 
     // Type must be DOCUMENT (enum cast requires raw sql — this is the one escape hatch)
     qb = qb.where('Envelope.type', '=', sql.lit(EnvelopeType.DOCUMENT));
+
+    if (team && hillFirmBoundary) {
+      qb = qb.where((eb) => holdQueryToFirmBoundary(eb, team.id, hillFirmBoundary));
+    }
 
     // Folder filter
     qb =

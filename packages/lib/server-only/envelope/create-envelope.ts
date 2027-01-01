@@ -1,4 +1,5 @@
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { getHillFieldMinimumSize } from '@documenso/lib/server-only/hill/lighthouse-firms';
 import type { PlaceholderInfo } from '@documenso/lib/server-only/pdf/auto-place-fields';
 import { convertPlaceholdersToFieldInputs } from '@documenso/lib/server-only/pdf/auto-place-fields';
 import { findRecipientByPlaceholder } from '@documenso/lib/server-only/pdf/helpers';
@@ -649,6 +650,8 @@ export const createEnvelope = async ({
               availableRecipients,
             ),
           envelopeItem.id,
+          // Hill fork: bigger fields for a Lighthouse firm's team, nothing for any other.
+          await getHillFieldMinimumSize({ teamId }),
         );
 
         if (fieldsToCreate.length > 0) {
